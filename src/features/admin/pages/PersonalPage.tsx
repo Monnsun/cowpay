@@ -5,7 +5,9 @@ import type { ReactNode } from "react";
 import { cargosPersonal, type CargoPersonal } from "../../personal/cargos";
 import { BotonPersonal } from "../components/BotonPersonal";
 import { CampoClavePersonal } from "../components/CampoClavePersonal";
+import { CampoFotoPersonal } from "../components/CampoFotoPersonal";
 import { CancelarDialogoPersonal, DialogoPersonal } from "../components/DialogoPersonal";
+import { LIMITE_FOTO_PERSONAL_KB } from "../foto-personal";
 import styles from "../styles/PersonalPage.module.css";
 
 type Cuenta = {
@@ -35,7 +37,7 @@ const mensajes = {
   "clave-cambiada": "Contraseña actualizada. Se cerraron las sesiones y se envió una notificación.",
   "clave-sin-correo": "Contraseña actualizada y sesiones cerradas. No se pudo enviar la notificación.",
   "clave-invalida": "La contraseña debe tener entre 8 y 128 caracteres y coincidir con la confirmación.",
-  "foto-invalida": "Elige una imagen JPG, PNG o WebP de hasta 128 KB.",
+  "foto-invalida": `Elige una imagen JPG, PNG o WebP de hasta ${LIMITE_FOTO_PERSONAL_KB} KB.`,
   "perfil-guardado": "Datos de la cuenta actualizados.",
   "perfil-sesiones": "Datos de la cuenta actualizados. Se cerraron sus sesiones anteriores.",
   "no-disponible": "La cuenta o la solicitud ya no está disponible para esa acción.",
@@ -111,20 +113,6 @@ function CamposPersona({ cargo, cuenta }: { cargo: CargoPersonal; cuenta?: Cuent
   );
 }
 
-function FotoPersonal({ cuenta }: { cuenta?: Cuenta }) {
-  return (
-    <div className={styles.campoFoto}>
-      <label>Foto (opcional)
-        <input name="foto" type="file" accept="image/jpeg,image/png,image/webp" />
-        <small>JPG, PNG o WebP de hasta 128 KB.</small>
-      </label>
-      {cuenta?.image && (
-        <label className={styles.quitarFoto}><input name="quitarFoto" type="checkbox" /> Quitar foto anterior</label>
-      )}
-    </div>
-  );
-}
-
 function AccionesDeCuenta({
   cuenta, accion, vista, abierto, mensaje,
 }: { cuenta: Cuenta; accion: Accion; vista: CargoPersonal; abierto: boolean; mensaje?: string | null }) {
@@ -137,7 +125,7 @@ function AccionesDeCuenta({
         {abierto && mensaje && <p className={styles.alerta} role="alert">{mensaje}</p>}
         <AccionCuenta cuenta={cuenta} operacion="editar" accion={accion} vista={vista} className={styles.formulario}>
           <CamposPersona cargo={cuenta.cargo} cuenta={cuenta} />
-          <FotoPersonal cuenta={cuenta} />
+          <CampoFotoPersonal tieneFoto={Boolean(cuenta.image)} />
           <div className={styles.encabezadoClave}>
             <h3>Cambiar contraseña (opcional)</h3>
             <p className={styles.secundario}>Déjala en blanco para conservarla. Una contraseña nueva cierra las sesiones de esta cuenta.</p>
@@ -211,7 +199,7 @@ export function PersonalPage({
             <CamposPersona cargo={cargoActivo} />
             <div className={styles.camposClave}>
               <CampoClavePersonal nombre="password" etiqueta="Contraseña inicial" placeholder="Mínimo 8 caracteres" requerido />
-              <FotoPersonal />
+              <CampoFotoPersonal />
             </div>
             <div className={styles.pieDialogo}>
               <CancelarDialogoPersonal />

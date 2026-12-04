@@ -35,7 +35,6 @@ export async function AdminTopbar() {
         alt=""
         width={36}
         height={36}
-        quality={100}
         className={styles.foto}
       />
         <div>

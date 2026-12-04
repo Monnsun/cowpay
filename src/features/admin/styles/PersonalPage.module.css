@@ -197,6 +197,12 @@
 }
 .page .entradaClave button:hover { background: #f1f3f8; }
 .campoFoto small { color: var(--secundario); font-weight: 400; }
+.campoFoto .errorFoto { color: #8f2525; }
+.page .quitarSeleccionFoto {
+  justify-self: start;
+  min-height: 36px;
+  padding-inline: 8px;
+}
 .formulario .campoFoto input[type="file"] { font-size: .8125rem; }
 .campoFoto input::file-selector-button {
   margin-inline-end: 7px;
