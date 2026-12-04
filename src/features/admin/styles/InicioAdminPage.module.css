@@ -4,7 +4,6 @@
     borde #e2e8f0 | verde #16a34a | azul #2563eb | naranja #ea580c
    ========================================================= */
 
-
 /* ---------- 1. Página y saludo ---------- */
 
 .pagina {
@@ -26,12 +25,11 @@
   font-size: 14px;
 }
 
-
 /* ---------- 2. Tarjetas de resumen ---------- */
 
 .tarjetas {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
 }
 
@@ -46,7 +44,7 @@
   padding: 20px;
 }
 
-.tarjetaCabecera {
+.cabecera {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -59,7 +57,7 @@
   font-size: 13px;
 }
 
-.iconoTarjeta {
+.icono {
   display: grid;
   place-items: center;
   width: 32px;
@@ -89,12 +87,11 @@
   font-weight: 600;
 }
 
-
 /* ---------- 3. Dos columnas: alertas/platos y órdenes ---------- */
 
 .columnas {
   display: grid;
-  grid-template-columns: 1fr 1.7fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
   gap: 16px;
   align-items: start;
 }
@@ -107,13 +104,6 @@
 
 .panel {
   padding: 20px;
-}
-
-.panelCabecera {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
 }
 
 .panelTitulo {
@@ -141,7 +131,6 @@
   font-weight: 700;
 }
 
-
 /* ---------- 4. Alertas de inventario ---------- */
 
 .alerta {
@@ -156,35 +145,25 @@
 .alertaCritica { background: #fee2e2; }
 
 .iconoAlerta {
-  display: grid;
-  place-items: center;
   flex-shrink: 0;
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
   color: #ffffff;
 }
 
 .alertaAdvertencia .iconoAlerta { background: #f59e0b; }
 .alertaCritica .iconoAlerta { background: #dc2626; }
 
-.alertaNombre {
+.nombreElemento {
   margin: 0;
   color: #111827;
   font-size: 13px;
   font-weight: 600;
 }
 
-.alertaDetalle {
+.detalleElemento {
   margin: 2px 0 0;
   color: #6b7280;
   font-size: 12px;
 }
-
-.alertaCritica .alertaDetalle {
-  color: #dc2626;
-}
-
 
 /* ---------- 5. Platos más vendidos ---------- */
 
@@ -207,25 +186,16 @@
   background: #e2e8f0;
 }
 
-.platoNombre {
-  margin: 0;
-  color: #111827;
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.platoPedidos {
-  margin: 2px 0 0;
-  color: #6b7280;
-  font-size: 12px;
-}
-
-
 /* ---------- 6. Tabla de órdenes recientes ---------- */
 
 .tablaEnvoltura {
   margin-top: 16px;
   overflow-x: auto;
+}
+
+.tablaEnvoltura:focus-visible {
+  outline: 2px solid #7c3aed;
+  outline-offset: 3px;
 }
 
 .tabla {
@@ -281,22 +251,21 @@
 .procesando { background: #dbeafe; color: #2563eb; }
 .pendiente { background: #fef3c7; color: #d97706; }
 
-
 /* ---------- 7. Tablet y celular ---------- */
 
 @media (max-width: 1100px) {
   .tarjetas {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .columnas {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (max-width: 767px) {
   .tarjetas {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .titulo {

@@ -1,5 +1,9 @@
-import Link from "next/link";
 import { RestablecerPage } from "../../../features/superadmin/pages/RestablecerPage";
+
+export const metadata = {
+  robots: { index: false, follow: false },
+  referrer: "no-referrer",
+};
 
 type PageProps = {
   searchParams: Promise<{
@@ -11,14 +15,5 @@ type PageProps = {
 export default async function Page({ searchParams }: PageProps) {
   const { token, error } = await searchParams;
 
-  if (error || typeof token !== "string" || !token) {
-    return (
-      <main>
-        <p>El enlace es inválido o ya venció.</p>
-        <Link href="/superadmin/recuperar">Pedir otro enlace</Link>
-      </main>
-    );
-  }
-
-  return <RestablecerPage token={token} />;
+  return <RestablecerPage token={!error && typeof token === "string" ? token : undefined} />;
 }

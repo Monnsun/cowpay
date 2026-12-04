@@ -1,7 +1,98 @@
-.page {
-  padding: 24px;
+.datos {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr);
+  align-items: start;
+  gap: 16px;
 }
 
-.page h1 {
-  margin-top: 0;
+.estado p,
+.accionesCuenta p,
+.textoSecundario {
+  color: var(--texto-suave);
+}
+
+.estado p,
+.accionesCuenta p {
+  margin: 8px 0 12px;
+}
+
+.textoSecundario,
+.cuentas,
+.encabezadoCuenta h3,
+.encabezadoCuenta p {
+  margin: 0;
+}
+
+.cuentas {
+  display: grid;
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.cuenta {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+}
+
+.encabezadoCuenta {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  overflow-wrap: anywhere;
+}
+
+.encabezadoCuenta h3 {
+  font-size: 1rem;
+}
+
+.encabezadoCuenta p {
+  margin-top: 4px;
+  color: var(--texto-suave);
+  font-size: 0.875rem;
+}
+
+.resumenAccion {
+  width: fit-content;
+  padding-block: 6px;
+  color: var(--naranja);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.resumenAccion:hover {
+  text-decoration: underline;
+}
+
+.accionesCuenta,
+.edicion,
+.altaAdmin {
+  display: grid;
+  gap: 12px;
+}
+
+.edicion {
+  margin-top: 8px;
+}
+
+.edicion button,
+.altaAdmin button {
+  justify-self: start;
+}
+
+.altaAdmin {
+  border-top: 1px solid var(--borde);
+  padding-top: 16px;
+}
+
+@media (max-width: 850px) {
+  .datos {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

@@ -1,11 +1,25 @@
 import { betterAuth } from "better-auth";
+import { APIError } from "better-auth/api";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { nextCookies } from "better-auth/next-js";
 import { headers } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 import { cache } from "react";
 import { prisma } from "../db/prisma";
-import { duracionSesionCowPay, vencimientoAlCrearSesion } from "./duracion-sesion";
+import { enviarCorreoRestablecimiento } from "./correo-restablecimiento";
+import { duracionSesionCowPay, limitarVencimientoSesion } from "./duracion-sesion";
+
+// El corte invalida una sesión iniciada en paralelo con la revocación.
+function buscarAdminActivo(id: string, inicioSesion: Date) {
+  return prisma.admin.findUnique({
+    where: {
+      id,
+      activo: true,
+      OR: [{ sesionesRevocadasEn: null }, { sesionesRevocadasEn: { lt: inicioSesion } }],
+    },
+    select: { id: true },
+  });
+}
 
 export const authAdmin = betterAuth({
   basePath: "/api/auth/admin",
@@ -23,8 +37,24 @@ export const authAdmin = betterAuth({
   account: { modelName: "CredencialAdmin" },
   verification: { modelName: "VerificacionAdmin" },
   session: { modelName: "SessionAdmin", ...duracionSesionCowPay },
-  databaseHooks: { session: vencimientoAlCrearSesion },
-  emailAndPassword: { enabled: true, autoSignIn: false },
+  databaseHooks: {
+    session: {
+      create: {
+        before: async (sesion) => {
+          if (!(await buscarAdminActivo(sesion.userId, sesion.createdAt))) {
+            throw new APIError("FORBIDDEN", { message: "No se puede iniciar sesión con esta cuenta." });
+          }
+          return limitarVencimientoSesion(sesion);
+        },
+      },
+    },
+  },
+  emailAndPassword: {
+    enabled: true,
+    autoSignIn: false,
+    revokeSessionsOnPasswordReset: true,
+    sendResetPassword: enviarCorreoRestablecimiento,
+  },
   disabledPaths: ["/sign-up/email", "/update-user"],
   plugins: [nextCookies()],
 });
@@ -32,7 +62,7 @@ export const authAdmin = betterAuth({
 export const requerirSesionAdmin = cache(async () => {
   const session = await authAdmin.api.getSession({ headers: await headers() });
 
-  if (!session) {
+  if (!session || !(await buscarAdminActivo(session.user.id, session.session.createdAt))) {
     redirect("/admin/login");
   }
 

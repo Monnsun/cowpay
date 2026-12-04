@@ -2,6 +2,9 @@ import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { prisma } from "../db/prisma";
 import { nextCookies } from "better-auth/next-js";
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
+import { cache } from "react";
 import { enviarCorreoRestablecimiento } from "./correo-restablecimiento";
 import { duracionSesionCowPay, vencimientoAlCrearSesion } from "./duracion-sesion";
 
@@ -28,4 +31,10 @@ export const authSuperAdmin = betterAuth({
   },
   disabledPaths: ["/sign-up/email"],
   plugins: [nextCookies()],
+});
+
+export const requerirSesionSuperadmin = cache(async () => {
+  const session = await authSuperAdmin.api.getSession({ headers: await headers() });
+  if (!session) redirect("/superadmin/login");
+  return session;
 });
