@@ -1,6 +1,48 @@
 import { after } from "next/server";
+import nodemailer from "nodemailer";
 
 export async function enviarCorreoDeClave(email: string, subject: string, text: string) {
+  const usuario = process.env.GMAIL_SMTP_USER?.trim();
+  const clave = process.env.GMAIL_SMTP_APP_PASSWORD?.replace(/\s/g, "");
+
+  if (usuario || clave) {
+    if (!usuario || !clave) return "correo-config";
+    return enviarPorGmail(usuario, clave, email, subject, text);
+  }
+
+  return enviarPorResend(email, subject, text);
+}
+
+async function enviarPorGmail(usuario: string, clave: string, email: string, subject: string, text: string) {
+  try {
+    const transporte = nodemailer.createTransport({
+      host: "smtp.gmail.com",
+      port: 465,
+      secure: true,
+      auth: { user: usuario, pass: clave },
+      connectionTimeout: 10_000,
+      greetingTimeout: 10_000,
+      socketTimeout: 15_000,
+    });
+    const envio = await transporte.sendMail({
+      from: { name: "CowPay", address: usuario },
+      to: email,
+      subject,
+      text,
+    });
+    return envio.accepted.length ? "enviado" : "correo-error";
+  } catch (error) {
+    const fallo = error as { code?: string; responseCode?: number } | null;
+    if (fallo?.code === "EAUTH") return "correo-credenciales";
+    if (fallo?.responseCode === 452) return "correo-limite";
+    if (["ECONNECTION", "ETIMEDOUT", "ESOCKET", "EDNS", "ETLS"].includes(fallo?.code ?? "")) {
+      return "correo-conexion";
+    }
+    return "correo-error";
+  }
+}
+
+async function enviarPorResend(email: string, subject: string, text: string) {
   const apiKey = process.env.RESEND_API_KEY?.trim();
   if (!apiKey) return "correo-config";
 
