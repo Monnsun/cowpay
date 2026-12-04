@@ -1,11 +1,16 @@
 "use client";
 
 import { createAuthClient } from "better-auth/react";
+import { LockKeyhole } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
 import { useState, type SubmitEvent } from "react";
+import campoConIcono from "../../personal/CampoConIcono.module.css";
+import styles from "../styles/RestablecerPage.module.css";
 
 const auth = createAuthClient({ basePath: "/api/auth/superadmin" });
 
-export function RestablecerPage({ token }: { token: string }) {
+export function RestablecerPage({ token }: { token?: string }) {
   const [mensaje, setMensaje] = useState("");
   const [guardando, setGuardando] = useState(false);
 
@@ -22,9 +27,7 @@ export function RestablecerPage({ token }: { token: string }) {
       const { error } = await auth.resetPassword({ token, newPassword });
 
       if (error) {
-        setMensaje(
-          "No pudimos guardar la contraseña. Revisa el enlace o pide otro.",
-        );
+        setMensaje("No pudimos guardar la contraseña. Revisa el enlace o pide otro.");
         return;
       }
 
@@ -37,24 +40,51 @@ export function RestablecerPage({ token }: { token: string }) {
   }
 
   return (
-    <main>
-      <h1>Elige una contraseña nueva</h1>
-
-      <form onSubmit={guardarContrasena}>
-        <label htmlFor="password">Contraseña nueva</label>
-        <input
-          id="password"
-          name="password"
-          type="password"
-          autoComplete="new-password"
-          minLength={8}
-          required
+    <main className={styles.pagina}>
+      <section className={styles.tarjeta} aria-labelledby="titulo-restablecer">
+        <Image
+          src="/media/compartido/logo-cowpay-removebg.png"
+          alt="CowPay"
+          width={120}
+          height={33}
+          className={styles.logo}
         />
-        <button type="submit" disabled={guardando}>
-          {guardando ? "Guardando..." : "Guardar contraseña"}
-        </button>
-        <p role="status">{mensaje}</p>
-      </form>
+        {token ? (
+          <>
+            <h1 className={styles.titulo} id="titulo-restablecer">
+              Elige una <span className={styles.acento}>contraseña nueva</span>
+            </h1>
+            <p className={styles.subtitulo}>Usa al menos 8 caracteres.</p>
+            <form className={styles.formulario} method="post" onSubmit={guardarContrasena}>
+              <div className={styles.campo}>
+                <label htmlFor="password">Contraseña nueva</label>
+                <div className={`${styles.entrada} ${campoConIcono.campo}`}>
+                  <LockKeyhole size={18} aria-hidden="true" />
+                  <input
+                    id="password"
+                    name="password"
+                    type="password"
+                    autoComplete="new-password"
+                    minLength={8}
+                    maxLength={128}
+                    required
+                  />
+                </div>
+              </div>
+              <button className={styles.boton} type="submit" disabled={guardando}>
+                {guardando ? "Guardando…" : "Guardar contraseña"}
+              </button>
+              {mensaje && <p className={styles.error} role="alert">{mensaje}</p>}
+            </form>
+          </>
+        ) : (
+          <>
+            <h1 className={styles.titulo} id="titulo-restablecer">Enlace no disponible</h1>
+            <p className={styles.subtitulo}>El enlace es inválido o ya venció.</p>
+          </>
+        )}
+        <Link href="/superadmin/recuperar" className={styles.enlace}>Solicitar otro enlace</Link>
+      </section>
     </main>
   );
 }

@@ -1,4 +1,7 @@
+import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
+import { FormularioRestaurante } from "../components/FormularioRestaurante";
+import styles from "../styles/RestaurantesPage.module.css";
 
 type NuevoRestaurantePageProps = {
   crearRestaurante: (datos: FormData) => Promise<void>;
@@ -10,29 +13,15 @@ export function NuevoRestaurantePage({
   faltanCampos,
 }: NuevoRestaurantePageProps) {
   return (
-    <main>
-      <h1>Agregar restaurante</h1>
+    <main className={styles.page}>
+      <Link href="/superadmin/restaurantes" className={styles.volver}>
+        <ArrowLeft size={17} aria-hidden="true" /> Restaurantes
+      </Link>
+      <header className={styles.encabezado}>
+        <h1>Agregar restaurante</h1>
+      </header>
 
-      <form action={crearRestaurante}>
-        <fieldset>
-          <legend>Datos del negocio</legend>
-
-          <div>
-            <label htmlFor="nombre">Nombre comercial</label>
-            <input id="nombre" name="nombre" required />
-          </div>
-
-          <div>
-            <label htmlFor="nit">NIT</label>
-            <input id="nit" name="nit" required />
-          </div>
-        </fieldset>
-
-        {faltanCampos && <p role="alert">Completa el nombre y el NIT.</p>}
-
-        <Link href="/superadmin/restaurantes">Cancelar</Link>
-        <button type="submit">Crear restaurante</button>
-      </form>
+      <FormularioRestaurante guardar={crearRestaurante} faltanCampos={faltanCampos} />
     </main>
   );
 }

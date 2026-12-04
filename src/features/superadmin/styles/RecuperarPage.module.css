@@ -5,16 +5,7 @@
 }
 
 .imagen {
-  position: relative;
-  background: #111827;
-}
-
-.imagen::before {
-  position: absolute;
-  inset: 0;
-  content: "";
-  background: url("/media/superadmin/scoss.jpeg") center / cover no-repeat;
-  opacity: 0.4;
+  background: #111827 url("/media/superadmin/scoss.jpeg") center / cover no-repeat;
 }
 
 .lado {

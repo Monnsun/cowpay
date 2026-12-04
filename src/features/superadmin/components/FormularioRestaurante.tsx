@@ -1,0 +1,47 @@
+import Link from "next/link";
+import styles from "../styles/RestaurantesPage.module.css";
+
+type FormularioRestauranteProps = {
+  guardar: (datos: FormData) => Promise<void>;
+  faltanCampos: boolean;
+  restaurante?: { nombre: string; nit: string };
+};
+
+export function FormularioRestaurante({ guardar, faltanCampos, restaurante }: FormularioRestauranteProps) {
+  return (
+    <form action={guardar} className={`${styles.tarjeta} ${styles.panel}`}>
+      <fieldset className={styles.grupo}>
+        <legend>Datos del negocio</legend>
+        <div className={styles.campos}>
+          <label className={styles.campo}>
+            Nombre comercial
+            <input
+              name="nombre"
+              defaultValue={restaurante?.nombre}
+              placeholder={restaurante ? undefined : "Ej. Arepique"}
+              required
+            />
+          </label>
+          <label className={styles.campo}>
+            NIT
+            <input
+              name="nit"
+              defaultValue={restaurante?.nit}
+              placeholder={restaurante ? undefined : "Ej. 900123456-7"}
+              required
+            />
+          </label>
+        </div>
+      </fieldset>
+
+      {faltanCampos && <p className={styles.error} role="alert">Completa el nombre y el NIT.</p>}
+
+      <footer className={styles.acciones}>
+        {!restaurante && <Link href="/superadmin/restaurantes" className={styles.secundario}>Cancelar</Link>}
+        <button type="submit" className={styles.primario}>
+          {restaurante ? "Guardar datos del negocio" : "Crear restaurante"}
+        </button>
+      </footer>
+    </form>
+  );
+}

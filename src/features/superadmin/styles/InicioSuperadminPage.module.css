@@ -54,9 +54,7 @@
 }
 
 .metric,
-.chartCard,
-.alertsCard,
-.activityCard {
+.card {
   border: 1px solid #e5eaf2;
   border-radius: 10px;
   background: #fff;
@@ -81,9 +79,8 @@
 }
 
 .metricTop > span:first-child {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .metricIcon {
@@ -132,8 +129,7 @@
   color: #16a34a;
 }
 
-.negative,
-.urgent {
+.negative {
   color: #dc2626;
 }
 
@@ -143,9 +139,7 @@
   gap: 14px;
 }
 
-.chartCard,
-.alertsCard,
-.activityCard {
+.card {
   min-width: 0;
   padding: 16px;
 }
@@ -250,7 +244,9 @@
   white-space: nowrap;
 }
 
-.alertDot {
+.alert::before {
+  content: "";
+  background: var(--alert-dot);
   width: 6px;
   height: 6px;
   margin-top: 4px;
@@ -258,27 +254,18 @@
 }
 
 .alertRed {
+  --alert-dot: #ef4444;
   background: #fee2e2;
 }
 
-.alertRed .alertDot {
-  background: #ef4444;
-}
-
 .alertYellow {
+  --alert-dot: #f59e0b;
   background: #fef3c7;
 }
 
-.alertYellow .alertDot {
-  background: #f59e0b;
-}
-
 .alertBlue {
+  --alert-dot: #3b82f6;
   background: #dbeafe;
-}
-
-.alertBlue .alertDot {
-  background: #3b82f6;
 }
 
 .activityCard {
@@ -293,6 +280,11 @@
 .tableWrap {
   overflow-x: auto;
   margin-top: 14px;
+}
+
+.tableWrap:focus-visible {
+  outline: 2px solid #c2410c;
+  outline-offset: 3px;
 }
 
 .table {
@@ -358,7 +350,7 @@
   }
 
   .overview {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -388,9 +380,7 @@
     font-size: 22px;
   }
 
-  .chartCard,
-  .alertsCard,
-  .activityCard {
+  .card {
     padding: 13px;
   }
 }

@@ -64,6 +64,8 @@
   border-radius: 50%;
   background: #e5e7eb;
   color: #6b7280;
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .userText {

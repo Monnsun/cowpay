@@ -8,6 +8,7 @@ import styles from "../styles/SuperadminHeader.module.css";
 
 type SuperadminHeaderProps = {
   nombre: string;
+  correo: string;
 };
 
 async function cerrarSesion() {
@@ -17,7 +18,7 @@ async function cerrarSesion() {
   redirect("/superadmin/login");
 }
 
-export function SuperadminHeader({ nombre }: SuperadminHeaderProps) {
+export function SuperadminHeader({ nombre, correo }: SuperadminHeaderProps) {
   return (
     <aside className={styles.sidebar}>
       <Link href="/superadmin" className={styles.brand} aria-label="CowPay, inicio">
@@ -29,7 +30,7 @@ export function SuperadminHeader({ nombre }: SuperadminHeaderProps) {
           priority
         />
       </Link>
-      <SuperadminNav nombre={nombre} cerrarSesion={cerrarSesion} />
+      <SuperadminNav nombre={nombre} correo={correo} cerrarSesion={cerrarSesion} />
     </aside>
   );
 }

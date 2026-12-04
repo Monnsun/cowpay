@@ -1,22 +1,27 @@
-import { headers } from "next/headers";
-import { redirect } from "next/navigation";
 import { RestaurantesPage } from "../../../../features/superadmin/pages/RestaurantesPage";
-import { authSuperAdmin } from "../../../../server/auth/superadmin";
+import { requerirSesionSuperadmin } from "../../../../server/auth/superadmin";
 import { prisma } from "../../../../server/db/prisma";
 
-export default async function Page() {
-  const session = await authSuperAdmin.api.getSession({
-    headers: await headers(),
-  });
+export default async function Page({ searchParams }: {
+  searchParams: Promise<{ q?: string | string[]; estado?: string | string[] }>;
+}) {
+  await requerirSesionSuperadmin();
 
-  if (!session) {
-    redirect("/superadmin/login");
-  }
-
+  const { q, estado: filtro } = await searchParams;
+  const busqueda = typeof q === "string" ? q.trim().slice(0, 120) : "";
+  const estado = filtro === "ACTIVO" || filtro === "INACTIVO" ? filtro : undefined;
+  const texto = busqueda.replace(/[\\%_]/g, "\\$&");
   const restaurantes = await prisma.restaurante.findMany({
-    select: { id: true, nombre: true, nit: true },
-    orderBy: { nombre: "asc" },
+    where: {
+      estado,
+      OR: texto ? [
+        { nombre: { contains: texto, mode: "insensitive" } },
+        { nit: { contains: texto, mode: "insensitive" } },
+      ] : undefined,
+    },
+    select: { id: true, nombre: true, nit: true, estado: true },
+    orderBy: [{ nombre: "asc" }, { id: "asc" }],
   });
 
-  return <RestaurantesPage restaurantes={restaurantes} />;
+  return <RestaurantesPage restaurantes={restaurantes} busqueda={busqueda} estado={estado} />;
 }

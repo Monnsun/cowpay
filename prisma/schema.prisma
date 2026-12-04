@@ -73,6 +73,8 @@ model Admin {
   image String?
   createdAt DateTime
   updatedAt DateTime
+  activo Boolean @default(true)
+  sesionesRevocadasEn DateTime?
   restauranteId String
   restaurante Restaurante @relation(fields: [restauranteId], references: [id])
   // Guardamos el ID del restaurante y con restaurante podemos consultar sus datos. las FK(s)

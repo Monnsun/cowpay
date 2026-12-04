@@ -1,104 +1,75 @@
-import styles from "../styles/RestauranteDetallePage.module.css";
+import { ArrowLeft } from "lucide-react";
+import Link from "next/link";
 import type { EstadoRestaurante } from "../../../generated/prisma/enums";
+import { AdministradoresRestaurante, type AdministradoresRestauranteProps } from "../components/AdministradoresRestaurante";
+import { FormularioRestaurante } from "../components/FormularioRestaurante";
+import estilos from "../styles/RestauranteDetallePage.module.css";
+import styles from "../styles/RestaurantesPage.module.css";
 
 type RestauranteDetallePageProps = {
   restaurante: { nombre: string; nit: string; estado: EstadoRestaurante };
+  administradores: AdministradoresRestauranteProps;
   guardarCambios: (datos: FormData) => Promise<void>;
   cambiarEstado: (datos: FormData) => Promise<void>;
   faltanCampos: boolean;
-  resultadoAdmin?: string;
-  crearAdmin: (datos: FormData) => Promise<void>;
+  resultadoRestaurante?: string;
 };
+
+const confirmacionesRestaurante = new Map([
+  ["creado", "Restaurante creado."],
+  ["guardado", "Datos del restaurante guardados."],
+  ["inactivado", "Restaurante marcado como inactivo."],
+  ["reactivado", "Restaurante reactivado."],
+]);
 
 export function RestauranteDetallePage({
   restaurante,
+  administradores,
   guardarCambios,
   cambiarEstado,
   faltanCampos,
-  resultadoAdmin,
-  crearAdmin,
+  resultadoRestaurante,
 }: RestauranteDetallePageProps) {
+  const activo = restaurante.estado === "ACTIVO";
+  const confirmacionRestaurante = confirmacionesRestaurante.get(resultadoRestaurante ?? "");
+
   return (
     <main className={styles.page}>
-      <h1>{restaurante.nombre}</h1>
-      <p>
-        <strong>Estado:</strong>{" "}
-        {restaurante.estado === "ACTIVO" ? "Activo" : "Inactivo"}
-      </p>
-      <form action={guardarCambios}>
-        <div>
-          <label htmlFor="nombre">Nombre comercial</label>
-          <input
-            id="nombre"
-            name="nombre"
-            defaultValue={restaurante.nombre}
-            required
-          />
-        </div>
+      <Link href="/superadmin/restaurantes" className={styles.volver}>
+        <ArrowLeft size={17} aria-hidden="true" /> Restaurantes
+      </Link>
+      <header className={styles.encabezado}>
+        <h1>{restaurante.nombre}</h1>
+        <span className={activo ? styles.activo : styles.inactivo}>{activo ? "Activo" : "Inactivo"}</span>
+      </header>
+      {confirmacionRestaurante && <p role="status" className={styles.confirmacion}>{confirmacionRestaurante}</p>}
 
-        <div>
-          <label htmlFor="nit">NIT</label>
-          <input id="nit" name="nit" defaultValue={restaurante.nit} required />
-        </div>
+      <div className={estilos.datos}>
+        <FormularioRestaurante
+          restaurante={restaurante}
+          guardar={guardarCambios}
+          faltanCampos={faltanCampos}
+        />
 
-        {faltanCampos && <p role="alert">Completa el nombre y el NIT.</p>}
+        <section className={`${styles.tarjeta} ${styles.panel} ${estilos.estado}`} aria-labelledby="estado-restaurante">
+          <h2 id="estado-restaurante">Estado del restaurante</h2>
+          {activo ? (
+            <details>
+              <summary className={estilos.resumenAccion}>Dar de baja el restaurante</summary>
+              <p>El restaurante aparecerá como inactivo en el listado.</p>
+              <form action={cambiarEstado}>
+                <button className={styles.secundario} name="estado" value="INACTIVO">Confirmar baja</button>
+              </form>
+            </details>
+          ) : (
+            <form action={cambiarEstado}>
+              <button className={styles.secundario} name="estado" value="ACTIVO">Reactivar restaurante</button>
+            </form>
+          )}
+        </section>
+      </div>
 
-        <button type="submit">Guardar cambios</button>
-      </form>
-      {restaurante.estado === "ACTIVO" ? (
-        <details>
-          <summary>Dar de baja</summary>
-          <p>¿Quieres marcar este restaurante como inactivo?</p>
-          <form action={cambiarEstado}>
-            <button type="submit" name="estado" value="INACTIVO">
-              Confirmar baja
-            </button>
-          </form>
-        </details>
-      ) : (
-        <form action={cambiarEstado}>
-          <button type="submit" name="estado" value="ACTIVO">
-            Reactivar
-          </button>
-        </form>
-      )}
-      <section>
-        <h2>Crear administrador</h2>
-
-        <form action={crearAdmin}>
-          <div>
-            <label htmlFor="nombreAdmin">Nombre completo</label>
-            <input id="nombreAdmin" name="nombreAdmin" required />
-          </div>
-
-          <div>
-            <label htmlFor="correoAdmin">Correo electrónico</label>
-            <input id="correoAdmin" name="correoAdmin" type="email" required />
-          </div>
-
-          <div>
-            <label htmlFor="passwordAdmin">Contraseña inicial</label>
-            <input
-              id="passwordAdmin"
-              name="passwordAdmin"
-              type="password"
-              autoComplete="new-password"
-              minLength={8}
-              required
-            />
-          </div>
-
-          <button type="submit">Crear administrador</button>
-        </form>
-
-        {resultadoAdmin === "creado" && (
-          <p role="status">Administrador creado.</p>
-        )}
-        {resultadoAdmin === "campos" && <p role="alert">Revisa los campos.</p>}
-        {resultadoAdmin === "error" && (
-          <p role="alert">No se pudo crear la cuenta.</p>
-        )}
-      </section>
+      <AdministradoresRestaurante {...administradores} />
     </main>
   );
 }

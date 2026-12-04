@@ -1,24 +1,40 @@
-import { revalidatePath } from "next/cache";
-import { headers } from "next/headers";
-import { notFound, redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import { RestauranteDetallePage } from "../../../../../features/superadmin/pages/RestauranteDetallePage";
-import { authSuperAdmin } from "../../../../../server/auth/superadmin";
-import { authAdmin } from "../../../../../server/auth/admin";
+import { Prisma } from "../../../../../generated/prisma/client";
+import { requerirSesionSuperadmin } from "../../../../../server/auth/superadmin";
 import { prisma } from "../../../../../server/db/prisma";
+import { cambiarEstadoRestaurante, editarRestaurante } from "../acciones-restaurante";
+import { cambiarEstadoAdmin, crearAdmin, editarAdmin } from "./cuentas-admin";
 
 type PageProps = {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ error?: string; admin?: string }>;
+  searchParams: Promise<{ error?: string; resultado?: string; admin?: string; editarAdmin?: string }>;
 };
 
-export default async function Page({ params, searchParams }: PageProps) {
-  const session = await authSuperAdmin.api.getSession({
-    headers: await headers(),
-  });
+async function obtenerAdministradores(restauranteId: string) {
+  const consulta = {
+    where: { restauranteId },
+    orderBy: [{ name: "asc" }, { email: "asc" }],
+  } satisfies Prisma.AdminFindManyArgs;
+  const datos = { id: true, name: true, email: true } as const;
 
-  if (!session) {
-    redirect("/superadmin/login");
+  try {
+    const cuentas = await prisma.admin.findMany({
+      ...consulta,
+      select: { ...datos, activo: true, sesionesRevocadasEn: true },
+    });
+    return { cuentas, gestionDisponible: true };
+  } catch (error) {
+    if (!(error instanceof Prisma.PrismaClientKnownRequestError) || error.code !== "P2022") {
+      throw error;
+    }
+    const cuentas = await prisma.admin.findMany({ ...consulta, select: datos });
+    return { cuentas: cuentas.map((cuenta) => ({ ...cuenta, activo: null })), gestionDisponible: false };
   }
+}
+
+export default async function Page({ params, searchParams }: PageProps) {
+  await requerirSesionSuperadmin();
 
   const { id } = await params;
 
@@ -31,127 +47,24 @@ export default async function Page({ params, searchParams }: PageProps) {
     notFound();
   }
 
-  const rutaFicha = `/superadmin/restaurantes/${id}`;
-  const { error, admin } = await searchParams;
-
-  async function guardarCambios(datos: FormData) {
-    "use server";
-
-    const session = await authSuperAdmin.api.getSession({
-      headers: await headers(),
-    });
-
-    if (!session) {
-      redirect("/superadmin/login");
-    }
-
-    const nombre = datos.get("nombre");
-    const nit = datos.get("nit");
-
-    if (
-      typeof nombre !== "string" ||
-      !nombre.trim() ||
-      typeof nit !== "string" ||
-      !nit.trim()
-    ) {
-      redirect(`${rutaFicha}?error=campos`);
-    }
-
-    await prisma.restaurante.update({
-      where: { id },
-      data: { nombre: nombre.trim(), nit: nit.trim() },
-    });
-
-    revalidatePath("/superadmin/restaurantes");
-    revalidatePath(rutaFicha);
-    redirect(rutaFicha);
-  }
-
-  async function cambiarEstado(datos: FormData) {
-    "use server";
-
-    const session = await authSuperAdmin.api.getSession({
-      headers: await headers(),
-    });
-
-    if (!session) {
-      redirect("/superadmin/login");
-    }
-    const estado = datos.get("estado");
-
-    if (estado !== "ACTIVO" && estado !== "INACTIVO") {
-      redirect(rutaFicha);
-    }
-
-    await prisma.restaurante.update({
-      where: { id },
-      data: { estado },
-    });
-
-    revalidatePath(rutaFicha);
-    redirect(rutaFicha);
-  }
-  async function crearAdmin(datos: FormData) {
-    "use server";
-
-    const session = await authSuperAdmin.api.getSession({
-      headers: await headers(),
-    });
-
-    if (!session) {
-      redirect("/superadmin/login");
-    }
-
-    const name = datos.get("nombreAdmin");
-    const email = datos.get("correoAdmin");
-    const password = datos.get("passwordAdmin");
-
-    if (
-      typeof name !== "string" ||
-      !name.trim() ||
-      typeof email !== "string" ||
-      !email.trim() ||
-      typeof password !== "string" ||
-      password.length < 8
-    ) {
-      redirect(`${rutaFicha}?admin=campos`);
-    }
-
-    let resultado = "error";
-
-    try {
-      const { user } = await authAdmin.api.signUpEmail({
-        body: {
-          name: name.trim(),
-          email: email.trim().toLowerCase(),
-          password,
-          restauranteId: id,
-        },
-      });
-
-      const cuenta = await prisma.admin.findUnique({
-        where: { id: user.id, restauranteId: id },
-        select: { id: true },
-      });
-
-      if (cuenta) {
-        resultado = "creado";
-      }
-    } catch {
-      console.error("No se pudo crear la cuenta de administrador.");
-    }
-
-    redirect(`${rutaFicha}?admin=${resultado}`);
-  }
+  const [administradores, { error, resultado, admin, editarAdmin: editarAdminId }] =
+    await Promise.all([obtenerAdministradores(id), searchParams]);
 
   return (
     <RestauranteDetallePage
       restaurante={restaurante}
-      guardarCambios={guardarCambios}
+      guardarCambios={editarRestaurante.bind(null, id)}
+      cambiarEstado={cambiarEstadoRestaurante.bind(null, id)}
       faltanCampos={error === "campos"}
-      cambiarEstado={cambiarEstado}
-      resultadoAdmin={admin}
-      crearAdmin={crearAdmin}
+      resultadoRestaurante={resultado}
+      administradores={{
+        ...administradores,
+        resultadoAdmin: admin,
+        editarAdminId,
+        crearAdmin: crearAdmin.bind(null, id),
+        editarAdmin: editarAdmin.bind(null, id),
+        cambiarEstadoAdmin: cambiarEstadoAdmin.bind(null, id),
+      }}
     />
   );
 }
