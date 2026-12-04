@@ -14,16 +14,21 @@ import { duracionSesionCowPay, vencimientoAlCrearSesion } from "./duracion-sesio
 export const authComensal = betterAuth({
   basePath: "/api/auth/comensal",
   advanced: { cookiePrefix: "cowpay-comensal" },
+  // Cuando llega un login, el adaptador permite que Better Auth lea y escriba
+  // en PostgreSQL con el cliente Prisma de ../db/prisma.ts.
   database: prismaAdapter(prisma, {
     provider: "postgresql",
     transaction: true,
   }),
+  // Better Auth busca al usuario por correo o por username en Comensal.
+  // Para validar su clave compara lo escrito con el hash de CredencialComensal.
   user: { modelName: "Comensal" },
   account: {
     modelName: "CredencialComensal",
     // Al volver de Google, Better Auth usa la cookie para validar que el navegador inició el flujo.
     storeStateStrategy: "cookie",
   },
+  // Si la clave coincide, guarda una sesión ligada al usuario y envía su cookie al navegador.
   session: { modelName: "SessionComensal", ...duracionSesionCowPay },
   databaseHooks: { session: vencimientoAlCrearSesion },
   verification: { modelName: "VerificacionComensal" },
@@ -38,6 +43,8 @@ export const authComensal = betterAuth({
 });
 
 export const requerirSesionComensal = cache(async () => {
+  // headers() lee la petición actual, incluida la cookie. Better Auth usa sus
+  // datos para encontrar la sesión y comprobar si sigue vigente.
   const sesion = await authComensal.api.getSession({ headers: await headers() });
 
   if (!sesion) redirect("/login");

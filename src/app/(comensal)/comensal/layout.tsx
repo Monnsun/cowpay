@@ -6,6 +6,8 @@ import styles from "../../../features/comensal/styles/InicioComensalPage.module.
 import { requerirSesionComensal } from "../../../server/auth/comensal";
 
 export default async function Layout({ children }: { children: ReactNode }) {
+  // El servidor comprueba la sesión antes de mostrar cualquier página de este panel.
+  // Si falta o venció, requerirSesionComensal redirige a /login.
   const { user } = await requerirSesionComensal();
 
   return (

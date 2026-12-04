@@ -3,14 +3,16 @@ import { PrismaClient } from "./../../generated/prisma/client";
 
 // Prepara el cliente que permite al servidor consultar PostgreSQL.
 function crearClientePrisma() {
-  // Lee la direccion desde el entorno; el valor secreto va en .env, nunca escrito en el codigo.
+  // DATABASE_URL indica a qué servidor y base de PostgreSQL conectarse.
+  // Next.js carga esta variable de .env en el servidor.
   const direccion = process.env.DATABASE_URL;
 
   if (!direccion) {
     throw new Error("Falta DATABASE_URL en el archivo .env");
   }
 
-  // Adapta la conexion PostgreSQL para que Prisma pueda usarla.
+  // PrismaPg comunica Prisma con PostgreSQL. El cliente generado da acceso
+  // a los modelos de schema.prisma, por ejemplo prisma.comensal.
   const adapter = new PrismaPg({ connectionString: direccion });
   return new PrismaClient({ adapter });
 }

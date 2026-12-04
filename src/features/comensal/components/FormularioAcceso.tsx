@@ -62,6 +62,8 @@ export function FormularioAcceso({
   }
 
   async function revisarFormulario(evento: SubmitEvent<HTMLFormElement>) {
+    // React llama esta función en onSubmit. Evitamos que el navegador recargue
+    // la página para poder validar y enviar el formulario desde JavaScript.
     evento.preventDefault();
     if (enviando) return;
 
@@ -73,6 +75,8 @@ export function FormularioAcceso({
       return;
     }
 
+    // FormData reúne los valores usando el atributo name de cada campo.
+    // Por ejemplo, el login luego lee datos.get("identificador").
     const datos = new FormData(formulario);
     if (
       confirmarClave &&
@@ -90,15 +94,18 @@ export function FormularioAcceso({
     setEnviando(true);
 
     try {
-      // Cada operación devuelve null si tuvo éxito o un texto para mostrar si falló.
+      // En el login, alEnviar es iniciarSesion. await espera el resultado de
+      // esa función mientras el botón muestra el estado de carga.
       const errorEnvio = await alEnviar(datos);
       setError(errorEnvio !== null);
       setMensaje(errorEnvio ?? "");
+      // ?.() ejecuta la función solo si la pantalla la proporcionó.
       if (errorEnvio === null) alCompletar?.();
     } catch {
       setError(true);
       setMensaje("No se pudo completar la solicitud. Inténtalo de nuevo.");
     } finally {
+      // Vuelve a habilitar el botón tanto si la petición termina bien como si falla.
       setEnviando(false);
     }
   }

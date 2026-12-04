@@ -37,6 +37,16 @@ En Next.js, los archivos de `app` renderizan en el servidor por defecto. Un comp
 
 El código de [Mesero](../src/server/auth/mesero.ts) es un buen ejemplo corto. [El acceso de personal](../src/server/auth/personal.ts) reutiliza la configuración para Mesero, Cocina y Caja con modelos y cookies separados. Comensal también admite nombre de usuario y, si está configurado, Google.
 
+### Sigue un login de principio a fin
+
+1. En [EntrarPage.tsx](../src/features/comensal/pages/EntrarPage.tsx), los campos tienen `name="identificador"` y `name="password"`. Al pulsar **Entrar**, [FormularioAcceso.tsx](../src/features/comensal/components/FormularioAcceso.tsx) crea un `FormData` con esos nombres y llama a `iniciarSesion(datos)` a través de `alEnviar`.
+2. `iniciarSesion` está marcada con `async`, así que devuelve una promesa. Dentro, `await` espera la respuesta de la API y luego continúa la función. Con un valor como `ana@ejemplo.com` usa `signIn.email`. Con `ana` usa `signIn.username`. [auth-client.ts](../src/features/comensal/auth-client.ts) coloca ambas peticiones bajo `/api/auth/comensal`.
+3. [route.ts](../src/app/api/auth/comensal/%5B...all%5D/route.ts) recibe la petición y la pasa a Better Auth. En [comensal.ts](../src/server/auth/comensal.ts), `prismaAdapter(prisma, ...)` conecta Better Auth al cliente de Prisma. [prisma.ts](../src/server/db/prisma.ts) crea ese cliente usando `DATABASE_URL` del servidor.
+4. Better Auth busca la cuenta en `Comensal`, compara la contraseña enviada con el hash de `CredencialComensal` y, si coincide, crea una fila en `SessionComensal`. La respuesta HTTP indica al navegador que guarde la cookie de sesión.
+5. `iniciarSesion` devuelve `null` si la API confirmó el acceso o un mensaje si falló. Con `null`, el formulario ejecuta `alCompletar`, que abre `/comensal`. El [layout de comensal](../src/app/%28comensal%29/comensal/layout.tsx) comprueba la sesión a partir de la cookie antes de mostrar el panel.
+
+Para seguir otro formulario, empieza por `onSubmit` o `action`. Busca qué nombres lee en `FormData`, qué función se llama y en qué punto consulta Prisma. En [Cuentas de personal](../src/app/admin/%28panel%29/personal/page.tsx), por ejemplo, el formulario pasa los campos a la acción `gestionarPersonal`. Su caso `"editar"` llama a `editarCuentaPersonal`, que abre la transacción que guarda la cuenta.
+
 ## Cómo se organizan las cuentas
 
 En [schema.prisma](../prisma/schema.prisma), cada rol tiene su propio modelo de usuario y sus tablas de credenciales, sesiones y verificaciones. `Restaurante` guarda la información del negocio. El campo `restauranteId` liga a los Admin y al personal a un restaurante. Las cuentas de Comensal y Superadmin tienen alcance propio.

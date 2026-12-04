@@ -10,19 +10,31 @@ import { FormularioAcceso } from "../components/FormularioAcceso";
 import { PresentacionAcceso } from "../components/PresentacionAcceso";
 import styles from "../styles/EntrarPage.module.css";
 
+// async hace que la función devuelva una Promise. Quien la llama puede usar
+// await para esperar el resultado sin bloquear el navegador.
 async function iniciarSesion(datos: FormData) {
+  // FormData usa los nombres de los campos. ?? "" da un texto vacío si falta el valor.
+  // Quitamos los espacios de los extremos y pasamos el identificador a minúsculas.
   const identificador = String(datos.get("identificador") ?? "").trim().toLowerCase();
+  // Conservamos la contraseña tal como fue escrita, incluidos sus espacios.
   const password = String(datos.get("password") ?? "");
+  // Un checkbox sin marcar no entra en FormData. Si está marcado, la cookie
+  // puede persistir al cerrar el navegador dentro del límite de dos horas.
   const rememberMe = datos.has("recordarme");
+  // Si la petición tarda más de 25 segundos, el navegador deja de esperar.
   const opciones = { signal: AbortSignal.timeout(25_000) };
 
   if (!identificador) return "Escribe tu correo electrónico o nombre de usuario.";
 
-  // La arroba decide qué operación de Better Auth recibe las credenciales.
+  // ? : elige solo una opción. Con @, manda el correo. Sin @, manda el usuario.
+  // await espera la respuesta de la API. El servidor llega a PostgreSQL con
+  // Better Auth y Prisma. Esta pantalla se queda con error mediante { error }.
   const { error } = identificador.includes("@")
     ? await authComensalClient.signIn.email({ email: identificador, password, rememberMe }, opciones)
     : await authComensalClient.signIn.username({ username: identificador, password, rememberMe }, opciones);
 
+  // null le indica a FormularioAcceso que llame a alCompletar. Un texto se muestra
+  // como aviso. HTTP 429 indica demasiados intentos y 5xx indica un fallo del servidor.
   if (!error) return null;
   if (error.status === 429) return "Has hecho varios intentos. Espera un momento y vuelve a intentarlo.";
   if (error.status >= 500) return "No pudimos iniciar sesión. Inténtalo de nuevo en un momento.";
@@ -41,6 +53,8 @@ export function EntrarPage({ googleHabilitado, errorGoogle }: { googleHabilitado
             <span className={styles.soloMovil}>Iniciar sesión</span>
           </h1>
           <p className={styles.soloEscritorio}>Entra para ver tus favoritos, tu historial y tus reseñas.</p>
+          {/* Primero se ejecuta alEnviar. Si devuelve null, alCompletar abre
+              /comensal, donde el servidor comprueba la cookie de sesión. */}
           <FormularioAcceso
             boton="Entrar"
             textoEnviando="Iniciando sesión…"
