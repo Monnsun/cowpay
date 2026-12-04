@@ -1,40 +1,62 @@
 /* La altura del área visible limita el panel para que solo el contenido tenga su propio desplazamiento. */
 .layout {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Fija el alto en toda la altura de la ventana. */
   height: 100vh;
+  /* Fija el alto en toda la altura visible, ajustada a las barras del navegador. */
   height: 100dvh;
 }
 
+/* Aplica este bloque al elemento que lleva la clase sidebar. */
 .sidebar {
+  /* En Flexbox, parte de 236px, no crece y no se encoge. */
   flex: 0 0 236px;
+  /* Recorta lo que queda fuera de la caja. */
   overflow: hidden;
+  /* Relleno interior vertical de 0 y horizontal de 14px. */
   padding: 0 14px;
+  /* Pinta el fondo con #374151. */
   background: #374151;
 }
 
 /* El contenido se desplaza dentro del panel y deja fija la navegación lateral. */
 .content {
+  /* Permite que este elemento comparta el espacio que sobra en Flexbox. */
   flex: 1;
+  /* Permite que la altura se reduzca hasta cero si falta espacio. */
   min-height: 0;
+  /* Permite que el ancho se reduzca hasta cero si falta espacio. */
   min-width: 0;
+  /* Permite desplazarse hacia arriba y abajo cuando el contenido es más alto. */
   overflow-y: auto;
+  /* Impide que el desplazamiento vertical se pase al contenedor exterior al llegar a un extremo. */
   overscroll-behavior-y: contain;
+  /* Relleno interior en los cuatro lados: 24px. */
   padding: 24px;
 }
 
 /* Coloca la navegación arriba y permite que se muestre el menú móvil sobre el contenido. */
 @media (max-width: 767px) {
+  /* Aplica este bloque al elemento que lleva la clase layout. */
   .layout {
+    /* Apila los hijos de arriba abajo. */
     flex-direction: column;
   }
 
+  /* Aplica este bloque al elemento que lleva la clase sidebar. */
   .sidebar {
+    /* En Flexbox, parte de el tamaño o espacio que calcula el navegador, no crece y no se encoge. */
     flex: 0 0 auto;
+    /* Permite ver lo que se sale de la caja. */
     overflow: visible;
+    /* Relleno interior vertical de 12px y horizontal de 16px. */
     padding: 12px 16px;
   }
 
+  /* Aplica este bloque al elemento que lleva la clase content. */
   .content {
+    /* Relleno interior en los cuatro lados: 16px. */
     padding: 16px;
   }
 }

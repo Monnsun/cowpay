@@ -1,9 +1,11 @@
 /* Espaciado base de la maqueta de verificación del administrador. */
 .page {
+  /* Relleno interior en los cuatro lados: 24px. */
   padding: 24px;
 }
 
 /* El `h1` se ajusta solo si está dentro de `.page`. Así el relleno del contenedor marca el primer espacio. */
 .page h1 {
+  /* Margen exterior arriba: 0. */
   margin-top: 0;
 }

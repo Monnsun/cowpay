@@ -1,5 +1,6 @@
 /* --fondo-campo permite que cada formulario use su propio color durante el autocompletado. El color de reserva es blanco. */
 .campo input {
   /* Cubre el fondo que pinta el navegador durante el autocompletado. */
+  /* Añade una sombra alrededor de la caja para separarla visualmente del fondo. */
   box-shadow: inset 0 0 0 100px var(--fondo-campo, #fff);
 }

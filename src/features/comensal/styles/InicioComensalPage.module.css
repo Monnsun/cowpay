@@ -1,86 +1,140 @@
 /* Estilos de la cuenta privada, desde la navegación y el buscador hasta el catálogo y las tarjetas de actividad. */
 .cuenta {
+  /* Pone un mínimo de toda la altura de la vista con las barras del navegador visibles al alto. */
   min-height: 100svh;
+  /* Pinta el fondo con #f3f4f6. */
   background: #f3f4f6;
+  /* Usa #15181c para el texto y los íconos que hereden ese color. */
   color: #15181c;
 }
 
+/* Aplica este bloque al elemento que lleva la clase header. */
 .header {
+  /* Pinta el fondo con #fff. */
   background: #fff;
+  /* Dibuja un borde inferior de 1px con línea continua. El color es #e6e8ec. */
   border-bottom: 1px solid #e6e8ec;
 }
 
 /* Encabezado y contenido comparten un ancho máximo de 1240 px y se centran. clamp limita el espacio lateral al achicar la pantalla. */
 .barra,
 .page {
+  /* Fija el ancho en la menor medida de min(100%, 1240px). */
   width: min(100%, 1240px);
+  /* Quita el margen vertical y centra horizontalmente cuando sobra ancho. */
   margin: 0 auto;
+  /* Relleno interior en ambos lados horizontales: clamp(16px, 4vw, 40px) (mínimo, valor adaptable y máximo). */
   padding-inline: clamp(16px, 4vw, 40px);
 }
 
+/* Aplica este bloque al elemento que lleva la clase barra. */
 .barra {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Pone un mínimo de 68px al alto. */
   min-height: 68px;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Deja clamp(18px, 4vw, 52px) (mínimo, valor adaptable y máximo) entre los elementos, sin añadir espacio a los bordes. */
   gap: clamp(18px, 4vw, 52px);
 }
 
+/* Aplica este bloque al elemento que lleva la clase marca. */
 .marca {
+  /* Mantiene la caja en la línea y acomoda sus hijos con Flexbox. */
   display: inline-flex;
+  /* Mantiene su tamaño en Flexbox, sin crecer ni encogerse. */
   flex: none;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Pone un mínimo de 44px al alto. */
   min-height: 44px;
+  /* Redondea las esquinas con 5px. */
   border-radius: 5px;
 }
 
+/* Selecciona img dentro del elemento que viene antes en el selector. */
 .marca img {
+  /* Coloca el elemento como bloque en su propia línea. */
   display: block;
+  /* Fija el ancho en 122px. */
   width: 122px;
+  /* Deja que la altura se ajuste de forma automática. */
   height: auto;
 }
 
+/* Aplica este bloque al elemento que lleva la clase nav. */
 .nav {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Permite que este elemento comparta el espacio que sobra en Flexbox. */
   flex: 1;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Deja 4px entre los elementos, sin añadir espacio a los bordes. */
   gap: 4px;
 }
 
+/* Selecciona a dentro del elemento que viene antes en el selector. */
 .nav a {
+  /* Mantiene la caja en la línea y acomoda sus hijos con Flexbox. */
   display: inline-flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Acomoda el grupo al centro en la dirección principal. */
   justify-content: center;
+  /* Pone un mínimo de 44px al alto. */
   min-height: 44px;
+  /* Deja 7px entre los elementos, sin añadir espacio a los bordes. */
   gap: 7px;
+  /* Relleno interior vertical de 0 y horizontal de 12px. */
   padding: 0 12px;
+  /* Redondea las esquinas con 8px. */
   border-radius: 8px;
+  /* Usa #515662 para el texto y los íconos que hereden ese color. */
   color: #515662;
+  /* Quita adornos del texto, como el subrayado del enlace. */
   text-decoration: none;
+  /* Da al texto un tamaño de 0.875rem. */
   font-size: 0.875rem;
+  /* Deja el trazo del texto en peso normal. */
   font-weight: 400;
+  /* Mantiene el texto en un solo renglón. */
   white-space: nowrap;
 }
 
+/* La coma aplica este mismo bloque a los 2 selectores de la lista. */
 .nav a svg,
 .nav .perfilMovil {
+  /* Oculta el elemento y elimina el espacio que ocupaba. */
   display: none;
 }
 
+/* Selecciona este elemento cuando el puntero pasa por encima. */
 .nav a:hover {
+  /* Pinta el fondo con #e9f2e8. */
   background: #e9f2e8;
+  /* Usa #246a27 para el texto y los íconos que hereden ese color. */
   color: #246a27;
 }
 
 /* NavCuentaComensal marca la ruta activa con aria-current. El selector cambia el color y el grosor solo de ese enlace. */
 .nav a[aria-current="page"] {
+  /* Usa #216324 para el texto y los íconos que hereden ese color. */
   color: #216324;
+  /* Pone el texto en negrita. */
   font-weight: 700;
 }
 
+/* Aplica este bloque al elemento que lleva la clase herramientas. */
 .herramientas {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Deja 12px entre los elementos, sin añadir espacio a los bordes. */
   gap: 12px;
+  /* Margen exterior a la izquierda: el tamaño o espacio que calcula el navegador. */
   margin-left: auto;
 }
 
@@ -88,714 +142,1160 @@
 .amigos,
 .notificaciones,
 .perfil {
+  /* Conserva su lugar y sirve de referencia para hijos con position: absolute. */
   position: relative;
 }
 
+/* La coma aplica este mismo bloque a los 3 selectores de la lista. */
 .amigos summary,
 .notificaciones summary,
 .perfil summary {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Acomoda el grupo al centro en la dirección principal. */
   justify-content: center;
+  /* Deja 6px entre los elementos, sin añadir espacio a los bordes. */
   gap: 6px;
+  /* Pone un mínimo de 44px al ancho. */
   min-width: 44px;
+  /* Pone un mínimo de 44px al alto. */
   min-height: 44px;
+  /* Relleno interior vertical de 0 y horizontal de 10px. */
   padding: 0 10px;
+  /* Redondea las esquinas con 9px. */
   border-radius: 9px;
+  /* Quita las viñetas o la numeración de la lista. */
   list-style: none;
+  /* Usa #495449 para el texto y los íconos que hereden ese color. */
   color: #495449;
+  /* Da al texto un tamaño de 0.875rem. */
   font-size: 0.875rem;
+  /* Ajusta el grosor del texto a 600 dentro de los pesos disponibles de la fuente. */
   font-weight: 600;
+  /* Mantiene el texto en un solo renglón. */
   white-space: nowrap;
+  /* Muestra el cursor de mano al pasar por este control. */
   cursor: pointer;
 }
 
+/* La coma aplica este mismo bloque a los 3 selectores de la lista. */
 .amigos summary::-webkit-details-marker,
 .notificaciones summary::-webkit-details-marker,
 .perfil summary::-webkit-details-marker {
+  /* Oculta el elemento y elimina el espacio que ocupaba. */
   display: none;
 }
 
+/* La coma aplica este mismo bloque a los 2 selectores de la lista. */
 .notificaciones summary,
 .perfil summary {
+  /* Redondea las esquinas con 24px. */
   border-radius: 24px;
+  /* Pinta el fondo con #f2f3f5. */
   background: #f2f3f5;
 }
 
+/* Selecciona summary dentro del elemento que viene antes en el selector. */
 .amigos summary {
+  /* Usa #515662 para el texto y los íconos que hereden ese color. */
   color: #515662;
+  /* Deja el trazo del texto en peso normal. */
   font-weight: 400;
 }
 
+/* Aplica este bloque al elemento que lleva la clase iniciales. */
 .iniciales {
+  /* Organiza los hijos en una cuadrícula. */
   display: grid;
+  /* Mantiene su tamaño en Flexbox, sin crecer ni encogerse. */
   flex: none;
+  /* Fija el ancho en 27px. */
   width: 27px;
+  /* Fija el alto en 27px. */
   height: 27px;
+  /* Centra los hijos en horizontal y vertical. */
   place-items: center;
+  /* Redondea el contorno al 50% para formar un círculo si la caja es cuadrada. */
   border-radius: 50%;
+  /* Pinta el fondo con #fff. */
   background: #fff;
+  /* Usa #15181c para el texto y los íconos que hereden ese color. */
   color: #15181c;
+  /* Da al texto un tamaño de 0.6875rem. */
   font-size: 0.6875rem;
+  /* Pone el texto en negrita. */
   font-weight: 700;
 }
 
+/* Aplica este bloque al elemento que lleva la clase nombrePerfil. */
 .nombrePerfil {
+  /* Pone un máximo de 7rem al ancho. */
   max-width: 7rem;
+  /* Recorta lo que queda fuera de la caja. */
   overflow: hidden;
+  /* Muestra puntos suspensivos al final cuando el texto se recorta. */
   text-overflow: ellipsis;
 }
 
+/* La coma aplica este mismo bloque a los 3 selectores de la lista. */
 .amigos summary:hover,
 .notificaciones summary:hover,
 .perfil summary:hover {
+  /* Pinta el fondo con #e9f2e8. */
   background: #e9f2e8;
+  /* Usa #246a27 para el texto y los íconos que hereden ese color. */
   color: #246a27;
 }
 
 /* La caja sale 8 px debajo de su botón. Amigos se alinea a la izquierda; los otros paneles se alinean a la derecha. */
 .menuCuenta {
+  /* Saca la caja del flujo y la coloca respecto al contenedor de referencia. */
   position: absolute;
+  /* Da a esta caja el nivel 12 al superponerla con las demás. */
   z-index: 12;
+  /* Coloca el elemento arriba con una distancia de calc(100% + 8px) (tamaño calculado). */
   top: calc(100% + 8px);
+  /* Coloca el elemento a la derecha con una distancia de 0. */
   right: 0;
+  /* Fija el ancho en 218px. */
   width: 218px;
+  /* Relleno interior en los cuatro lados: 12px. */
   padding: 12px;
+  /* Dibuja un borde alrededor de 1px con línea continua. El color es #dfe5de. */
   border: 1px solid #dfe5de;
+  /* Redondea las esquinas con 12px. */
   border-radius: 12px;
+  /* Pinta el fondo con #fff. */
   background: #fff;
 }
 
+/* Selecciona .menuCuenta dentro del elemento que viene antes en el selector. */
 .amigos .menuCuenta {
+  /* Deja que el navegador resuelva la posición a la derecha. */
   right: auto;
+  /* Coloca el elemento a la izquierda con una distancia de 0. */
   left: 0;
 }
 
+/* Selecciona p dentro del elemento que viene antes en el selector. */
 .menuCuenta p {
+  /* Margen exterior arriba de 5px, a los lados de 0 y abajo de 0. */
   margin: 5px 0 0;
+  /* Usa #545d54 para el texto y los íconos que hereden ese color. */
   color: #545d54;
+  /* Da al texto un tamaño de 0.875rem. */
   font-size: 0.875rem;
+  /* Fija la altura de cada renglón en 1.45 veces el tamaño de la letra. */
   line-height: 1.45;
 }
 
+/* Selecciona a dentro del elemento que viene antes en el selector. */
 .menuCuenta a {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Pone un mínimo de 36px al alto. */
   min-height: 36px;
+  /* Relleno interior en ambos lados horizontales: 6px. */
   padding-inline: 6px;
+  /* Usa #246a27 para el texto y los íconos que hereden ese color. */
   color: #246a27;
+  /* Da al texto un tamaño de 0.875rem. */
   font-size: 0.875rem;
 }
 
+/* Aplica este bloque al elemento que lleva la clase page. */
 .page {
+  /* Relleno interior arriba: 34px, abajo: 48px. */
   padding-block: 34px 48px;
 }
 
+/* Selecciona h1 dentro del elemento que viene antes en el selector. */
 .titulo h1 {
+  /* Margen exterior arriba de 0, a los lados de 0 y abajo de 7px. */
   margin: 0 0 7px;
+  /* Da al texto un tamaño de 2rem. */
   font-size: 2rem;
+  /* Fija la altura de cada renglón en 1.12 veces el tamaño de la letra. */
   line-height: 1.12;
+  /* Acerca las letras 0.03em. */
   letter-spacing: -0.03em;
+  /* Permite cortar palabras largas si ya no caben en la línea. */
   overflow-wrap: anywhere;
 }
 
+/* La coma aplica este mismo bloque a los 4 selectores de la lista. */
 .titulo p,
 .textoQr > span,
 .ayudaQr,
 .tarjeta p {
+  /* Quita el margen exterior de los cuatro lados. */
   margin: 0;
+  /* Usa #545d54 para el texto y los íconos que hereden ese color. */
   color: #545d54;
+  /* Fija la altura de cada renglón en 1.5 veces el tamaño de la letra. */
   line-height: 1.5;
 }
 
+/* Aplica este bloque al elemento que lleva la clase qr. */
 .qr {
+  /* Margen exterior arriba: 24px. */
   margin-top: 24px;
+  /* Dibuja un borde alrededor de 1px con línea continua. El color es #ebedf0. */
   border: 1px solid #ebedf0;
+  /* Redondea las esquinas con 18px. */
   border-radius: 18px;
+  /* Pinta el fondo con #f0f1f2. */
   background: #f0f1f2;
 }
 
 /* El panel QR distribuye icono, texto flexible y acción en tres columnas. Al abrirlo, la flecha gira y aparece la ayuda. */
 .qr summary {
+  /* Organiza los hijos en una cuadrícula. */
   display: grid;
+  /* Organiza columnas en este orden: ajustada al contenido, 1fr del reparto, con mínimo cero, ajustada al contenido. */
   grid-template-columns: auto minmax(0, 1fr) auto;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Deja 14px entre los elementos, sin añadir espacio a los bordes. */
   gap: 14px;
+  /* Pone un mínimo de 96px al alto. */
   min-height: 96px;
+  /* Relleno interior vertical de 14px y horizontal de 20px. */
   padding: 14px 20px;
+  /* Conserva el redondeo de su elemento padre. */
   border-radius: inherit;
+  /* Muestra el cursor de mano al pasar por este control. */
   cursor: pointer;
+  /* Quita las viñetas o la numeración de la lista. */
   list-style: none;
 }
 
+/* Selecciona summary::-webkit-details-marker dentro del elemento que viene antes en el selector. */
 .qr summary::-webkit-details-marker {
+  /* Oculta el elemento y elimina el espacio que ocupaba. */
   display: none;
 }
 
+/* Selecciona este elemento cuando el puntero pasa por encima. */
 .qr summary:hover {
+  /* Pinta el fondo con #ebedef. */
   background: #ebedef;
 }
 
+/* Aplica este bloque al elemento que lleva la clase iconoQr. */
 .iconoQr {
+  /* Organiza los hijos en una cuadrícula. */
   display: grid;
+  /* Fija el ancho en 48px. */
   width: 48px;
+  /* Fija el alto en 48px. */
   height: 48px;
+  /* Centra los hijos en horizontal y vertical. */
   place-items: center;
+  /* Redondea las esquinas con 10px. */
   border-radius: 10px;
+  /* Pinta el fondo con #fff. */
   background: #fff;
+  /* Usa #202520 para el texto y los íconos que hereden ese color. */
   color: #202520;
 }
 
+/* Aplica este bloque al elemento que lleva la clase textoQr. */
 .textoQr {
+  /* Organiza los hijos en una cuadrícula. */
   display: grid;
+  /* Deja 4px entre los elementos, sin añadir espacio a los bordes. */
   gap: 4px;
 }
 
+/* El signo > selecciona un hijo directo del elemento anterior. */
 .textoQr > span {
+  /* Da al texto un tamaño de 0.875rem. */
   font-size: 0.875rem;
 }
 
+/* Aplica este bloque al elemento que lleva la clase accionQr. */
 .accionQr {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Deja 6px entre los elementos, sin añadir espacio a los bordes. */
   gap: 6px;
+  /* Pone un mínimo de 44px al alto. */
   min-height: 44px;
+  /* Relleno interior en ambos lados horizontales: 12px. */
   padding-inline: 12px;
+  /* Redondea las esquinas con 8px. */
   border-radius: 8px;
+  /* Pinta el fondo con #fff. */
   background: #fff;
+  /* Usa #202520 para el texto y los íconos que hereden ese color. */
   color: #202520;
+  /* Da al texto un tamaño de 0.875rem. */
   font-size: 0.875rem;
+  /* Pone el texto en negrita. */
   font-weight: 700;
 }
 
+/* Selecciona svg dentro del elemento que viene antes en el selector. */
 .accionQr svg {
+  /* Oculta el elemento y elimina el espacio que ocupaba. */
   display: none;
 }
 
+/* Restringe el estilo a elementos que tengan el atributo indicado y, si aparece, su valor. */
 .qr[open] .accionQr svg {
+  /* Gira el elemento 180 grados. */
   transform: rotate(180deg);
 }
 
+/* Aplica este bloque al elemento que lleva la clase ayudaQr. */
 .ayudaQr {
+  /* Margen exterior vertical de 0 y horizontal de 18px. */
   margin: 0 18px;
+  /* Relleno interior arriba de 12px, a los lados de 0 y abajo de 16px. */
   padding: 12px 0 16px;
+  /* Dibuja un borde superior de 1px con línea continua. El color es #d2e1d1. */
   border-top: 1px solid #d2e1d1;
+  /* Da al texto un tamaño de 0.875rem. */
   font-size: 0.875rem;
 }
 
 /* En escritorio el catálogo ocupa el espacio libre. La columna lateral de actividad se queda entre 260 y 334 px. */
 .inicio {
+  /* Organiza los hijos en una cuadrícula. */
   display: grid;
+  /* Organiza columnas en este orden: 1fr del reparto, con mínimo cero, minmax(260px, 334px). */
   grid-template-columns: minmax(0, 1fr) minmax(260px, 334px);
+  /* Alinea los hijos al inicio. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: start;
+  /* Deja 24px entre los elementos, sin añadir espacio a los bordes. */
   gap: 24px;
+  /* Margen exterior arriba: 28px. */
   margin-top: 28px;
 }
 
 /* Al enviar la búsqueda, BuscadorComensal desplaza a esta sección. scroll-margin-top deja 16 px de aire sobre ella. */
 .catalogo {
+  /* Permite que el ancho se reduzca hasta cero si falta espacio. */
   min-width: 0;
+  /* Deja 16px arriba cuando un enlace lleva hasta esta sección. */
   scroll-margin-top: 16px;
 }
 
+/* Aplica este bloque al elemento que lleva la clase encabezadoCatalogo. */
 .encabezadoCatalogo {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Reparte el espacio entre los hijos y deja el primero y el último en los extremos. */
   justify-content: space-between;
+  /* Deja 10px entre los elementos, sin añadir espacio a los bordes. */
   gap: 10px;
+  /* Margen exterior abajo: 12px. */
   margin-bottom: 12px;
 }
 
+/* Selecciona h2 dentro del elemento que viene antes en el selector. */
 .encabezadoCatalogo h2 {
+  /* Quita el margen exterior de los cuatro lados. */
   margin: 0;
+  /* Da al texto un tamaño de 1.375rem. */
   font-size: 1.375rem;
+  /* Acerca las letras 0.02em. */
   letter-spacing: -0.02em;
 }
 
+/* Aplica este bloque al elemento que lleva la clase tituloCatalogo. */
 .tituloCatalogo {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos por la base del texto. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: baseline;
+  /* Permite pasar elementos a otra fila cuando ya no caben. */
   flex-wrap: wrap;
+  /* Deja 3px entre filas y 9px entre columnas. */
   gap: 3px 9px;
 }
 
+/* El signo > selecciona un hijo directo del elemento anterior. */
 .tituloCatalogo > span {
+  /* Usa #606672 para el texto y los íconos que hereden ese color. */
   color: #606672;
+  /* Da al texto un tamaño de 0.75rem. */
   font-size: 0.75rem;
 }
 
+/* Aplica este bloque al elemento que lleva la clase verTodos. */
 .verTodos {
+  /* Oculta el elemento y elimina el espacio que ocupaba. */
   display: none;
 }
 
+/* Aplica este bloque al elemento que lleva la clase verCatalogo. */
 .verCatalogo {
+  /* Mantiene la caja en la línea y acomoda sus hijos con Flexbox. */
   display: inline-flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Deja 6px entre los elementos, sin añadir espacio a los bordes. */
   gap: 6px;
+  /* Pone un mínimo de 44px al alto. */
   min-height: 44px;
+  /* Usa #246a27 para el texto y los íconos que hereden ese color. */
   color: #246a27;
+  /* Da al texto un tamaño de 0.875rem. */
   font-size: 0.875rem;
+  /* Pone el texto en negrita. */
   font-weight: 700;
+  /* Quita adornos del texto, como el subrayado del enlace. */
   text-decoration: none;
+  /* Mantiene el texto en un solo renglón. */
   white-space: nowrap;
 }
 
+/* Selecciona este elemento cuando el puntero pasa por encima. */
 .verCatalogo:hover {
+  /* Subraya el texto. */
   text-decoration: underline;
 }
 
+/* Aplica este bloque al elemento que lleva la clase buscador. */
 .buscador {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Deja 9px entre los elementos, sin añadir espacio a los bordes. */
   gap: 9px;
+  /* Pone un mínimo de 46px al alto. */
   min-height: 46px;
+  /* Margen exterior abajo: 16px. */
   margin-bottom: 16px;
+  /* Relleno interior en ambos lados horizontales: 13px. */
   padding-inline: 13px;
+  /* Dibuja un borde alrededor de 1px con línea continua. El color es #a7b3a7. */
   border: 1px solid #a7b3a7;
+  /* Redondea las esquinas con 10px. */
   border-radius: 10px;
+  /* Pinta el fondo con #fff. */
   background: #fff;
+  /* Usa #545d54 para el texto y los íconos que hereden ese color. */
   color: #545d54;
 }
 
 /* Si el campo recibe el foco, se dibuja un borde alrededor de todo el buscador, incluida la lupa. */
 .buscador:focus-within {
+  /* Dibuja el contorno (2px solid #2a7d2a) sin alterar el tamaño de la caja. */
   outline: 2px solid #2a7d2a;
+  /* Mueve el contorno 1px hacia adentro. */
   outline-offset: -1px;
 }
 
+/* Selecciona svg dentro del elemento que viene antes en el selector. */
 .buscador svg {
+  /* Mantiene su tamaño en Flexbox, sin crecer ni encogerse. */
   flex: none;
 }
 
+/* Selecciona input dentro del elemento que viene antes en el selector. */
 .buscador input {
+  /* Ocupa todo el ancho disponible en su contenedor. */
   width: 100%;
+  /* Permite que el ancho se reduzca hasta cero si falta espacio. */
   min-width: 0;
+  /* Pone un mínimo de 44px al alto. */
   min-height: 44px;
+  /* Quita el relleno interior de los cuatro lados. */
   padding: 0;
+  /* Quita el borde alrededor. */
   border: 0;
+  /* Deja ver el fondo que hay detrás de este elemento. */
   background: transparent;
+  /* Usa #202520 para el texto y los íconos que hereden ese color. */
   color: #202520;
+  /* Conserva el tamaño y la fuente del elemento padre, también en este control. */
   font: inherit;
 }
 
+/* Selecciona el texto de ejemplo del campo. */
 .buscador input::placeholder {
+  /* Usa #545d54 para el texto y los íconos que hereden ese color. */
   color: #545d54;
 }
 
 /* El buscador del encabezado mide entre 170 y 300 px. En un ancho menor se usa el campo que está dentro de la página. */
 .buscadorBarra {
+  /* Fija el ancho en clamp(170px, 21vw, 300px) (mínimo, valor adaptable y máximo). */
   width: clamp(170px, 21vw, 300px);
+  /* Pone un mínimo de 38px al alto. */
   min-height: 38px;
+  /* Quita el margen exterior de los cuatro lados. */
   margin: 0;
+  /* Pinta el borde con transparente. */
   border-color: transparent;
+  /* Pinta el fondo con #f2f3f5. */
   background: #f2f3f5;
 }
 
+/* Selecciona input dentro del elemento que viene antes en el selector. */
 .buscadorBarra input {
+  /* Pone un mínimo de 36px al alto. */
   min-height: 36px;
+  /* Da al texto un tamaño de 0.875rem. */
   font-size: 0.875rem;
 }
 
+/* Aplica este bloque al elemento que lleva la clase buscadorMovil. */
 .buscadorMovil {
+  /* Oculta el elemento y elimina el espacio que ocupaba. */
   display: none;
+  /* Margen exterior arriba de 18px, a los lados de 0 y abajo de 0. */
   margin: 18px 0 0;
 }
 
 /* La lista de RestaurantesCercanos se acomoda en tres columnas del mismo ancho. minmax(0, 1fr) permite que cada una se haga más estrecha. */
 .restaurantes {
+  /* Organiza los hijos en una cuadrícula. */
   display: grid;
+  /* Crea 3 columnas iguales, que se reparten el espacio disponible. */
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* Deja 14px entre los elementos, sin añadir espacio a los bordes. */
   gap: 14px;
+  /* Quita el margen exterior de los cuatro lados. */
   margin: 0;
+  /* Quita el relleno interior de los cuatro lados. */
   padding: 0;
+  /* Quita las viñetas o la numeración de la lista. */
   list-style: none;
 }
 
+/* Aplica este bloque al elemento que lleva la clase restaurante. */
 .restaurante {
+  /* Conserva su lugar y sirve de referencia para hijos con position: absolute. */
   position: relative;
+  /* Recorta lo que queda fuera de la caja. */
   overflow: hidden;
+  /* Dibuja un borde alrededor de 1px con línea continua. El color es #e1e4e9. */
   border: 1px solid #e1e4e9;
+  /* Redondea las esquinas con 12px. */
   border-radius: 12px;
+  /* Pinta el fondo con #fff. */
   background: #fff;
 }
 
 /* Se reserva una caja panorámica antes de que llegue la imagen. object-fit: cover la llena recortando lo que sobra. */
 .fotoRestaurante {
+  /* Conserva su lugar y sirve de referencia para hijos con position: absolute. */
   position: relative;
+  /* Conserva la proporción ancho / alto de 1.9. */
   aspect-ratio: 1.9;
+  /* Pinta el fondo con #e5ebe3. */
   background: #e5ebe3;
 }
 
+/* Selecciona img dentro del elemento que viene antes en el selector. */
 .fotoRestaurante img {
+  /* Hace que la imagen llene su caja, recortando lo que sobre. */
   object-fit: cover;
 }
 
+/* Aplica este bloque al elemento que lleva la clase datosRestaurante. */
 .datosRestaurante {
+  /* Permite que el ancho se reduzca hasta cero si falta espacio. */
   min-width: 0;
+  /* Relleno interior en los cuatro lados: 12px. */
   padding: 12px;
 }
 
+/* Selecciona h3 dentro del elemento que viene antes en el selector. */
 .datosRestaurante h3 {
+  /* Quita el margen exterior de los cuatro lados. */
   margin: 0;
+  /* Da al texto un tamaño de 1rem. */
   font-size: 1rem;
+  /* Fija la altura de cada renglón en 1.24 veces el tamaño de la letra. */
   line-height: 1.24;
 }
 
+/* Selecciona p dentro del elemento que viene antes en el selector. */
 .datosRestaurante p {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Deja 6px entre los elementos, sin añadir espacio a los bordes. */
   gap: 6px;
+  /* Permite pasar elementos a otra fila cuando ya no caben. */
   flex-wrap: wrap;
+  /* Margen exterior arriba de 6px, a los lados de 0 y abajo de 0. */
   margin: 6px 0 0;
+  /* Usa #545d54 para el texto y los íconos que hereden ese color. */
   color: #545d54;
+  /* Da al texto un tamaño de 0.875rem. */
   font-size: 0.875rem;
 }
 
+/* La coma aplica este mismo bloque a los 2 selectores de la lista. */
 .datosRestaurante p span:last-child,
 .valoraciones span {
+  /* Mantiene la caja en la línea y acomoda sus hijos con Flexbox. */
   display: inline-flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Deja 4px entre los elementos, sin añadir espacio a los bordes. */
   gap: 4px;
 }
 
 /* Flex permite que las etiquetas de Google y CowPay bajen de línea juntas con su respectiva estrella. */
 .valoraciones {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Permite pasar elementos a otra fila cuando ya no caben. */
   flex-wrap: wrap;
+  /* Deja 5px entre los elementos, sin añadir espacio a los bordes. */
   gap: 5px;
+  /* Margen exterior arriba: 9px. */
   margin-top: 9px;
 }
 
+/* Selecciona span dentro del elemento que viene antes en el selector. */
 .valoraciones span {
+  /* Relleno interior vertical de 3px y horizontal de 7px. */
   padding: 3px 7px;
+  /* Redondea las esquinas con 12px. */
   border-radius: 12px;
+  /* Pinta el fondo con #eff1ef. */
   background: #eff1ef;
+  /* Usa #394139 para el texto y los íconos que hereden ese color. */
   color: #394139;
+  /* Da al texto un tamaño de 0.75rem. */
   font-size: 0.75rem;
+  /* Ajusta el grosor del texto a 600 dentro de los pesos disponibles de la fuente. */
   font-weight: 600;
+  /* Mantiene el texto en un solo renglón. */
   white-space: nowrap;
 }
 
+/* Selecciona svg dentro del elemento que viene antes en el selector. */
 .valoraciones svg {
+  /* Usa #9b4c10 para el texto y los íconos que hereden ese color. */
   color: #9b4c10;
 }
 
+/* La coma aplica este mismo bloque a los 2 selectores de la lista. */
 .abierto,
 .cierre {
+  /* Fija el ancho en el tamaño del contenido, dentro del espacio disponible. */
   width: fit-content;
+  /* Relleno interior vertical de 4px y horizontal de 7px. */
   padding: 4px 7px;
+  /* Redondea las esquinas con 12px. */
   border-radius: 12px;
+  /* Pinta el fondo con #eaf5e8. */
   background: #eaf5e8;
+  /* Usa #2b662d para el texto y los íconos que hereden ese color. */
   color: #2b662d;
+  /* Da al texto un tamaño de 0.75rem. */
   font-size: 0.75rem;
+  /* Pone el texto en negrita. */
   font-weight: 700;
+  /* Mantiene el texto en un solo renglón. */
   white-space: nowrap;
 }
 
+/* Aplica este bloque al elemento que lleva la clase cierre. */
 .cierre {
+  /* Pinta el fondo con #fff2df. */
   background: #fff2df;
+  /* Usa #824818 para el texto y los íconos que hereden ese color. */
   color: #824818;
 }
 
 /* El texto de horario, hijo directo del nombre, se coloca sobre la foto. En móvil vuelve a la misma fila del nombre. */
 .nombreRestaurante > span {
+  /* Saca la caja del flujo y la coloca respecto al contenedor de referencia. */
   position: absolute;
+  /* Coloca el elemento arriba con una distancia de 10px. */
   top: 10px;
+  /* Coloca el elemento a la derecha con una distancia de 10px. */
   right: 10px;
 }
 
+/* Selecciona svg dentro del elemento que viene antes en el selector. */
 .datosRestaurante svg {
+  /* Mantiene su tamaño en Flexbox, sin crecer ni encogerse. */
   flex: none;
 }
 
+/* Aplica este bloque al elemento que lleva la clase sinResultados. */
 .sinResultados {
+  /* Quita el margen exterior de los cuatro lados. */
   margin: 0;
+  /* Relleno interior en los cuatro lados: 18px. */
   padding: 18px;
+  /* Dibuja un borde alrededor de 1px con línea continua. El color es #dfe5de. */
   border: 1px solid #dfe5de;
+  /* Redondea las esquinas con 12px. */
   border-radius: 12px;
+  /* Pinta el fondo con #fff. */
   background: #fff;
+  /* Usa #545d54 para el texto y los íconos que hereden ese color. */
   color: #545d54;
 }
 
+/* Aplica este bloque al elemento que lleva la clase actividad. */
 .actividad {
+  /* Organiza los hijos en una cuadrícula. */
   display: grid;
+  /* Deja 12px entre los elementos, sin añadir espacio a los bordes. */
   gap: 12px;
 }
 
 /* Este borde y relleno se comparten entre las páginas privadas. Las tarjetas de actividad usan el mismo diseño con menos espacio dentro. */
 .tarjeta {
+  /* Margen exterior arriba: 24px. */
   margin-top: 24px;
+  /* Relleno interior en los cuatro lados: 24px. */
   padding: 24px;
+  /* Dibuja un borde alrededor de 1px con línea continua. El color es #e1e4e9. */
   border: 1px solid #e1e4e9;
+  /* Redondea las esquinas con 14px. */
   border-radius: 14px;
+  /* Pinta el fondo con #fff. */
   background: #fff;
 }
 
+/* Selecciona .tarjeta dentro del elemento que viene antes en el selector. */
 .actividad .tarjeta {
+  /* Quita el margen exterior de los cuatro lados. */
   margin: 0;
+  /* Relleno interior en los cuatro lados: 18px. */
   padding: 18px;
 }
 
+/* Selecciona h2 dentro del elemento que viene antes en el selector. */
 .tarjeta h2 {
+  /* Margen exterior arriba de 0, a los lados de 0 y abajo de 5px. */
   margin: 0 0 5px;
+  /* Da al texto un tamaño de 1.125rem. */
   font-size: 1.125rem;
 }
 
+/* Selecciona h2 dentro del elemento que viene antes en el selector. */
 .actividad h2 {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Deja 8px entre los elementos, sin añadir espacio a los bordes. */
   gap: 8px;
+  /* Margen exterior abajo: 9px. */
   margin-bottom: 9px;
 }
 
+/* Aplica este bloque al elemento que lleva la clase icono. */
 .icono {
+  /* Margen exterior abajo: 9px. */
   margin-bottom: 9px;
+  /* Usa #246a27 para el texto y los íconos que hereden ese color. */
   color: #246a27;
 }
 
+/* Selecciona .icono dentro del elemento que viene antes en el selector. */
 .actividad .icono {
+  /* Mantiene su tamaño en Flexbox, sin crecer ni encogerse. */
   flex: none;
+  /* Quita el margen exterior de los cuatro lados. */
   margin: 0;
 }
 
+/* La coma aplica este mismo bloque a los 2 selectores de la lista. */
 .tarjeta a,
 .cerrarSesion {
+  /* Mantiene la caja en la línea y acomoda sus hijos con Flexbox. */
   display: inline-flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Deja 7px entre los elementos, sin añadir espacio a los bordes. */
   gap: 7px;
+  /* Pone un mínimo de 44px al alto. */
   min-height: 44px;
+  /* Margen exterior arriba: 8px. */
   margin-top: 8px;
+  /* Usa #246a27 para el texto y los íconos que hereden ese color. */
   color: #246a27;
+  /* Da al texto un tamaño de 0.875rem. */
   font-size: 0.875rem;
+  /* Pone el texto en negrita. */
   font-weight: 700;
+  /* Separa el subrayado 3px del texto. */
   text-underline-offset: 3px;
 }
 
+/* Selecciona a dentro del elemento que viene antes en el selector. */
 .actividad .tarjeta a {
+  /* Margen exterior arriba: 2px. */
   margin-top: 2px;
 }
 
+/* Selecciona .tituloActividad dentro del elemento que viene antes en el selector. */
 .actividad .tituloActividad {
+  /* Usa #606b60 para el texto y los íconos que hereden ese color. */
   color: #606b60;
+  /* Da al texto un tamaño de 0.75rem. */
   font-size: 0.75rem;
+  /* Separa las letras 0.02em. */
   letter-spacing: 0.02em;
+  /* Muestra las letras en mayúsculas sin cambiar el texto original. */
   text-transform: uppercase;
 }
 
+/* La coma aplica este mismo bloque a los 3 selectores de la lista. */
 .visitaNombre,
 .totalVisita,
 .cabeceraFavoritos {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Deja 8px entre los elementos, sin añadir espacio a los bordes. */
   gap: 8px;
 }
 
+/* Aplica este bloque al elemento que lleva la clase visitaNombre. */
 .visitaNombre {
+  /* Permite pasar elementos a otra fila cuando ya no caben. */
   flex-wrap: wrap;
+  /* Margen exterior abajo: 5px. */
   margin-bottom: 5px;
 }
 
+/* La coma aplica este mismo bloque a los 2 selectores de la lista. */
 .visitaNombre + p,
 .listaFavoritos p {
+  /* Da al texto un tamaño de 0.8125rem. */
   font-size: 0.8125rem;
 }
 
+/* Selecciona .totalVisita dentro del elemento que viene antes en el selector. */
 .tarjeta .totalVisita {
+  /* Reparte el espacio entre los hijos y deja el primero y el último en los extremos. */
   justify-content: space-between;
+  /* Margen exterior arriba: 12px. */
   margin-top: 12px;
+  /* Relleno interior arriba: 11px. */
   padding-top: 11px;
+  /* Dibuja un borde superior de 1px con línea continua. El color es #e6ebe5. */
   border-top: 1px solid #e6ebe5;
+  /* Da al texto un tamaño de 0.875rem. */
   font-size: 0.875rem;
 }
 
+/* Selecciona strong dentro del elemento que viene antes en el selector. */
 .totalVisita strong {
+  /* Usa #202520 para el texto y los íconos que hereden ese color. */
   color: #202520;
+  /* Da al texto un tamaño de 1.125rem. */
   font-size: 1.125rem;
+  /* Da el mismo ancho a cada dígito para que las cifras queden alineadas. */
   font-variant-numeric: tabular-nums;
 }
 
 /* La cuadrícula reparte en dos mitades los botones de ver recibo y volver a pedir. El segundo aparece deshabilitado. */
 .accionesVisita {
+  /* Organiza los hijos en una cuadrícula. */
   display: grid;
+  /* Crea 2 columnas iguales, que se reparten el espacio disponible. */
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* Deja 8px entre los elementos, sin añadir espacio a los bordes. */
   gap: 8px;
+  /* Margen exterior arriba: 10px. */
   margin-top: 10px;
 }
 
+/* La coma aplica este mismo bloque a los 3 selectores de la lista. */
 .actividad .accionesVisita a,
 .accionesVisita button,
 .actividad .planes a {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Acomoda el grupo al centro en la dirección principal. */
   justify-content: center;
+  /* Pone un mínimo de 44px al alto. */
   min-height: 44px;
+  /* Quita el margen exterior de los cuatro lados. */
   margin: 0;
+  /* Relleno interior en los cuatro lados: 7px. */
   padding: 7px;
+  /* Dibuja un borde alrededor de 1px con línea continua. El color es #dfe5de. */
   border: 1px solid #dfe5de;
+  /* Redondea las esquinas con 8px. */
   border-radius: 8px;
+  /* Pinta el fondo con #fff. */
   background: #fff;
+  /* Usa #202520 para el texto y los íconos que hereden ese color. */
   color: #202520;
+  /* Da al texto un tamaño de 0.8125rem. */
   font-size: 0.8125rem;
+  /* Pone el texto en negrita. */
   font-weight: 700;
+  /* Fija la altura de cada renglón en 1.25 veces el tamaño de la letra. */
   line-height: 1.25;
+  /* Alinea el texto al centro. */
   text-align: center;
+  /* Quita adornos del texto, como el subrayado del enlace. */
   text-decoration: none;
 }
 
+/* Selecciona este elemento cuando el puntero pasa por encima. */
 .actividad .accionesVisita a:hover {
+  /* Pinta el fondo con #f1f5f0. */
   background: #f1f5f0;
 }
 
+/* Selecciona este elemento cuando el control está desactivado. */
 .accionesVisita button:disabled {
+  /* Pinta el borde con #35383d. */
   border-color: #35383d;
+  /* Pinta el fondo con #35383d. */
   background: #35383d;
+  /* Usa #fff para el texto y los íconos que hereden ese color. */
   color: #fff;
+  /* Muestra el cursor de acción no disponible. */
   cursor: not-allowed;
 }
 
+/* Selecciona .planes dentro del elemento que viene antes en el selector. */
 .actividad .planes {
+  /* Pinta el borde con #f0e1d4. */
   border-color: #f0e1d4;
+  /* Pinta el fondo con #fff1e6. */
   background: #fff1e6;
 }
 
+/* La coma aplica este mismo bloque a los 2 selectores de la lista. */
 .planes h2,
 .planes p {
+  /* Usa #854019 para el texto y los íconos que hereden ese color. */
   color: #854019;
 }
 
+/* Selecciona p dentro del elemento que viene antes en el selector. */
 .planes p {
+  /* Da al texto un tamaño de 0.875rem. */
   font-size: 0.875rem;
 }
 
+/* Selecciona a dentro del elemento que viene antes en el selector. */
 .actividad .planes a {
+  /* Deja 6px entre los elementos, sin añadir espacio a los bordes. */
   gap: 6px;
+  /* Margen exterior arriba: 12px. */
   margin-top: 12px;
+  /* Pinta el borde con #202520. */
   border-color: #202520;
+  /* Pinta el fondo con #202520. */
   background: #202520;
+  /* Usa #fff para el texto y los íconos que hereden ese color. */
   color: #fff;
 }
 
+/* Selecciona este elemento cuando el puntero pasa por encima. */
 .actividad .planes a:hover {
+  /* Pinta el fondo con #384138. */
   background: #384138;
 }
 
+/* Aplica este bloque al elemento que lleva la clase cabeceraFavoritos. */
 .cabeceraFavoritos {
+  /* Reparte el espacio entre los hijos y deja el primero y el último en los extremos. */
   justify-content: space-between;
 }
 
+/* La coma aplica este mismo bloque a los 2 selectores de la lista. */
 .actividad .cabeceraFavoritos h2,
 .actividad .cabeceraFavoritos a {
+  /* Quita el margen exterior de los cuatro lados. */
   margin: 0;
 }
 
+/* Aplica este bloque al elemento que lleva la clase listaFavoritos. */
 .listaFavoritos {
+  /* Organiza los hijos en una cuadrícula. */
   display: grid;
+  /* Deja 8px entre los elementos, sin añadir espacio a los bordes. */
   gap: 8px;
+  /* Quita el margen exterior de los cuatro lados. */
   margin: 0;
+  /* Quita el relleno interior de los cuatro lados. */
   padding: 0;
+  /* Quita las viñetas o la numeración de la lista. */
   list-style: none;
 }
 
 /* La miniatura ocupa 44 px, el nombre el espacio que queda y el corazón el ancho de su icono. */
 .listaFavoritos li {
+  /* Organiza los hijos en una cuadrícula. */
   display: grid;
+  /* Organiza columnas en este orden: 44px, 1fr del reparto, con mínimo cero, ajustada al contenido. */
   grid-template-columns: 44px minmax(0, 1fr) auto;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Deja 8px entre los elementos, sin añadir espacio a los bordes. */
   gap: 8px;
+  /* Relleno interior arriba: 8px. */
   padding-top: 8px;
+  /* Dibuja un borde superior de 1px con línea continua. El color es #e6ebe5. */
   border-top: 1px solid #e6ebe5;
 }
 
+/* Selecciona img dentro del elemento que viene antes en el selector. */
 .listaFavoritos img {
+  /* Redondea las esquinas con 8px. */
   border-radius: 8px;
+  /* Hace que la imagen llene su caja, recortando lo que sobre. */
   object-fit: cover;
 }
 
+/* Selecciona strong dentro del elemento que viene antes en el selector. */
 .listaFavoritos strong {
+  /* Da al texto un tamaño de 0.875rem. */
   font-size: 0.875rem;
 }
 
+/* Selecciona svg dentro del elemento que viene antes en el selector. */
 .listaFavoritos svg {
+  /* Usa #b12235 para el texto y los íconos que hereden ese color. */
   color: #b12235;
 }
 
+/* Aplica este bloque al elemento que lleva la clase cerrarSesion. */
 .cerrarSesion {
+  /* Relleno interior vertical de 0 y horizontal de 6px. */
   padding: 0 6px;
+  /* Quita el borde alrededor. */
   border: 0;
+  /* Redondea las esquinas con 8px. */
   border-radius: 8px;
+  /* Deja ver el fondo que hay detrás de este elemento. */
   background: transparent;
+  /* Usa #9c2019 para el texto y los íconos que hereden ese color. */
   color: #9c2019;
+  /* Muestra el cursor de mano al pasar por este control. */
   cursor: pointer;
 }
 
+/* Selecciona este elemento cuando el puntero pasa por encima. */
 .cerrarSesion:hover {
+  /* Pinta el fondo con #fff0ee. */
   background: #fff0ee;
 }
 
+/* Selecciona .vincularGoogle dentro del elemento que viene antes en el selector. */
 .tarjeta .vincularGoogle {
+  /* Fija el ancho en el tamaño del contenido, dentro del espacio disponible. */
   width: fit-content;
+  /* Margen exterior arriba: 14px. */
   margin-top: 14px;
 }
 
+/* Selecciona .cerrarSesion dentro del elemento que viene antes en el selector. */
 .menuCuenta .cerrarSesion {
+  /* Ocupa todo el ancho disponible en su contenedor. */
   width: 100%;
+  /* Margen exterior arriba: 4px. */
   margin-top: 4px;
 }
 
+/* Selecciona este elemento cuando el navegador muestra el foco, por ejemplo al usar Tab. */
 .cuenta :focus-visible {
+  /* Dibuja el contorno (2px solid #2a7d2a) sin alterar el tamaño de la caja. */
   outline: 2px solid #2a7d2a;
+  /* Separa el contorno 3px del borde. */
   outline-offset: 3px;
 }
 
+/* Selecciona este elemento cuando el elemento tiene el foco. */
 .cuenta .buscador input:focus {
+  /* Quita el contorno propio de este elemento. */
   outline: none;
 }
 
 /* En pantallas anchas, la barra y el logo crecen para repartir mejor los enlaces y el buscador. */
 @media (width > 1080px) {
+  /* Aplica este bloque al elemento que lleva la clase barra. */
   .barra {
+    /* Fija el ancho en la menor medida de min(100%, 1328px). */
     width: min(100%, 1328px);
+    /* Relleno interior a la derecha: clamp(40px, 5.7vw, 82px) (mínimo, valor adaptable y máximo). */
     padding-right: clamp(40px, 5.7vw, 82px);
+    /* Deja clamp(18px, 3.3vw, 48px) (mínimo, valor adaptable y máximo) entre los elementos, sin añadir espacio a los bordes. */
     gap: clamp(18px, 3.3vw, 48px);
   }
 
+  /* Selecciona img dentro del elemento que viene antes en el selector. */
   .marca img {
+    /* Fija el ancho en 132px. */
     width: 132px;
   }
 }
 
 /* Al bajar a 1080 px, la barra reduce huecos y cambia el buscador del encabezado por el de la página. */
 @media (width <= 1080px) {
+  /* Aplica este bloque al elemento que lleva la clase barra. */
   .barra {
+    /* Deja 16px entre los elementos, sin añadir espacio a los bordes. */
     gap: 16px;
   }
 
+  /* Aplica este bloque al elemento que lleva la clase herramientas. */
   .herramientas {
+    /* Deja 8px entre los elementos, sin añadir espacio a los bordes. */
     gap: 8px;
   }
 
+  /* La coma aplica este mismo bloque a los 2 selectores de la lista. */
   .nav a,
   .amigos summary {
+    /* Relleno interior en ambos lados horizontales: 9px. */
     padding-inline: 9px;
   }
 
+  /* Aplica este bloque al elemento que lleva la clase buscadorBarra. */
   .buscadorBarra {
+    /* Oculta el elemento y elimina el espacio que ocupaba. */
     display: none;
   }
 
+  /* Aplica este bloque al elemento que lleva la clase buscadorMovil. */
   .buscadorMovil {
+    /* Usa Flexbox para acomodar los elementos en fila o columna. */
     display: flex;
   }
 }
 
 /* La actividad baja del lateral a una fila de tres tarjetas debajo del catálogo. */
 @media (width <= 950px) {
+  /* Aplica este bloque al elemento que lleva la clase inicio. */
   .inicio {
+    /* Crea una sola columna que ocupa el espacio libre y puede encogerse hasta cero. */
     grid-template-columns: minmax(0, 1fr);
+    /* Deja 24px entre los elementos, sin añadir espacio a los bordes. */
     gap: 24px;
   }
 
+  /* Aplica este bloque al elemento que lleva la clase actividad. */
   .actividad {
+    /* Crea 3 columnas iguales, que se reparten el espacio disponible. */
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
@@ -804,163 +1304,255 @@
 @media (width <= 750px), (width <= 960px) and (height <= 500px) and (orientation: landscape) {
   /* safe-area-inset-bottom reserva el hueco que necesitan la barra fija y el área de gestos de algunos teléfonos. */
   .cuenta {
+    /* Relleno interior abajo: calc(62px + env(safe-area-inset-bottom)) (tamaño calculado). */
     padding-bottom: calc(62px + env(safe-area-inset-bottom));
   }
 
+  /* Aplica este bloque al elemento que lleva la clase barra. */
   .barra {
+    /* Pone un mínimo de 60px al alto. */
     min-height: 60px;
   }
 
+  /* Selecciona img dentro del elemento que viene antes en el selector. */
   .marca img {
+    /* Fija el ancho en 112px. */
     width: 112px;
   }
 
+  /* Aplica este bloque al elemento que lleva la clase nav. */
   .nav {
+    /* Fija su posición respecto a la ventana al desplazarse. */
     position: fixed;
+    /* Da a esta caja el nivel 10 al superponerla con las demás. */
     z-index: 10;
+    /* Ajusta ambos bordes horizontales a 0. */
     inset-inline: 0;
+    /* Alinea el elemento al borde vertical final con 0 de distancia. */
     inset-block-end: 0;
+    /* Organiza los hijos en una cuadrícula. */
     display: grid;
+    /* Crea 4 columnas iguales, que se reparten el espacio disponible. */
     grid-template-columns: repeat(4, minmax(0, 1fr));
+    /* Deja 2px entre los elementos, sin añadir espacio a los bordes. */
     gap: 2px;
+    /* Relleno interior arriba de 4px, a los lados de 8px y abajo de calc(4px + env(safe-area-inset-bottom)) (tamaño calculado). */
     padding: 4px 8px calc(4px + env(safe-area-inset-bottom));
+    /* Dibuja un borde superior de 1px con línea continua. El color es #dfe5de. */
     border-top: 1px solid #dfe5de;
+    /* Pinta el fondo con #fff. */
     background: #fff;
   }
 
+  /* Selecciona a dentro del elemento que viene antes en el selector. */
   .nav a {
+    /* Apila los hijos de arriba abajo. */
     flex-direction: column;
+    /* Deja 4px entre los elementos, sin añadir espacio a los bordes. */
     gap: 4px;
+    /* Pone un mínimo de 52px al alto. */
     min-height: 52px;
+    /* Relleno interior en los cuatro lados: 4px. */
     padding: 4px;
+    /* Da al texto un tamaño de 0.75rem. */
     font-size: 0.75rem;
   }
 
+  /* Restringe el estilo a elementos que tengan el atributo indicado y, si aparece, su valor. */
   .nav a[aria-current="page"] {
+    /* Pinta el fondo con #e9f2e8. */
     background: #e9f2e8;
   }
 
+  /* Selecciona svg dentro del elemento que viene antes en el selector. */
   .nav a svg {
+    /* Coloca el elemento como bloque en su propia línea. */
     display: block;
   }
 
+  /* Selecciona .perfilMovil dentro del elemento que viene antes en el selector. */
   .nav .perfilMovil {
+    /* Mantiene la caja en la línea y acomoda sus hijos con Flexbox. */
     display: inline-flex;
   }
 
+  /* La coma aplica este mismo bloque a los 4 selectores de la lista. */
   .nav a.soloEscritorio,
   .amigos,
   .perfil,
   .verCatalogo {
+    /* Oculta el elemento y elimina el espacio que ocupaba. */
     display: none;
   }
 
+  /* Aplica este bloque al elemento que lleva la clase page. */
   .page {
+    /* Relleno interior arriba: 24px, abajo: 24px. */
     padding-block: 24px 24px;
   }
 
   /* :is reúne varios controles. El margen de desplazamiento deja espacio para que el foco no quede bajo la barra. */
   .page :is(a, button, input, summary) {
+    /* Deja espacio abajo al llevar la sección a la vista: calc(70px + env(safe-area-inset-bottom)) (tamaño calculado). */
     scroll-margin-bottom: calc(70px + env(safe-area-inset-bottom));
   }
 
+  /* Selecciona h1 dentro del elemento que viene antes en el selector. */
   .titulo h1 {
+    /* Da al texto un tamaño de 1.75rem. */
     font-size: 1.75rem;
   }
 
+  /* Aplica este bloque al elemento que lleva la clase qr. */
   .qr {
+    /* Margen exterior arriba: 18px. */
     margin-top: 18px;
   }
 
+  /* Selecciona summary dentro del elemento que viene antes en el selector. */
   .qr summary {
+    /* Pone un mínimo de 70px al alto. */
     min-height: 70px;
+    /* Relleno interior vertical de 11px y horizontal de 12px. */
     padding: 11px 12px;
+    /* Deja 10px entre los elementos, sin añadir espacio a los bordes. */
     gap: 10px;
   }
 
+  /* Aplica este bloque al elemento que lleva la clase iconoQr. */
   .iconoQr {
+    /* Fija el ancho en 40px. */
     width: 40px;
+    /* Fija el alto en 40px. */
     height: 40px;
   }
 
+  /* El signo > selecciona un hijo directo del elemento anterior. */
   .accionQr > span {
+    /* Oculta el elemento y elimina el espacio que ocupaba. */
     display: none;
   }
 
+  /* El signo > selecciona un hijo directo del elemento anterior. */
   .accionQr > svg {
+    /* Coloca el elemento como bloque en su propia línea. */
     display: block;
   }
 
+  /* Aplica este bloque al elemento que lleva la clase accionQr. */
   .accionQr {
+    /* Quita el relleno interior de los cuatro lados. */
     padding: 0;
+    /* Deja ver el fondo que hay detrás de este elemento. */
     background: transparent;
   }
 
+  /* Aplica este bloque al elemento que lleva la clase ayudaQr. */
   .ayudaQr {
+    /* Margen exterior en ambos lados horizontales: 12px. */
     margin-inline: 12px;
   }
 
+  /* Aplica este bloque al elemento que lleva la clase inicio. */
   .inicio {
+    /* Margen exterior arriba: 20px. */
     margin-top: 20px;
   }
 
+  /* Aplica la regla y excluye los elementos que coincidan con la condición de :not(...). */
   .verTodos:not([hidden]) {
+    /* Mantiene la caja en la línea y acomoda sus hijos con Flexbox. */
     display: inline-flex;
+    /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
     align-items: center;
+    /* Pone un mínimo de 44px al alto. */
     min-height: 44px;
+    /* Quita el relleno interior de los cuatro lados. */
     padding: 0;
+    /* Quita el borde alrededor. */
     border: 0;
+    /* Deja ver el fondo que hay detrás de este elemento. */
     background: transparent;
+    /* Usa #246a27 para el texto y los íconos que hereden ese color. */
     color: #246a27;
+    /* Conserva el tamaño y la fuente del elemento padre, también en este control. */
     font: inherit;
+    /* Da al texto un tamaño de 0.875rem. */
     font-size: 0.875rem;
+    /* Pone el texto en negrita. */
     font-weight: 700;
+    /* Muestra el cursor de mano al pasar por este control. */
     cursor: pointer;
   }
 
+  /* Selecciona este elemento cuando el puntero pasa por encima. */
   .verTodos:hover {
+    /* Subraya el texto. */
     text-decoration: underline;
+    /* Separa el subrayado 3px del texto. */
     text-underline-offset: 3px;
   }
 
   /* En móvil se apilan las tarjetas. Cada restaurante pone la foto cuadrada de 64 px junto a sus datos. */
   .restaurantes,
   .actividad {
+    /* Crea una sola columna que ocupa el espacio libre y puede encogerse hasta cero. */
     grid-template-columns: minmax(0, 1fr);
+    /* Deja 10px entre los elementos, sin añadir espacio a los bordes. */
     gap: 10px;
   }
 
   /* En móvil, la lista reducida oculta desde el cuarto restaurante hasta que el usuario la amplía. */
   .listaReducida > :nth-child(n+4) {
+    /* Oculta el elemento y elimina el espacio que ocupaba. */
     display: none;
   }
 
+  /* Aplica este bloque al elemento que lleva la clase restaurante. */
   .restaurante {
+    /* Organiza los hijos en una cuadrícula. */
     display: grid;
+    /* Organiza columnas en este orden: 64px, 1fr del reparto, con mínimo cero. */
     grid-template-columns: 64px minmax(0, 1fr);
+    /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
     align-items: center;
+    /* Deja 12px entre los elementos, sin añadir espacio a los bordes. */
     gap: 12px;
+    /* Relleno interior en los cuatro lados: 9px. */
     padding: 9px;
   }
 
+  /* Aplica este bloque al elemento que lleva la clase fotoRestaurante. */
   .fotoRestaurante {
+    /* Mantiene el mismo ancho y alto para que la caja sea cuadrada. */
     aspect-ratio: 1;
+    /* Recorta lo que queda fuera de la caja. */
     overflow: hidden;
+    /* Redondea las esquinas con 8px. */
     border-radius: 8px;
   }
 
+  /* Aplica este bloque al elemento que lleva la clase datosRestaurante. */
   .datosRestaurante {
+    /* Relleno interior arriba, derecha, abajo e izquierda, en ese orden: 0, 4px, 0, 0. */
     padding: 0 4px 0 0;
   }
 
+  /* Aplica este bloque al elemento que lleva la clase nombreRestaurante. */
   .nombreRestaurante {
+    /* Usa Flexbox para acomodar los elementos en fila o columna. */
     display: flex;
+    /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
     align-items: center;
+    /* Permite pasar elementos a otra fila cuando ya no caben. */
     flex-wrap: wrap;
+    /* Deja 4px entre filas y 6px entre columnas. */
     gap: 4px 6px;
   }
 
+  /* El signo > selecciona un hijo directo del elemento anterior. */
   .nombreRestaurante > span {
+    /* Vuelve a ubicar el elemento en su lugar normal dentro de la página. */
     position: static;
   }
 }

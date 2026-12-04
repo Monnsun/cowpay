@@ -1,135 +1,225 @@
+/* Aplica este bloque al elemento que lleva la clase nav. */
 .nav {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Permite que este elemento comparta el espacio que sobra en Flexbox. */
   flex: 1;
+  /* Apila los hijos de arriba abajo. */
   flex-direction: column;
+  /* Permite que la altura se reduzca hasta cero si falta espacio. */
   min-height: 0;
 }
 
+/* Aplica este bloque al elemento que lleva la clase links. */
 .links {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Apila los hijos de arriba abajo. */
   flex-direction: column;
+  /* Deja 5px entre los elementos, sin añadir espacio a los bordes. */
   gap: 5px;
 }
 
+/* Aplica este bloque al elemento que lleva la clase link. */
 .link {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Deja 10px entre los elementos, sin añadir espacio a los bordes. */
   gap: 10px;
+  /* Pone un mínimo de 38px al alto. */
   min-height: 38px;
+  /* Relleno interior vertical de 0 y horizontal de 10px. */
   padding: 0 10px;
+  /* Redondea las esquinas con 8px. */
   border-radius: 8px;
+  /* Usa #374151 para el texto y los íconos que hereden ese color. */
   color: #374151;
+  /* Da al texto un tamaño de 13px. */
   font-size: 13px;
+  /* Quita adornos del texto, como el subrayado del enlace. */
   text-decoration: none;
+  /* Hace gradual el cambio del fondo y del color del texto al cambiar de estado. */
   transition: background-color 120ms ease, color 120ms ease;
 }
 
+/* Selecciona este elemento cuando el puntero pasa por encima. */
 .link:hover {
+  /* Pinta el fondo con #ffedd5. */
   background: #ffedd5;
+  /* Usa #9a3412 para el texto y los íconos que hereden ese color. */
   color: #9a3412;
 }
 
 /* `SuperadminNav` añade esta clase al enlace de la página actual. Sus colores lo destacan entre las opciones. */
 .active {
+  /* Pinta el fondo con #fed7aa. */
   background: #fed7aa;
+  /* Usa #9a3412 para el texto y los íconos que hereden ese color. */
   color: #9a3412;
+  /* Ajusta el grosor del texto a 600 dentro de los pesos disponibles de la fuente. */
   font-weight: 600;
 }
 
+/* Selecciona este elemento cuando el puntero pasa por encima. */
 .active:hover {
+  /* Pinta el fondo con #fdba74. */
   background: #fdba74;
 }
 
 /* La flexibilidad del menú deja el pie con el avatar, la cuenta y la salida debajo de la lista. */
 .footer {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Apila los hijos de arriba abajo. */
   flex-direction: column;
+  /* Deja 10px entre los elementos, sin añadir espacio a los bordes. */
   gap: 10px;
+  /* Margen exterior arriba: el tamaño o espacio que calcula el navegador. */
   margin-top: auto;
+  /* Relleno interior arriba: 16px. */
   padding-top: 16px;
+  /* Dibuja un borde superior de 1px con línea continua. El color es #fed7aa. */
   border-top: 1px solid #fed7aa;
 }
 
+/* Aplica este bloque al elemento que lleva la clase user. */
 .user {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Deja 9px entre los elementos, sin añadir espacio a los bordes. */
   gap: 9px;
+  /* Permite que el ancho se reduzca hasta cero si falta espacio. */
   min-width: 0;
 }
 
+/* Aplica este bloque al elemento que lleva la clase avatar. */
 .avatar {
+  /* Organiza los hijos en una cuadrícula. */
   display: grid;
+  /* En Flexbox, parte de 34px, no crece y no se encoge. */
   flex: 0 0 34px;
+  /* Centra los hijos en horizontal y vertical. */
   place-items: center;
+  /* Fija el ancho en 34px. */
   width: 34px;
+  /* Fija el alto en 34px. */
   height: 34px;
+  /* Redondea el contorno al 50% para formar un círculo si la caja es cuadrada. */
   border-radius: 50%;
+  /* Pinta el fondo con #e5e7eb. */
   background: #e5e7eb;
+  /* Usa #6b7280 para el texto y los íconos que hereden ese color. */
   color: #6b7280;
+  /* Da al texto un tamaño de 12px. */
   font-size: 12px;
+  /* Pone el texto en negrita. */
   font-weight: 700;
 }
 
+/* Aplica este bloque al elemento que lleva la clase userText. */
 .userText {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Apila los hijos de arriba abajo. */
   flex-direction: column;
+  /* Permite que el ancho se reduzca hasta cero si falta espacio. */
   min-width: 0;
+  /* Deja 2px entre los elementos, sin añadir espacio a los bordes. */
   gap: 2px;
 }
 
 /* Los nombres y correos largos se cortan con puntos suspensivos para que el panel lateral conserve el ancho. */
 .userText strong,
 .userText small {
+  /* Recorta lo que queda fuera de la caja. */
   overflow: hidden;
+  /* Muestra puntos suspensivos al final cuando el texto se recorta. */
   text-overflow: ellipsis;
+  /* Mantiene el texto en un solo renglón. */
   white-space: nowrap;
 }
 
+/* Selecciona strong dentro del elemento que viene antes en el selector. */
 .userText strong {
+  /* Usa #1f2937 para el texto y los íconos que hereden ese color. */
   color: #1f2937;
+  /* Da al texto un tamaño de 12px. */
   font-size: 12px;
 }
 
+/* Selecciona small dentro del elemento que viene antes en el selector. */
 .userText small {
+  /* Usa #6b7280 para el texto y los íconos que hereden ese color. */
   color: #6b7280;
+  /* Da al texto un tamaño de 11px. */
   font-size: 11px;
 }
 
+/* Selecciona form dentro del elemento que viene antes en el selector. */
 .footer form {
+  /* Quita el margen exterior de los cuatro lados. */
   margin: 0;
 }
 
+/* Aplica este bloque al elemento que lleva la clase logout. */
 .logout {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Deja 8px entre los elementos, sin añadir espacio a los bordes. */
   gap: 8px;
+  /* Ocupa todo el ancho disponible en su contenedor. */
   width: 100%;
+  /* Relleno interior vertical de 7px y horizontal de 4px. */
   padding: 7px 4px;
+  /* Quita el borde alrededor. */
   border: 0;
+  /* Deja ver el fondo que hay detrás de este elemento. */
   background: transparent;
+  /* Usa #dc2626 para el texto y los íconos que hereden ese color. */
   color: #dc2626;
+  /* Conserva el tamaño y la fuente del elemento padre, también en este control. */
   font: inherit;
+  /* Da al texto un tamaño de 12px. */
   font-size: 12px;
+  /* Alinea el texto a la izquierda. */
   text-align: left;
+  /* Muestra el cursor de mano al pasar por este control. */
   cursor: pointer;
 }
 
+/* Selecciona este elemento cuando el puntero pasa por encima. */
 .logout:hover {
+  /* Usa #991b1b para el texto y los íconos que hereden ese color. */
   color: #991b1b;
 }
 
 /* En móvil los enlaces se reparten en dos columnas para ocupar menos altura. */
 @media (max-width: 760px) {
+  /* Aplica este bloque al elemento que lleva la clase links. */
   .links {
+    /* Organiza los hijos en una cuadrícula. */
     display: grid;
+    /* Crea 2 columnas iguales, que se reparten el espacio disponible. */
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  /* Aplica este bloque al elemento que lleva la clase footer. */
   .footer {
+    /* Coloca los hijos en una fila. */
     flex-direction: row;
+    /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
     align-items: center;
+    /* Reparte el espacio entre los hijos y deja el primero y el último en los extremos. */
     justify-content: space-between;
+    /* Margen exterior arriba: 12px. */
     margin-top: 12px;
+    /* Relleno interior arriba: 12px. */
     padding-top: 12px;
   }
 }

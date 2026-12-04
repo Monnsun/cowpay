@@ -1,73 +1,112 @@
 /* Tarjeta compartida por recuperación y restablecimiento. En móvil muestra la presentación encima y oculta el logo repetido. */
 /* La cuadrícula centra la tarjeta cuando cabe. 100svh toma la altura visible con las barras del navegador abiertas. */
 .page {
+  /* Organiza los hijos en una cuadrícula. */
   display: grid;
+  /* Pone un mínimo de toda la altura de la vista con las barras del navegador visibles al alto. */
   min-height: 100svh;
+  /* Centra los hijos en horizontal y vertical. */
   place-items: center;
+  /* Relleno interior vertical de 24px y horizontal de 16px. */
   padding: 24px 16px;
+  /* Pinta el fondo con #f2f2f2. */
   background: #f2f2f2;
+  /* Usa #202520 para el texto y los íconos que hereden ese color. */
   color: #202520;
 }
 
 /* La tarjeta ocupa el ancho disponible hasta 496 px. clamp mantiene el espacio interior entre 22 y 36 px. */
 .tarjeta {
+  /* Ocupa todo el ancho disponible en su contenedor. */
   width: 100%;
+  /* Pone un máximo de 496px al ancho. */
   max-width: 496px;
+  /* Relleno interior en los cuatro lados: clamp(22px, 5vw, 36px) (mínimo, valor adaptable y máximo). */
   padding: clamp(22px, 5vw, 36px);
+  /* Dibuja un borde alrededor de 1px con línea continua. El color es #dedfda. */
   border: 1px solid #dedfda;
+  /* Redondea las esquinas con 16px. */
   border-radius: 16px;
+  /* Pinta el fondo con #fff. */
   background: #fff;
 }
 
+/* Aplica este bloque al elemento que lleva la clase logo. */
 .logo {
+  /* Coloca el elemento como bloque en su propia línea. */
   display: block;
+  /* Fija el ancho en 132px. */
   width: 132px;
+  /* Deja que la altura se ajuste de forma automática. */
   height: auto;
+  /* Margen exterior arriba de 18px, a los lados de 0 y abajo de 24px. */
   margin: 18px 0 24px;
 }
 
 /* RecuperarPage añade solicitud para ajustar el espacio entre etiqueta y campo que lee EntrarPage.module.css. */
 .solicitud {
+  /* Variable reutilizable con var(...) para separación entre etiqueta y campo: 9px. */
   --espacio-etiqueta: 9px;
 }
 
+/* Selecciona .logo dentro del elemento que viene antes en el selector. */
 .solicitud .logo {
+  /* Margen exterior arriba de 0, a los lados de 0 y abajo de 24px. */
   margin: 0 0 24px;
 }
 
+/* Aplica este bloque al elemento que lleva la clase cabeceraMovil. */
 .cabeceraMovil {
+  /* Oculta el elemento y elimina el espacio que ocupaba. */
   display: none;
 }
 
 /* Desde 960 px hacia abajo, la tarjeta va arriba y pierde el borde. Aparece la cabecera de acceso en su lugar. */
 @media (width <= 960px) {
+  /* Aplica este bloque al elemento que lleva la clase page. */
   .page {
+    /* Alinea los hijos arriba y los centra de lado a lado. */
     place-items: start center;
+    /* Coloca el conjunto de filas o columnas al inicio si sobra espacio transversal. */
     align-content: start;
+    /* Quita el relleno interior de los cuatro lados. */
     padding: 0;
+    /* Pinta el fondo con #fff. */
     background: #fff;
   }
 
+  /* Aplica este bloque al elemento que lleva la clase cabeceraMovil. */
   .cabeceraMovil {
+    /* Coloca el elemento como bloque en su propia línea. */
     display: block;
+    /* Fija el ancho en la menor medida de min(100%, 480px). */
     width: min(100%, 480px);
   }
 
+  /* Aplica este bloque al elemento que lleva la clase tarjeta. */
   .tarjeta {
+    /* Fija el ancho en la menor medida de min(100%, 480px). */
     width: min(100%, 480px);
+    /* Quita el límite máximo de ancho. */
     max-width: none;
+    /* Relleno interior arriba de 26px, a los lados de clamp(20px, 5.5vw, 28px) (mínimo, valor adaptable y máximo) y abajo de 28px. */
     padding: 26px clamp(20px, 5.5vw, 28px) 28px;
+    /* Quita el borde alrededor. */
     border: 0;
   }
 
+  /* Aplica este bloque al elemento que lleva la clase logo. */
   .logo {
+    /* Oculta el elemento y elimina el espacio que ocupaba. */
     display: none;
   }
 }
 
 /* En horizontal y con poca altura, se reduce el hueco de arriba para acercar el formulario. */
 @media (width <= 960px) and (max-height: 500px) and (orientation: landscape) {
+  /* Aplica este bloque al elemento que lleva la clase tarjeta. */
   .tarjeta {
+    /* Relleno interior arriba: 16px. */
     padding-top: 16px;
   }
 }

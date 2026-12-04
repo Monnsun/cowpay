@@ -1,20 +1,28 @@
 /* Base compartida. border-box mantiene el ancho declarado al agregar borde o relleno. */
 * {
+  /* Cuenta el borde y el relleno dentro del ancho y alto declarados. */
   box-sizing: border-box;
 }
 
 /* Quita el margen que agrega el navegador y define la fuente que heredan las páginas. */
 body {
+  /* Quita el margen exterior de los cuatro lados. */
   margin: 0;
+  /* Prueba estas fuentes en orden: Arial, sans-serif. */
   font-family: Arial, sans-serif;
 }
 
 /* Colores que reutilizan las pantallas públicas. */
 /* :root apunta a <html>. Las variables --color-* se reutilizan con var(...). */
 :root {
+  /* Variable reutilizable con var(...) para verde de los botones: #2a7d2a. */
   --color-verde-para-los-botones: #2a7d2a;
+  /* Variable reutilizable con var(...) para fondo del pie público: #111114. */
   --color-de-fondo-para-el-footer-publico: #111114;
+  /* Variable reutilizable con var(...) para fondo del contenido público: #f4f5f7. */
   --color-de-fondo-para-contenido-publico: #f4f5f7;
+  /* Variable reutilizable con var(...) para color de la navegación al pasar el puntero: #2a7d2a. */
   --color-de-hover-nav-publico: #2a7d2a; /*SE REPITE*/
+  /* Variable reutilizable con var(...) para color de los enlaces de navegación: #60606a. */
   --color-de-nav-publico: #60606a;
 }

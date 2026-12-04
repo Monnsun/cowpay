@@ -1,15 +1,21 @@
+/* Aplica este bloque al elemento que lleva la clase page. */
 .page {
+  /* Relleno interior en los cuatro lados: 24px. */
   padding: 24px;
 }
 
 /* Elimina el margen superior para alinear el título con el comienzo de la página. */
 .title {
+  /* Margen exterior arriba de 0, a los lados de 0 y abajo de 16px. */
   margin: 0 0 16px;
+  /* Da al texto un tamaño de 32px. */
   font-size: 32px;
 }
 
 /* Limita el ancho del texto para que sea fácil de leer en pantallas amplias. */
 .description {
+  /* Pone un máximo de 640px al ancho. */
   max-width: 640px;
+  /* Fija la altura de cada renglón en 1.5 veces el tamaño de la letra. */
   line-height: 1.5;
 }

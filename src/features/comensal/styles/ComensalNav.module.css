@@ -1,7 +1,10 @@
 /* Permite que los enlaces del recorrido de prueba pasen a otra línea cuando falta espacio. */
 /* ComensalNav aplica esta clase al nav. Flex pone los enlaces en fila y flex-wrap permite otra fila sin perder los 16 px de separación. */
 .nav {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Permite pasar elementos a otra fila cuando ya no caben. */
   flex-wrap: wrap;
+  /* Deja 16px entre los elementos, sin añadir espacio a los bordes. */
   gap: 16px;
 }

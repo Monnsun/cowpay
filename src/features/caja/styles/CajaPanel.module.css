@@ -1,6 +1,8 @@
 /* Fondo gris de todo el panel */
 .panel {
   /* La altura mínima sigue el espacio visible del navegador y permite páginas más largas. */
+  /* Pone un mínimo de toda la altura visible, ajustada a las barras del navegador al alto. */
   min-height: 100dvh;
+  /* Pinta el fondo con #f3f4f6. */
   background-color: #f3f4f6;
 }

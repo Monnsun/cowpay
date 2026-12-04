@@ -1,154 +1,235 @@
 /* Extiende los estilos de acceso para las filas del registro, el consentimiento y la confirmación de cuenta. */
 /* Estas variables fijan la altura del campo y la separación de la etiqueta. Los campos las leen desde EntrarPage.module.css. */
 .pagina {
+  /* Variable reutilizable con var(...) para altura de los campos: 46px. */
   --altura-entrada: 46px;
+  /* Variable reutilizable con var(...) para separación entre etiqueta y campo: 9px. */
   --espacio-etiqueta: 9px;
 }
 
 /* El panel centra el formulario y acceso le pone un máximo de 590 px para mantenerlo legible. */
 .panel {
+  /* Organiza los hijos en una cuadrícula. */
   display: grid;
+  /* Crea una sola columna que ocupa el espacio libre y puede encogerse hasta cero. */
   grid-template-columns: minmax(0, 1fr);
+  /* Centra los hijos en horizontal y vertical. */
   place-items: center;
 }
 
+/* Aplica este bloque al elemento que lleva la clase acceso. */
 .acceso {
+  /* Fija el ancho en la menor medida de min(100%, 590px). */
   width: min(100%, 590px);
+  /* Relleno interior vertical de 24px y horizontal de clamp(18px, 4vw, 42px) (mínimo, valor adaptable y máximo). */
   padding: 24px clamp(18px, 4vw, 42px);
 }
 
+/* Selecciona .contenido dentro del elemento que viene antes en el selector. */
 .acceso .contenido {
+  /* Quita el límite máximo de ancho. */
   max-width: none;
 }
 
+/* Selecciona form dentro del elemento que viene antes en el selector. */
 .contenido form {
+  /* Deja 15px entre los elementos, sin añadir espacio a los bordes. */
   gap: 15px;
+  /* Margen exterior arriba: 20px. */
   margin-top: 20px;
 }
 
 /* Las parejas de campos, como nombre y usuario, se reparten en dos columnas iguales que pueden encogerse. */
 .fila {
+  /* Organiza los hijos en una cuadrícula. */
   display: grid;
+  /* Crea 2 columnas iguales, que se reparten el espacio disponible. */
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* Alinea los hijos al inicio. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: start;
+  /* Deja 15px entre los elementos, sin añadir espacio a los bordes. */
   gap: 15px;
 }
 
+/* Aplica este bloque al elemento que lleva la clase requisito. */
 .requisito {
+  /* Margen exterior arriba de 5px, a los lados de 0 y abajo de 0. */
   margin: 5px 0 0;
+  /* Usa #545d54 para el texto y los íconos que hereden ese color. */
   color: #545d54;
+  /* Da al texto un tamaño de 0.8125rem. */
   font-size: 0.8125rem;
 }
 
 /* La primera columna tiene el ancho de la casilla; la segunda ocupa el resto con el texto y el aviso de error. */
 .terminos {
+  /* Organiza los hijos en una cuadrícula. */
   display: grid;
+  /* Organiza columnas en este orden: ajustada al contenido, 1fr del reparto, con mínimo cero. */
   grid-template-columns: auto minmax(0, 1fr);
+  /* Alinea los hijos al inicio. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: start;
+  /* Deja 4px entre filas y 8px entre columnas. */
   gap: 4px 8px;
+  /* Da al texto un tamaño de 0.875rem. */
   font-size: 0.875rem;
+  /* Fija la altura de cada renglón en 1.45 veces el tamaño de la letra. */
   line-height: 1.45;
 }
 
+/* Selecciona input dentro del elemento que viene antes en el selector. */
 .terminos input {
+  /* Margen exterior arriba de 4px, a los lados de 0 y abajo de 0. */
   margin: 4px 0 0;
+  /* Da el color el color de var(--color-verde-para-los-botones) al control nativo, como una casilla marcada. */
   accent-color: var(--color-verde-para-los-botones);
 }
 
+/* Selecciona p dentro del elemento que viene antes en el selector. */
 .terminos p {
+  /* Quita el margen exterior de los cuatro lados. */
   margin: 0;
+  /* Coloca este elemento en la columna 2. */
   grid-column: 2;
 }
 
+/* Restringe el estilo a elementos que tengan el atributo indicado y, si aparece, su valor. */
 .terminos input[aria-invalid="true"] {
+  /* Añade una sombra alrededor de la caja para separarla visualmente del fondo. */
   box-shadow: 0 0 0 1px #b2342c;
+  /* Redondea las esquinas con 3px. */
   border-radius: 3px;
 }
 
+/* Selecciona .separador dentro del elemento que viene antes en el selector. */
 .panel .separador {
+  /* Margen exterior vertical de 10px y horizontal de 0. */
   margin: 10px 0;
 }
 
+/* Selecciona .botonGoogle dentro del elemento que viene antes en el selector. */
 .panel .botonGoogle {
+  /* Pinta el fondo con #f8faf7. */
   background: #f8faf7;
 }
 
 /* RegistroPage usa esta tarjeta cuando se crea la cuenta. El título recibe el foco para que se anuncie el resultado. */
 .confirmacion {
+  /* Organiza los hijos en una cuadrícula. */
   display: grid;
+  /* Deja 14px entre los elementos, sin añadir espacio a los bordes. */
   gap: 14px;
+  /* Relleno interior en los cuatro lados: clamp(20px, 5vw, 32px) (mínimo, valor adaptable y máximo). */
   padding: clamp(20px, 5vw, 32px);
+  /* Dibuja un borde alrededor de 1px con línea continua. El color es #d3e3d1. */
   border: 1px solid #d3e3d1;
+  /* Redondea las esquinas con 16px. */
   border-radius: 16px;
+  /* Pinta el fondo con #f2f7f1. */
   background: #f2f7f1;
 }
 
+/* Selecciona p dentro del elemento que viene antes en el selector. */
 .confirmacion p {
+  /* Quita el margen exterior de los cuatro lados. */
   margin: 0;
+  /* Usa #435443 para el texto y los íconos que hereden ese color. */
   color: #435443;
+  /* Fija la altura de cada renglón en 1.5 veces el tamaño de la letra. */
   line-height: 1.5;
 }
 
+/* Selecciona este elemento cuando el navegador muestra el foco, por ejemplo al usar Tab. */
 .acceso .confirmacion h1[tabindex]:focus-visible {
+  /* Quita el contorno propio de este elemento. */
   outline: none;
 }
 
+/* Selecciona a dentro del elemento que viene antes en el selector. */
 .confirmacion a {
+  /* Margen exterior arriba: 4px. */
   margin-top: 4px;
 }
 
 /* Con 960 px o menos, los campos de cada fila se apilan y la casilla crece para pulsarla mejor. */
 @media (width <= 960px) {
+  /* Aplica este bloque al elemento que lleva la clase acceso. */
   .acceso {
+    /* Fija el ancho en la menor medida de min(100%, 480px). */
     width: min(100%, 480px);
+    /* Relleno interior arriba de 26px, a los lados de clamp(20px, 5.5vw, 28px) (mínimo, valor adaptable y máximo) y abajo de 28px. */
     padding: 26px clamp(20px, 5.5vw, 28px) 28px;
   }
 
+  /* Aplica este bloque al elemento que lleva la clase fila. */
   .fila {
+    /* Crea una sola columna que ocupa el espacio libre y puede encogerse hasta cero. */
     grid-template-columns: minmax(0, 1fr);
+    /* Deja 12px entre los elementos, sin añadir espacio a los bordes. */
     gap: 12px;
   }
 
+  /* Selecciona form dentro del elemento que viene antes en el selector. */
   .contenido form {
+    /* Deja 12px entre los elementos, sin añadir espacio a los bordes. */
     gap: 12px;
+    /* Margen exterior arriba: 20px. */
     margin-top: 20px;
   }
 
+  /* Selecciona input dentro del elemento que viene antes en el selector. */
   .terminos input {
+    /* Fija el ancho en 18px. */
     width: 18px;
+    /* Fija el alto en 18px. */
     height: 18px;
+    /* Margen exterior arriba: 2px. */
     margin-top: 2px;
   }
 }
 
 /* En móvil horizontal hay menos alto; se acerca el formulario a la cabecera. */
 @media (width <= 960px) and (max-height: 500px) and (orientation: landscape) {
+  /* Aplica este bloque al elemento que lleva la clase acceso. */
   .acceso {
+    /* Relleno interior arriba: 16px. */
     padding-top: 16px;
   }
 }
 
 /* En una pantalla ancha pero baja, se acortan campos y espacios para que quepan más filas. */
 @media (width > 960px) and (max-height: 740px) {
+  /* Aplica este bloque al elemento que lleva la clase pagina. */
   .pagina {
+    /* Variable reutilizable con var(...) para altura de los campos: 40px. */
     --altura-entrada: 40px;
+    /* Variable reutilizable con var(...) para separación entre etiqueta y campo: 8px. */
     --espacio-etiqueta: 8px;
   }
 
+  /* Aplica este bloque al elemento que lleva la clase acceso. */
   .acceso {
+    /* Relleno interior en ambos lados verticales: 16px. */
     padding-block: 16px;
   }
 
+  /* Selecciona form dentro del elemento que viene antes en el selector. */
   .contenido form {
+    /* Deja 10px entre los elementos, sin añadir espacio a los bordes. */
     gap: 10px;
+    /* Margen exterior arriba: 14px. */
     margin-top: 14px;
   }
 
+  /* El signo > selecciona un hijo directo del elemento anterior. */
   .acceso .contenido > p {
+    /* Margen exterior arriba: 7px. */
     margin-top: 7px;
   }
 
+  /* Selecciona .separador dentro del elemento que viene antes en el selector. */
   .panel .separador {
+    /* Margen exterior vertical de 6px y horizontal de 0. */
     margin: 6px 0;
   }
 }

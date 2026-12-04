@@ -1,293 +1,451 @@
 /* Estilos compartidos del encabezado, el contenido y el pie. Define una altura de respaldo para la portada mientras se mide el encabezado. */
 /* Flex en columna apila NavPublico, la página y FooterPublico. 100svh alcanza al menos la altura visible. */
 .layout {
+  /* Variable reutilizable con var(...) para altura del encabezado público: 69px. */
   --alto-encabezado-publico: 69px;
+  /* Pone un mínimo de toda la altura de la vista con las barras del navegador visibles al alto. */
   min-height: 100svh;
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Apila los hijos de arriba abajo. */
   flex-direction: column;
 }
 
 /* flex: 1 rellena el espacio sobrante para que el pie quede abajo cuando la página contiene poco texto. */
 .contenido {
+  /* Permite que este elemento comparta el espacio que sobra en Flexbox. */
   flex: 1;
 }
 
+/* Aplica este bloque al elemento que lleva la clase header. */
 .header {
+  /* Pinta el fondo con #fff. */
   background: #fff;
+  /* Dibuja un borde inferior de 1px con línea continua. El color es #efefef. */
   border-bottom: 1px solid #efefef;
 }
 
 /* El encabezado y el interior del pie comparten un ancho máximo de 1200 px con espacio a ambos lados. */
 .barra,
 .footerInterior {
+  /* Fija el ancho en la menor medida de min(100% - 48px, 1200px). */
   width: min(100% - 48px, 1200px);
+  /* Reparte el espacio de ambos lados para centrar el bloque en horizontal. */
   margin-inline: auto;
 }
 
+/* Aplica este bloque al elemento que lleva la clase barra. */
 .barra {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Deja clamp(24px, 3.5vw, 64px) (mínimo, valor adaptable y máximo) entre los elementos, sin añadir espacio a los bordes. */
   gap: clamp(24px, 3.5vw, 64px);
+  /* Pone un mínimo de calc(var(--alto-encabezado-publico) - 1px) (tamaño calculado) al alto. */
   min-height: calc(var(--alto-encabezado-publico) - 1px);
 }
 
+/* Aplica este bloque al elemento que lleva la clase marca. */
 .marca {
+  /* Conserva su lugar y sirve de referencia para hijos con position: absolute. */
   position: relative;
+  /* Deja el elemento en la misma línea y permite darle ancho y alto. */
   display: inline-block;
+  /* Mantiene su tamaño en Flexbox, sin crecer ni encogerse. */
   flex: none;
 }
 
+/* Aplica este bloque al elemento que lleva la clase logo. */
 .logo {
+  /* Coloca el elemento como bloque en su propia línea. */
   display: block;
+  /* Fija el ancho en 116px. */
   width: 116px;
+  /* Deja que la altura se ajuste de forma automática. */
   height: auto;
 }
 
+/* Aplica este bloque al elemento que lleva la clase menu. */
 .menu {
+  /* Permite que este elemento comparta el espacio que sobra en Flexbox. */
   flex: 1;
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Reparte el espacio entre los hijos y deja el primero y el último en los extremos. */
   justify-content: space-between;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Deja 24px entre los elementos, sin añadir espacio a los bordes. */
   gap: 24px;
 }
 
+/* La coma aplica este mismo bloque a los 2 selectores de la lista. */
 .nav,
 .accesos {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Deja clamp(14px, 1.7vw, 22px) (mínimo, valor adaptable y máximo) entre los elementos, sin añadir espacio a los bordes. */
   gap: clamp(14px, 1.7vw, 22px);
+  /* Da al texto un tamaño de 0.875rem. */
   font-size: 0.875rem;
 }
 
+/* La coma aplica este mismo bloque a los 3 selectores de la lista. */
 .nav a,
 .accesos a,
 .footer a {
+  /* Quita adornos del texto, como el subrayado del enlace. */
   text-decoration: none;
 }
 
+/* Selecciona a dentro del elemento que viene antes en el selector. */
 .nav a {
+  /* Usa el color de var(--color-de-nav-publico) para el texto y los íconos que hereden ese color. */
   color: var(--color-de-nav-publico);
 }
 
 /* El enlace cambia de color al pasar el ratón y también cuando NavPublico le asigna aria-current="page". */
 .nav a:hover,
 .nav a[aria-current="page"] {
+  /* Usa el color de var(--color-de-hover-nav-publico) para el texto y los íconos que hereden ese color. */
   color: var(--color-de-hover-nav-publico);
 }
 
+/* La coma aplica este mismo bloque a los 2 selectores de la lista. */
 .nav a[aria-current="page"],
 .accesos a {
+  /* Pone el texto en negrita. */
   font-weight: 700;
 }
 
+/* Selecciona a dentro del elemento que viene antes en el selector. */
 .accesos a {
+  /* Usa #27272e para el texto y los íconos que hereden ese color. */
   color: #27272e;
 }
 
+/* Selecciona .boton dentro del elemento que viene antes en el selector. */
 .accesos .boton {
+  /* Pinta el fondo con el color de var(--color-verde-para-los-botones). */
   background: var(--color-verde-para-los-botones);
+  /* Usa #fff para el texto y los íconos que hereden ese color. */
   color: #fff;
+  /* Relleno interior vertical de 12px y horizontal de 18px. */
   padding: 12px 18px;
+  /* Redondea las esquinas con 10px. */
   border-radius: 10px;
 }
 
+/* Selecciona este elemento cuando el puntero pasa por encima. */
 .accesos .boton:hover {
+  /* Pinta el fondo con #1b5e20. */
   background: #1b5e20;
 }
 
+/* Aplica este bloque al elemento que lleva la clase footer. */
 .footer {
+  /* Dibuja un borde superior de 6px con línea continua. El color es #225b20. */
   border-top: 6px solid #225b20;
+  /* Pinta el fondo con el color de var(--color-de-fondo-para-el-footer-publico). */
   background: var(--color-de-fondo-para-el-footer-publico);
+  /* Usa #a8a8b2 para el texto y los íconos que hereden ese color. */
   color: #a8a8b2;
+  /* Da al texto un tamaño de 0.875rem. */
   font-size: 0.875rem;
 }
 
+/* Aplica este bloque al elemento que lleva la clase footerInterior. */
 .footerInterior {
+  /* Relleno interior arriba: 42px, abajo: 26px. */
   padding-block: 42px 26px;
 }
 
 /* La cuadrícula del pie deja más espacio a la marca y reparte el resto por igual entre los tres menús. */
 .footerGrilla {
+  /* Organiza los hijos en una cuadrícula. */
   display: grid;
+  /* Organiza columnas en este orden: 1.65fr, repeat(3, 1fr). */
   grid-template-columns: 1.65fr repeat(3, 1fr);
+  /* Deja 32px entre los elementos, sin añadir espacio a los bordes. */
   gap: 32px;
 }
 
+/* Selecciona .logo dentro del elemento que viene antes en el selector. */
 .footerMarca .logo {
+  /* Fija el ancho en 160px. */
   width: 160px;
 }
 
 /* La línea diagonal pasa por el espacio entre la w y la P. */
 /* El fondo blanco se recorta primero a la silueta del logo con mask; clip-path limita el blanco a la parte izquierda. */
 .footerMarca .marca::after {
+  /* Saca la caja del flujo y la coloca respecto al contenedor de referencia. */
   position: absolute;
+  /* Establece distancia cero en los cuatro bordes del contenedor de referencia. */
   inset: 0;
+  /* Pinta el fondo con #fff. */
   background: #fff;
+  /* Usa la silueta del archivo como plantilla para mostrar el color de fondo con la forma del logo. */
   mask: url("/media/publico/logo.png") center / 100% 100% no-repeat;
+  /* Recorta la imagen siguiendo los puntos del polígono. */
   clip-path: polygon(0 0, 57% 0, 50% 100%, 0 100%);
+  /* Crea la pieza visual de ::before o ::after sin añadir texto. */
   content: "";
+  /* Deja que los clics pasen a través del elemento. */
   pointer-events: none;
 }
 
+/* Selecciona p dentro del elemento que viene antes en el selector. */
 .footerMarca p {
+  /* Pone un máximo de 32ch al ancho. */
   max-width: 32ch;
+  /* Margen exterior arriba: 24px, abajo: 16px. */
   margin-block: 24px 16px;
+  /* Fija la altura de cada renglón en 1.6 veces el tamaño de la letra. */
   line-height: 1.6;
 }
 
+/* Selecciona .iconoContacto dentro del elemento que viene antes en el selector. */
 .footer .iconoContacto {
+  /* Mantiene la caja en la línea y acomoda sus hijos en una cuadrícula. */
   display: inline-grid;
+  /* Centra los hijos en horizontal y vertical. */
   place-items: center;
+  /* Fija el ancho en 44px. */
   width: 44px;
+  /* Fija el alto en 44px. */
   height: 44px;
+  /* Redondea las esquinas con 10px. */
   border-radius: 10px;
+  /* Pinta el fondo con #34343c. */
   background: #34343c;
+  /* Usa #fff para el texto y los íconos que hereden ese color. */
   color: #fff;
 }
 
+/* Selecciona este elemento cuando el puntero pasa por encima. */
 .footer .iconoContacto:hover {
+  /* Pinta el fondo con #474750. */
   background: #474750;
 }
 
+/* Selecciona h2 dentro del elemento que viene antes en el selector. */
 .footerGrupo h2 {
+  /* Margen exterior arriba de 5px, a los lados de 0 y abajo de 14px. */
   margin: 5px 0 14px;
+  /* Da al texto un tamaño de 0.875rem. */
   font-size: 0.875rem;
+  /* Usa #fff para el texto y los íconos que hereden ese color. */
   color: #fff;
 }
 
 /* Cada menú del pie quita las viñetas y separa sus enlaces con gap en vez de dar un margen a cada uno. */
 .footerGrupo ul {
+  /* Organiza los hijos en una cuadrícula. */
   display: grid;
+  /* Deja 12px entre los elementos, sin añadir espacio a los bordes. */
   gap: 12px;
+  /* Quita el margen exterior de los cuatro lados. */
   margin: 0;
+  /* Quita el relleno interior de los cuatro lados. */
   padding: 0;
+  /* Quita las viñetas o la numeración de la lista. */
   list-style: none;
 }
 
+/* Selecciona a dentro del elemento que viene antes en el selector. */
 .footerGrupo a {
+  /* Usa el color que usa el elemento padre para el texto y los íconos que hereden ese color. */
   color: inherit;
+  /* Fija la altura de cada renglón en 1.45 veces el tamaño de la letra. */
   line-height: 1.45;
 }
 
+/* Selecciona este elemento cuando el puntero pasa por encima. */
 .footerGrupo a:hover {
+  /* Usa #fff para el texto y los íconos que hereden ese color. */
   color: #fff;
+  /* Subraya el texto. */
   text-decoration: underline;
+  /* Separa el subrayado 3px del texto. */
   text-underline-offset: 3px;
 }
 
+/* Aplica este bloque al elemento que lleva la clase derechos. */
 .derechos {
+  /* Margen exterior arriba de 35px, a los lados de 0 y abajo de 0. */
   margin: 35px 0 0;
+  /* Relleno interior arriba: 24px. */
   padding-top: 24px;
+  /* Dibuja un borde superior de 1px con línea continua. El color es #313137. */
   border-top: 1px solid #313137;
+  /* Da al texto un tamaño de 0.8125rem. */
   font-size: 0.8125rem;
 }
 
 /* El contorno muestra el foco del teclado. En el pie se aclara para que destaque sobre el fondo oscuro. */
 .header :focus-visible,
 .footer :focus-visible {
+  /* Dibuja el contorno (2px solid var(--color-verde-para-los-botones)) sin alterar el tamaño de la caja. */
   outline: 2px solid var(--color-verde-para-los-botones);
+  /* Separa el contorno 4px del borde. */
   outline-offset: 4px;
 }
 
+/* Selecciona este elemento cuando el navegador muestra el foco, por ejemplo al usar Tab. */
 .footer :focus-visible {
+  /* Pinta el contorno con #8ed779. */
   outline-color: #8ed779;
 }
 
 /* Hasta 1220 px, menú y accesos pasan a filas y cada grupo puede partirse en varias líneas. */
 @media (max-width: 1220px) {
+  /* Aplica este bloque al elemento que lleva la clase layout. */
   .layout {
+    /* Variable reutilizable con var(...) para altura del encabezado público: 97px. */
     --alto-encabezado-publico: 97px;
   }
 
+  /* Aplica este bloque al elemento que lleva la clase barra. */
   .barra {
+    /* Deja 20px entre los elementos, sin añadir espacio a los bordes. */
     gap: 20px;
+    /* Relleno interior en ambos lados verticales: 8px. */
     padding-block: 8px;
   }
 
+  /* Aplica este bloque al elemento que lleva la clase menu. */
   .menu {
+    /* Apila los hijos de arriba abajo. */
     flex-direction: column;
+    /* Alinea los hijos estirados hasta ocupar el espacio. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
     align-items: stretch;
+    /* Acomoda el grupo al centro en la dirección principal. */
     justify-content: center;
+    /* Deja 6px entre los elementos, sin añadir espacio a los bordes. */
     gap: 6px;
+    /* Permite que el ancho se reduzca hasta cero si falta espacio. */
     min-width: 0;
   }
 
+  /* La coma aplica este mismo bloque a los 2 selectores de la lista. */
   .nav,
   .accesos {
+    /* Permite pasar elementos a otra fila cuando ya no caben. */
     flex-wrap: wrap;
+    /* Deja 0 entre filas y 16px entre columnas. */
     gap: 0 16px;
   }
 
+  /* La coma aplica este mismo bloque a los 2 selectores de la lista. */
   .nav a,
   .accesos a {
+    /* Usa Flexbox para acomodar los elementos en fila o columna. */
     display: flex;
+    /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
     align-items: center;
+    /* Pone un mínimo de 34px al alto. */
     min-height: 34px;
   }
 
+  /* Aplica este bloque al elemento que lleva la clase accesos. */
   .accesos {
+    /* Acomoda el grupo al final en la dirección principal. */
     justify-content: flex-end;
   }
 
+  /* Selecciona .boton dentro del elemento que viene antes en el selector. */
   .accesos .boton {
+    /* Relleno interior en ambos lados verticales: 8px. */
     padding-block: 8px;
   }
 }
 
 /* En móvil la marca queda sobre el menú y los botones de acceso se separan con una línea. */
 @media (max-width: 520px) {
+  /* Aplica este bloque al elemento que lleva la clase layout. */
   .layout {
+    /* Variable reutilizable con var(...) para altura del encabezado público: 160px. */
     --alto-encabezado-publico: 160px;
   }
 
+  /* Aplica este bloque al elemento que lleva la clase barra. */
   .barra {
+    /* Apila los hijos de arriba abajo. */
     flex-direction: column;
+    /* Alinea los hijos estirados hasta ocupar el espacio. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
     align-items: stretch;
+    /* Deja 10px entre los elementos, sin añadir espacio a los bordes. */
     gap: 10px;
+    /* Relleno interior en ambos lados verticales: 12px. */
     padding-block: 12px;
   }
 
+  /* Aplica este bloque al elemento que lleva la clase marca. */
   .marca {
+    /* Coloca solo este elemento al inicio en la dirección transversal y puede sobrescribir align-items. */
     align-self: flex-start;
   }
 
+  /* La coma aplica este mismo bloque a los 2 selectores de la lista. */
   .nav,
   .accesos {
+    /* Deja 4px entre filas y 14px entre columnas. */
     gap: 4px 14px;
   }
 
+  /* Aplica este bloque al elemento que lleva la clase accesos. */
   .accesos {
+    /* Acomoda el grupo al inicio en la dirección principal. */
     justify-content: flex-start;
+    /* Relleno interior arriba: 8px. */
     padding-top: 8px;
+    /* Dibuja un borde superior de 1px con línea continua. El color es #efefef. */
     border-top: 1px solid #efefef;
   }
 
+  /* Selecciona a dentro del elemento que viene antes en el selector. */
   .menu a {
+    /* Pone un mínimo de 40px al alto. */
     min-height: 40px;
   }
 }
 
 /* Hasta 720 px, el pie usa dos columnas y la marca ocupa el ancho de ambas. */
 @media (max-width: 720px) {
+  /* La coma aplica este mismo bloque a los 2 selectores de la lista. */
   .barra,
   .footerInterior {
+    /* Fija el ancho en calc(100% - 36px) (tamaño calculado). */
     width: calc(100% - 36px);
   }
 
+  /* Aplica este bloque al elemento que lleva la clase footerInterior. */
   .footerInterior {
+    /* Relleno interior arriba: 32px. */
     padding-top: 32px;
   }
 
+  /* Aplica este bloque al elemento que lleva la clase footerGrilla. */
   .footerGrilla {
+    /* Crea 2 columnas iguales, que se reparten el espacio disponible. */
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* Separa las filas 26px. */
     row-gap: 26px;
   }
 
+  /* Aplica este bloque al elemento que lleva la clase footerMarca. */
   .footerMarca {
+    /* Ocupa todas las columnas, desde la primera hasta la última. */
     grid-column: 1 / -1;
   }
 
+  /* Selecciona p dentro del elemento que viene antes en el selector. */
   .footerMarca p {
+    /* Margen exterior arriba: 14px. */
     margin-top: 14px;
   }
 }

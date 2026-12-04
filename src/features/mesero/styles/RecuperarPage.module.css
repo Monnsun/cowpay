@@ -1,134 +1,236 @@
 /* Centra la tarjeta que comparten la solicitud de recuperación y el restablecimiento de la clave. */
 .page {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Acomoda el grupo al centro en la dirección principal. */
   justify-content: center;
+  /* Pone un mínimo de toda la altura de la vista con las barras del navegador visibles al alto. */
   min-height: 100svh;
+  /* Relleno interior vertical de 20px y horizontal de 16px. */
   padding: 20px 16px;
+  /* Pinta el fondo con #f2f7f5. */
   background: #f2f7f5;
+  /* Usa #172620 para el texto y los íconos que hereden ese color. */
   color: #172620;
 }
 
 /* El ancho máximo limita la tarjeta. clamp reduce el espacio interior en móvil hasta el mínimo indicado. */
 .contenedor {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Apila los hijos de arriba abajo. */
   flex-direction: column;
+  /* Ocupa todo el ancho disponible en su contenedor. */
   width: 100%;
+  /* Pone un máximo de 460px al ancho. */
   max-width: 460px;
+  /* Relleno interior en los cuatro lados: clamp(24px, 5vw, 44px) (mínimo, valor adaptable y máximo). */
   padding: clamp(24px, 5vw, 44px);
+  /* Dibuja un borde alrededor de 1px con línea continua. El color es #d8e5df. */
   border: 1px solid #d8e5df;
+  /* Redondea las esquinas con 16px. */
   border-radius: 16px;
+  /* Pinta el fondo con #fff. */
   background: #fff;
 }
 
+/* El estilo se aplica a los elementos que coincidan con h1.formularios. */
 h1.formularios {
+  /* Margen exterior arriba de 0, a los lados de 0 y abajo de 8px. */
   margin: 0 0 8px;
+  /* Da al texto un tamaño de clamp(1.6rem, 4vw, 2rem) (mínimo, valor adaptable y máximo). */
   font-size: clamp(1.6rem, 4vw, 2rem);
+  /* Fija la altura de cada renglón en 1.15 veces el tamaño de la letra. */
   line-height: 1.15;
+  /* Acerca las letras 0.02em. */
   letter-spacing: -0.02em;
+  /* Equilibra el largo de los renglones cuando el texto ocupa varias líneas. */
   text-wrap: balance;
 }
 
+/* El estilo se aplica a los elementos que coincidan con p.formularios. */
 p.formularios {
+  /* Margen exterior arriba de 0, a los lados de 0 y abajo de 26px. */
   margin: 0 0 26px;
+  /* Usa #4b625b para el texto y los íconos que hereden ese color. */
   color: #4b625b;
+  /* Fija la altura de cada renglón en 1.5 veces el tamaño de la letra. */
   line-height: 1.5;
 }
 
+/* El estilo se aplica a los elementos que coincidan con label.formularios. */
 label.formularios {
+  /* Margen exterior abajo: 8px. */
   margin-bottom: 8px;
+  /* Da al texto un tamaño de 0.9375rem. */
   font-size: 0.9375rem;
+  /* Ajusta el grosor del texto a 600 dentro de los pesos disponibles de la fuente. */
   font-weight: 600;
 }
 
+/* Aplica este bloque al elemento que lleva la clase contenedorFormulario. */
 .contenedorFormulario {
+  /* Suma a esta clase los estilos de campo que vienen del módulo CSS indicado. */
   composes: campo from "../../personal/CampoConIcono.module.css";
+  /* Variable reutilizable con var(...) para fondo del campo y sus íconos: #f7faf9. */
   --fondo-campo: #f7faf9;
+  /* Conserva su lugar y sirve de referencia para hijos con position: absolute. */
   position: relative;
+  /* Dibuja un borde alrededor de 1px con línea continua. El color es #8daba0. */
   border: 1px solid #8daba0;
+  /* Redondea las esquinas con 10px. */
   border-radius: 10px;
+  /* Pinta el fondo con el color de var(--fondo-campo). */
   background: var(--fondo-campo);
 }
 
 /* El foco se ve alrededor de todo el campo, incluido el espacio para el icono. */
 .contenedorFormulario:focus-within {
+  /* Dibuja el contorno (2px solid #08776c) sin alterar el tamaño de la caja. */
   outline: 2px solid #08776c;
+  /* Mueve el contorno 1px hacia adentro. */
   outline-offset: -1px;
 }
 
+/* Aplica este bloque al elemento que lleva la clase icono. */
 .icono {
+  /* Saca la caja del flujo y la coloca respecto al contenedor de referencia. */
   position: absolute;
+  /* Coloca el elemento arriba con una distancia de 50%. */
   top: 50%;
+  /* Coloca el elemento a la izquierda con una distancia de 14px. */
   left: 14px;
+  /* Sube el elemento la mitad de su propia altura. */
   transform: translateY(-50%);
+  /* Usa #4b625b para el texto y los íconos que hereden ese color. */
   color: #4b625b;
+  /* Deja que los clics pasen a través del elemento. */
   pointer-events: none;
 }
 
+/* El estilo se aplica a los elementos que coincidan con input.formularios. */
 input.formularios {
+  /* Ocupa todo el ancho disponible en su contenedor. */
   width: 100%;
+  /* Pone un mínimo de 50px al alto. */
   min-height: 50px;
+  /* Relleno interior arriba, derecha, abajo e izquierda, en ese orden: 0, 12px, 0, 42px. */
   padding: 0 12px 0 42px;
+  /* Quita el borde alrededor. */
   border: 0;
+  /* Conserva el redondeo de su elemento padre. */
   border-radius: inherit;
+  /* Quita el contorno propio de este elemento. */
   outline: none;
+  /* Deja ver el fondo que hay detrás de este elemento. */
   background: transparent;
+  /* Usa el color que usa el elemento padre para el texto y los íconos que hereden ese color. */
   color: inherit;
+  /* Conserva el tamaño y la fuente del elemento padre, también en este control. */
   font: inherit;
 }
 
+/* Selecciona el texto de ejemplo del campo. */
 input.formularios::placeholder {
+  /* Usa #4b625b para el texto y los íconos que hereden ese color. */
   color: #4b625b;
 }
 
 /* Los campos de nueva contraseña no llevan icono y usan el mismo espacio a ambos lados. */
-.contenedorFormulario input[type="password"] { padding-inline: 12px; }
-.contenedorFormulario + label { margin-top: 14px; }
-.errorRestablecer { margin: 0 0 12px; color: #a02424; }
+.contenedorFormulario input[type="password"] {
+  /* Relleno interior en ambos lados horizontales: 12px. */
+  padding-inline: 12px;
+}
+/* El signo + aplica el estilo al elemento que viene justo después del anterior. */
+.contenedorFormulario + label {
+  /* Margen exterior arriba: 14px. */
+  margin-top: 14px;
+}
+/* Aplica este bloque al elemento que lleva la clase errorRestablecer. */
+.errorRestablecer {
+  /* Margen exterior arriba de 0, a los lados de 0 y abajo de 12px. */
+  margin: 0 0 12px;
+  /* Usa #a02424 para el texto y los íconos que hereden ese color. */
+  color: #a02424;
+}
 
+/* Aplica este bloque al elemento que lleva la clase boton. */
 .boton {
+  /* Pone un mínimo de 52px al alto. */
   min-height: 52px;
+  /* Margen exterior arriba: 22px. */
   margin-top: 22px;
+  /* Relleno interior vertical de 10px y horizontal de 16px. */
   padding: 10px 16px;
+  /* Quita el borde alrededor. */
   border: 0;
+  /* Redondea las esquinas con 10px. */
   border-radius: 10px;
+  /* Pinta el fondo con #08776c. */
   background: #08776c;
+  /* Usa #fff para el texto y los íconos que hereden ese color. */
   color: #fff;
+  /* Conserva el tamaño y la fuente del elemento padre, también en este control. */
   font: inherit;
+  /* Pone el texto en negrita. */
   font-weight: 700;
+  /* Muestra el cursor de mano al pasar por este control. */
   cursor: pointer;
 }
 
+/* Selecciona este elemento cuando el puntero pasa por encima. */
 .boton:hover {
+  /* Pinta el fondo con #08665d. */
   background: #08665d;
 }
 
+/* Selecciona este elemento mientras se presiona el elemento. */
 .boton:active {
+  /* Pinta el fondo con #06524b. */
   background: #06524b;
 }
 
+/* El estilo se aplica a los elementos que coincidan con a.formularios. */
 a.formularios {
+  /* Mantiene la caja en la línea y acomoda sus hijos con Flexbox. */
   display: inline-flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Coloca solo este elemento al centro en la dirección transversal y puede sobrescribir align-items. */
   align-self: center;
+  /* Acomoda el grupo al centro en la dirección principal. */
   justify-content: center;
+  /* Pone un mínimo de 44px al alto. */
   min-height: 44px;
+  /* Margen exterior arriba: 12px. */
   margin-top: 12px;
+  /* Redondea las esquinas con 4px. */
   border-radius: 4px;
+  /* Usa #08776c para el texto y los íconos que hereden ese color. */
   color: #08776c;
+  /* Da al texto un tamaño de 0.875rem. */
   font-size: 0.875rem;
+  /* Ajusta el grosor del texto a 600 dentro de los pesos disponibles de la fuente. */
   font-weight: 600;
+  /* Alinea el texto al centro. */
   text-align: center;
+  /* Separa el subrayado 3px del texto. */
   text-underline-offset: 3px;
 }
 
+/* Selecciona este elemento cuando el puntero pasa por encima. */
 a.formularios:hover {
+  /* Usa #06524b para el texto y los íconos que hereden ese color. */
   color: #06524b;
 }
 
 /* Muestra el contorno en el botón y el enlace al navegar con el teclado. */
 .boton:focus-visible,
 a.formularios:focus-visible {
+  /* Dibuja el contorno (2px solid #08776c) sin alterar el tamaño de la caja. */
   outline: 2px solid #08776c;
+  /* Separa el contorno 3px del borde. */
   outline-offset: 3px;
 }

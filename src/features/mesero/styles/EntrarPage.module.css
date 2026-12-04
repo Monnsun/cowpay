@@ -1,351 +1,602 @@
 /* El formulario ocupa la columna más ancha y la foto conserva un espacio propio. */
 .page {
+  /* Variable reutilizable con var(...) para color principal de los controles: #08776c. */
   --acento: #08776c;
+  /* Variable reutilizable con var(...) para color del texto principal: #172620. */
   --texto: #172620;
+  /* Variable reutilizable con var(...) para color secundario: #4b625b. */
   --secundario: #4b625b;
+  /* Organiza los hijos en una cuadrícula. */
   display: grid;
+  /* Organiza columnas en este orden: 42%, 58%. */
   grid-template-columns: 42% 58%;
+  /* Pone un mínimo de toda la altura visible, ajustada a las barras del navegador al alto. */
   min-height: 100dvh;
+  /* Usa el color de var(--texto) para el texto y los íconos que hereden ese color. */
   color: var(--texto);
+  /* Pinta el fondo con #fff. */
   background: #fff;
 }
 
 /* El degradado mantiene el contraste del texto sobre la foto. */
 .imagen {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Apila los hijos de arriba abajo. */
   flex-direction: column;
+  /* Relleno interior vertical de clamp(40px, 8svh, 72px) (mínimo, valor adaptable y máximo) y horizontal de clamp(28px, 4vw, 58px) (mínimo, valor adaptable y máximo). */
   padding: clamp(40px, 8svh, 72px) clamp(28px, 4vw, 58px);
+  /* Pone un degradado encima de la imagen para oscurecer el fondo. */
   background:
     linear-gradient(180deg, rgb(6 61 52 / 35%), rgb(3 45 38 / 82%)),
     url("/media/mesero/login-mesero.png") 54% center / cover;
+  /* Pinta el fondo con #16483d. */
   background-color: #16483d;
+  /* Usa #fff para el texto y los íconos que hereden ese color. */
   color: #fff;
 }
 
+/* Aplica este bloque al elemento que lleva la clase lado. */
 .lado {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Acomoda el grupo al centro en la dirección principal. */
   justify-content: center;
+  /* Relleno interior en los cuatro lados: 48px. */
   padding: 48px;
 }
 
+/* Aplica este bloque al elemento que lleva la clase contenedor. */
 .contenedor {
+  /* Ocupa todo el ancho disponible en su contenedor. */
   width: 100%;
+  /* Pone un máximo de 420px al ancho. */
   max-width: 420px;
 }
 
+/* Aplica este bloque al elemento que lleva la clase encabezado. */
 .encabezado {
+  /* Margen exterior abajo: 28px. */
   margin-bottom: 28px;
 }
 
+/* Aplica este bloque al elemento que lleva la clase logo. */
 .logo {
+  /* Coloca el elemento como bloque en su propia línea. */
   display: block;
+  /* Fija el ancho en 190px. */
   width: 190px;
+  /* Deja que la altura se ajuste de forma automática. */
   height: auto;
+  /* Dibuja una sombra siguiendo la forma de la imagen. */
   filter: drop-shadow(0 2px 8px rgb(0 0 0 / 25%));
 }
 
+/* Selecciona h1 dentro del elemento que viene antes en el selector. */
 .encabezado h1 {
+  /* Margen exterior arriba de 0, a los lados de 0 y abajo de 8px. */
   margin: 0 0 8px;
+  /* Usa el color de var(--texto) para el texto y los íconos que hereden ese color. */
   color: var(--texto);
+  /* Da al texto un tamaño de clamp(1.75rem, 2.6vw, 2.25rem) (mínimo, valor adaptable y máximo). */
   font-size: clamp(1.75rem, 2.6vw, 2.25rem);
+  /* Ajusta el grosor del texto a 900 dentro de los pesos disponibles de la fuente. */
   font-weight: 900;
+  /* Fija la altura de cada renglón en 1.08 veces el tamaño de la letra. */
   line-height: 1.08;
+  /* Acerca las letras 0.03em. */
   letter-spacing: -0.03em;
+  /* Equilibra el largo de los renglones cuando el texto ocupa varias líneas. */
   text-wrap: balance;
 }
 
+/* Selecciona span dentro del elemento que viene antes en el selector. */
 .encabezado h1 span {
+  /* Usa el color de var(--acento) para el texto y los íconos que hereden ese color. */
   color: var(--acento);
 }
 
+/* Selecciona p dentro del elemento que viene antes en el selector. */
 .encabezado p {
+  /* Quita el margen exterior de los cuatro lados. */
   margin: 0;
+  /* Usa el color de var(--secundario) para el texto y los íconos que hereden ese color. */
   color: var(--secundario);
+  /* Fija la altura de cada renglón en 1.5 veces el tamaño de la letra. */
   line-height: 1.5;
 }
 
+/* Aplica este bloque al elemento que lleva la clase mensaje. */
 .mensaje {
+  /* Pone un máximo de 460px al ancho. */
   max-width: 460px;
+  /* Margen exterior arriba de el tamaño o espacio que calcula el navegador, a los lados de 0 y abajo de 0. */
   margin: auto 0 0;
+  /* Relleno interior arriba: 48px. */
   padding-top: 48px;
 }
 
+/* Selecciona h2 dentro del elemento que viene antes en el selector. */
 .mensaje h2 {
+  /* Quita el margen exterior de los cuatro lados. */
   margin: 0;
+  /* Da al texto un tamaño de clamp(2rem, 3.4vw, 3rem) (mínimo, valor adaptable y máximo). */
   font-size: clamp(2rem, 3.4vw, 3rem);
+  /* Ajusta el grosor del texto a 900 dentro de los pesos disponibles de la fuente. */
   font-weight: 900;
+  /* Fija la altura de cada renglón en 1.05 veces el tamaño de la letra. */
   line-height: 1.05;
+  /* Acerca las letras 0.03em. */
   letter-spacing: -0.03em;
+  /* Pone una sombra detrás de las letras para destacarlas sobre el fondo. */
   text-shadow: 0 2px 16px rgb(0 0 0 / 30%);
 }
 
+/* Selecciona span dentro del elemento que viene antes en el selector. */
 .mensaje h2 span {
+  /* Usa #83d8ca para el texto y los íconos que hereden ese color. */
   color: #83d8ca;
 }
 
+/* Selecciona p dentro del elemento que viene antes en el selector. */
 .mensaje p {
+  /* Margen exterior arriba de 10px, a los lados de 0 y abajo de 0. */
   margin: 10px 0 0;
+  /* Usa rgb(255 255 255 / 82%) para el texto y los íconos que hereden ese color. */
   color: rgb(255 255 255 / 82%);
+  /* Fija la altura de cada renglón en 1.5 veces el tamaño de la letra. */
   line-height: 1.5;
 }
 
+/* Aplica este bloque al elemento que lleva la clase beneficios. */
 .beneficios {
+  /* Organiza los hijos en una cuadrícula. */
   display: grid;
+  /* Deja 18px entre los elementos, sin añadir espacio a los bordes. */
   gap: 18px;
+  /* Margen exterior arriba de 28px, a los lados de 0 y abajo de 0. */
   margin: 28px 0 0;
+  /* Quita el relleno interior de los cuatro lados. */
   padding: 0;
+  /* Quita las viñetas o la numeración de la lista. */
   list-style: none;
 }
 
+/* Selecciona li dentro del elemento que viene antes en el selector. */
 .beneficios li {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Deja 12px entre los elementos, sin añadir espacio a los bordes. */
   gap: 12px;
 }
 
+/* Aplica este bloque al elemento que lleva la clase iconoBeneficio. */
 .iconoBeneficio {
+  /* Organiza los hijos en una cuadrícula. */
   display: grid;
+  /* Fija el ancho en 38px. */
   width: 38px;
+  /* Fija el alto en 38px. */
   height: 38px;
+  /* Mantiene su tamaño en Flexbox, sin crecer ni encogerse. */
   flex: none;
+  /* Centra los hijos en horizontal y vertical. */
   place-items: center;
+  /* Redondea las esquinas con 9px. */
   border-radius: 9px;
+  /* Pinta el fondo con #fff. */
   background: #fff;
+  /* Usa el color de var(--acento) para el texto y los íconos que hereden ese color. */
   color: var(--acento);
 }
 
+/* Selecciona h3 dentro del elemento que viene antes en el selector. */
 .beneficios h3 {
+  /* Margen exterior arriba de 0, a los lados de 0 y abajo de 3px. */
   margin: 0 0 3px;
+  /* Da al texto un tamaño de 0.9375rem. */
   font-size: 0.9375rem;
 }
 
+/* Selecciona p dentro del elemento que viene antes en el selector. */
 .beneficios p {
+  /* Quita el margen exterior de los cuatro lados. */
   margin: 0;
+  /* Usa rgb(255 255 255 / 75%) para el texto y los íconos que hereden ese color. */
   color: rgb(255 255 255 / 75%);
+  /* Da al texto un tamaño de 0.875rem. */
   font-size: 0.875rem;
+  /* Fija la altura de cada renglón en 1.45 veces el tamaño de la letra. */
   line-height: 1.45;
 }
 
+/* Aplica este bloque al elemento que lleva la clase formulario. */
 .formulario {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Apila los hijos de arriba abajo. */
   flex-direction: column;
 }
 
+/* El signo + aplica el estilo al elemento que viene justo después del anterior. */
 .campo + .campo {
+  /* Margen exterior arriba: 18px. */
   margin-top: 18px;
 }
 
+/* Selecciona label dentro del elemento que viene antes en el selector. */
 .campo label {
+  /* Coloca el elemento como bloque en su propia línea. */
   display: block;
+  /* Margen exterior abajo: 8px. */
   margin-bottom: 8px;
+  /* Da al texto un tamaño de 0.9375rem. */
   font-size: 0.9375rem;
+  /* Ajusta el grosor del texto a 600 dentro de los pesos disponibles de la fuente. */
   font-weight: 600;
 }
 
+  /* Aplica este bloque al elemento que lleva la clase entrada. */
   .entrada {
+  /* Variable reutilizable con var(...) para fondo del campo y sus íconos: #f7faf9. */
   --fondo-campo: #f7faf9;
+  /* Conserva su lugar y sirve de referencia para hijos con position: absolute. */
   position: relative;
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Pone un mínimo de 52px al alto. */
   min-height: 52px;
+  /* Dibuja un borde alrededor de 1px con línea continua. El color es #8daba0. */
   border: 1px solid #8daba0;
+  /* Redondea las esquinas con 10px. */
   border-radius: 10px;
+  /* Pinta el fondo con el color de var(--fondo-campo). */
   background: var(--fondo-campo);
 }
 
 /* :has detecta el foco en el input y dibuja el borde en el contenedor. */
 .entrada:has(input:focus) {
+  /* Dibuja el contorno (2px solid var(--acento)) sin alterar el tamaño de la caja. */
   outline: 2px solid var(--acento);
+  /* Mueve el contorno 1px hacia adentro. */
   outline-offset: -1px;
 }
 
+/* Aplica este bloque al elemento que lleva la clase icono. */
 .icono {
+  /* Saca la caja del flujo y la coloca respecto al contenedor de referencia. */
   position: absolute;
+  /* Coloca el elemento a la izquierda con una distancia de 14px. */
   left: 14px;
+  /* Usa el color de var(--secundario) para el texto y los íconos que hereden ese color. */
   color: var(--secundario);
+  /* Deja que los clics pasen a través del elemento. */
   pointer-events: none;
 }
 
+/* Selecciona input dentro del elemento que viene antes en el selector. */
 .entrada input {
+  /* Permite que este elemento comparta el espacio que sobra en Flexbox. */
   flex: 1;
+  /* Permite que el ancho se reduzca hasta cero si falta espacio. */
   min-width: 0;
+  /* Pone un mínimo de 50px al alto. */
   min-height: 50px;
+  /* Relleno interior arriba, derecha, abajo e izquierda, en ese orden: 0, 12px, 0, 42px. */
   padding: 0 12px 0 42px;
+  /* Quita el borde alrededor. */
   border: 0;
+  /* Conserva el redondeo de su elemento padre. */
   border-radius: inherit;
+  /* Quita el contorno propio de este elemento. */
   outline: none;
+  /* Deja ver el fondo que hay detrás de este elemento. */
   background: transparent;
+  /* Usa el color de var(--texto) para el texto y los íconos que hereden ese color. */
   color: var(--texto);
+  /* Pinta el cursor de escritura del campo con el color de var(--acento). */
   caret-color: var(--acento);
+  /* Conserva el tamaño y la fuente del elemento padre, también en este control. */
   font: inherit;
+  /* Añade una sombra alrededor de la caja para separarla visualmente del fondo. */
   box-shadow: inset 0 0 0 100px var(--fondo-campo);
 }
 
+/* Selecciona el texto de ejemplo del campo. */
 .entrada input::placeholder {
+  /* Usa el color de var(--secundario) para el texto y los íconos que hereden ese color. */
   color: var(--secundario);
 }
 
+/* Aplica este bloque al elemento que lleva la clase verClave. */
 .verClave {
+  /* Organiza los hijos en una cuadrícula. */
   display: grid;
+  /* En Flexbox, parte de 44px, no crece y no se encoge. */
   flex: 0 0 44px;
+  /* Centra los hijos en horizontal y vertical. */
   place-items: center;
+  /* Fija el alto en 44px. */
   height: 44px;
+  /* Margen exterior en los cuatro lados: 3px. */
   margin: 3px;
+  /* Quita el relleno interior de los cuatro lados. */
   padding: 0;
+  /* Quita el borde alrededor. */
   border: 0;
+  /* Redondea las esquinas con 7px. */
   border-radius: 7px;
+  /* Usa el color de var(--secundario) para el texto y los íconos que hereden ese color. */
   color: var(--secundario);
+  /* Deja ver el fondo que hay detrás de este elemento. */
   background: transparent;
+  /* Muestra el cursor de mano al pasar por este control. */
   cursor: pointer;
 }
 
+/* Selecciona este elemento cuando el puntero pasa por encima. */
 .verClave:hover {
+  /* Usa el color de var(--acento) para el texto y los íconos que hereden ese color. */
   color: var(--acento);
+  /* Pinta el fondo con #e5f2ed. */
   background: #e5f2ed;
 }
 
+/* Aplica este bloque al elemento que lleva la clase boton. */
 .boton {
+  /* Ocupa todo el ancho disponible en su contenedor. */
   width: 100%;
+  /* Pone un mínimo de 48px al alto. */
   min-height: 48px;
+  /* Margen exterior arriba: 22px. */
   margin-top: 22px;
+  /* Relleno interior vertical de 10px y horizontal de 16px. */
   padding: 10px 16px;
+  /* Quita el borde alrededor. */
   border: 0;
+  /* Redondea las esquinas con 12px. */
   border-radius: 12px;
+  /* Pinta el fondo con el color de var(--acento). */
   background: var(--acento);
+  /* Usa #fff para el texto y los íconos que hereden ese color. */
   color: #fff;
+  /* Conserva el tamaño y la fuente del elemento padre, también en este control. */
   font: inherit;
+  /* Pone el texto en negrita. */
   font-weight: 700;
+  /* Muestra el cursor de mano al pasar por este control. */
   cursor: pointer;
 }
 
+/* Aplica la regla y excluye los elementos que coincidan con la condición de :not(...). */
 .boton:hover:not(:disabled) {
+  /* Pinta el fondo con #08665d. */
   background: #08665d;
 }
 
+/* Aplica la regla y excluye los elementos que coincidan con la condición de :not(...). */
 .boton:active:not(:disabled) {
+  /* Pinta el fondo con #06524b. */
   background: #06524b;
 }
 
+/* Selecciona este elemento cuando el control está desactivado. */
 .boton:disabled {
+  /* Pinta el fondo con #486e63. */
   background: #486e63;
+  /* Muestra el cursor de espera mientras este control está ocupado. */
   cursor: wait;
 }
 
+/* Aplica este bloque al elemento que lleva la clase opciones. */
 .opciones {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Reparte el espacio entre los hijos y deja el primero y el último en los extremos. */
   justify-content: space-between;
+  /* Deja 12px entre los elementos, sin añadir espacio a los bordes. */
   gap: 12px;
+  /* Permite pasar elementos a otra fila cuando ya no caben. */
   flex-wrap: wrap;
+  /* Margen exterior arriba: 18px. */
   margin-top: 18px;
 }
 
+/* Aplica este bloque al elemento que lleva la clase recordar. */
 .recordar {
+  /* Mantiene la caja en la línea y acomoda sus hijos con Flexbox. */
   display: inline-flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Deja 8px entre los elementos, sin añadir espacio a los bordes. */
   gap: 8px;
+  /* Usa el color de var(--texto) para el texto y los íconos que hereden ese color. */
   color: var(--texto);
+  /* Da al texto un tamaño de 0.875rem. */
   font-size: 0.875rem;
 }
 
+/* Selecciona input dentro del elemento que viene antes en el selector. */
 .recordar input {
+  /* Fija el ancho en 16px. */
   width: 16px;
+  /* Fija el alto en 16px. */
   height: 16px;
+  /* Da el color el color de var(--acento) al control nativo, como una casilla marcada. */
   accent-color: var(--acento);
 }
 
+/* Aplica este bloque al elemento que lleva la clase recuperar. */
 .recuperar {
+  /* Usa el color de var(--acento) para el texto y los íconos que hereden ese color. */
   color: var(--acento);
+  /* Da al texto un tamaño de 0.8125rem. */
   font-size: 0.8125rem;
+  /* Pone el texto en negrita. */
   font-weight: 700;
+  /* Separa el subrayado 3px del texto. */
   text-underline-offset: 3px;
 }
 
+/* Selecciona este elemento cuando el puntero pasa por encima. */
 .recuperar:hover {
+  /* Usa #06524b para el texto y los íconos que hereden ese color. */
   color: #06524b;
 }
 
 /* El aviso solo recibe margen y fondo cuando el componente tiene un mensaje. */
 .error:not(:empty) {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Deja 8px entre los elementos, sin añadir espacio a los bordes. */
   gap: 8px;
+  /* Alinea los hijos al inicio. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: flex-start;
+  /* Margen exterior arriba: 16px. */
   margin-top: 16px;
+  /* Relleno interior vertical de 11px y horizontal de 12px. */
   padding: 11px 12px;
+  /* Dibuja un borde alrededor de 1px con línea continua. El color es #f1c5c2. */
   border: 1px solid #f1c5c2;
+  /* Redondea las esquinas con 8px. */
   border-radius: 8px;
+  /* Pinta el fondo con #fff4f3. */
   background: #fff4f3;
+  /* Usa #97291f para el texto y los íconos que hereden ese color. */
   color: #97291f;
+  /* Da al texto un tamaño de 0.875rem. */
   font-size: 0.875rem;
+  /* Fija la altura de cada renglón en 1.4 veces el tamaño de la letra. */
   line-height: 1.4;
 }
 
+/* Selecciona svg dentro del elemento que viene antes en el selector. */
 .error svg {
+  /* Mantiene su tamaño en Flexbox, sin crecer ni encogerse. */
   flex: none;
 }
 
 /* Recorta visualmente el estado de envío y conserva el anuncio para el lector de pantalla. */
 .soloLectores {
+  /* Saca la caja del flujo y la coloca respecto al contenedor de referencia. */
   position: absolute;
+  /* Fija el ancho en 1px. */
   width: 1px;
+  /* Fija el alto en 1px. */
   height: 1px;
+  /* Recorta lo que queda fuera de la caja. */
   overflow: hidden;
+  /* Recorta el área visible hacia el centro para ocultarla visualmente. */
   clip-path: inset(50%);
+  /* Mantiene el texto en un solo renglón. */
   white-space: nowrap;
 }
 
+/* Aplica este bloque al elemento que lleva la clase aviso. */
 .aviso {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al inicio. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: flex-start;
+  /* Deja 10px entre los elementos, sin añadir espacio a los bordes. */
   gap: 10px;
+  /* Margen exterior arriba de 24px, a los lados de 0 y abajo de 0. */
   margin: 24px 0 0;
+  /* Relleno interior en los cuatro lados: 14px. */
   padding: 14px;
+  /* Redondea las esquinas con 12px. */
   border-radius: 12px;
+  /* Pinta el fondo con #e8f5f1. */
   background: #e8f5f1;
+  /* Usa #08665d para el texto y los íconos que hereden ese color. */
   color: #08665d;
+  /* Da al texto un tamaño de 0.8125rem. */
   font-size: 0.8125rem;
+  /* Fija la altura de cada renglón en 1.5 veces el tamaño de la letra. */
   line-height: 1.5;
 }
 
+/* Selecciona svg dentro del elemento que viene antes en el selector. */
 .aviso svg {
+  /* Mantiene su tamaño en Flexbox, sin crecer ni encogerse. */
   flex: none;
+  /* Margen exterior arriba: 2px. */
   margin-top: 2px;
 }
 
+/* La coma aplica este mismo bloque a los 3 selectores de la lista. */
 .verClave:focus-visible,
 .boton:focus-visible,
 .recuperar:focus-visible {
+  /* Dibuja el contorno (2px solid var(--acento)) sin alterar el tamaño de la caja. */
   outline: 2px solid var(--acento);
+  /* Separa el contorno 3px del borde. */
   outline-offset: 3px;
 }
 
 /* En móvil se apilan ambos paneles y se ocultan los beneficios para acercar el formulario. */
 @media (max-width: 767px) {
+  /* Aplica este bloque al elemento que lleva la clase page. */
   .page {
+    /* Crea una sola columna que ocupa el espacio libre y puede encogerse hasta cero. */
     grid-template-columns: minmax(0, 1fr);
   }
 
+  /* Aplica este bloque al elemento que lleva la clase imagen. */
   .imagen {
+    /* Pone un mínimo de 190px al alto. */
     min-height: 190px;
+    /* Relleno interior en los cuatro lados: 24px. */
     padding: 24px;
   }
 
+  /* Aplica este bloque al elemento que lleva la clase lado. */
   .lado {
+    /* Alinea los hijos al inicio. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
     align-items: flex-start;
+    /* Relleno interior vertical de 32px y horizontal de 24px. */
     padding: 32px 24px;
   }
 
-  .logo { width: 150px; }
+  /* Aplica este bloque al elemento que lleva la clase logo. */
+  .logo {
+    /* Fija el ancho en 150px. */
+    width: 150px;
+  }
 
-  .mensaje { margin: 24px 0 0; padding: 0; }
+  /* Aplica este bloque al elemento que lleva la clase mensaje. */
+  .mensaje {
+    /* Margen exterior arriba de 24px, a los lados de 0 y abajo de 0. */
+    margin: 24px 0 0;
+    /* Quita el relleno interior de los cuatro lados. */
+    padding: 0;
+  }
 
-  .mensaje h2 { font-size: 28px; }
+  /* Selecciona h2 dentro del elemento que viene antes en el selector. */
+  .mensaje h2 {
+    /* Da al texto un tamaño de 28px. */
+    font-size: 28px;
+  }
 
-  .beneficios { display: none; }
+  /* Aplica este bloque al elemento que lleva la clase beneficios. */
+  .beneficios {
+    /* Oculta el elemento y elimina el espacio que ocupaba. */
+    display: none;
+  }
 
+  /* Aplica este bloque al elemento que lleva la clase opciones. */
   .opciones {
+    /* Alinea los hijos al inicio. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
     align-items: flex-start;
+    /* Apila los hijos de arriba abajo. */
     flex-direction: column;
   }
 }

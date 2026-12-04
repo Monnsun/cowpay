@@ -5,66 +5,104 @@
 
 /* Flexbox deja la identidad del restaurante a un lado y la campana con el usuario al otro. */
 .barra {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Reparte el espacio entre los hijos y deja el primero y el último en los extremos. */
   justify-content: space-between;
+  /* Deja 16px entre los elementos, sin añadir espacio a los bordes. */
   gap: 16px;
+  /* Relleno interior vertical de 12px y horizontal de 24px. */
   padding: 12px 24px;
+  /* Pinta el fondo con #ffffff. */
   background: #ffffff;
+  /* Dibuja un borde inferior de 1px con línea continua. El color es #e2e8f0. */
   border-bottom: 1px solid #e2e8f0;
 }
 
+/* La coma aplica este mismo bloque a los 2 selectores de la lista. */
 .restaurante,
 .usuario {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Deja 12px entre los elementos, sin añadir espacio a los bordes. */
   gap: 12px;
 }
 
 /* La misma clase redondea las imágenes del restaurante y de la cuenta, que reciben tamaños distintos desde el componente. */
 .foto {
+  /* Redondea el contorno al 50% para formar un círculo si la caja es cuadrada. */
   border-radius: 50%;
+  /* Hace que la imagen llene su caja, recortando lo que sobre. */
   object-fit: cover;
 }
 
+/* Aplica este bloque al elemento que lleva la clase nombre. */
 .nombre {
+  /* Quita el margen exterior de los cuatro lados. */
   margin: 0;
+  /* Usa #111827 para el texto y los íconos que hereden ese color. */
   color: #111827;
+  /* Da al texto un tamaño de 15px. */
   font-size: 15px;
+  /* Pone el texto en negrita. */
   font-weight: 700;
 }
 
+/* Aplica este bloque al elemento que lleva la clase detalle. */
 .detalle {
+  /* Quita el margen exterior de los cuatro lados. */
   margin: 0;
+  /* Usa #6b7280 para el texto y los íconos que hereden ese color. */
   color: #6b7280;
+  /* Da al texto un tamaño de 12px. */
   font-size: 12px;
 }
 
 /* La cuadrícula centra el icono dentro de un control de 40 por 40 px. */
 .campana {
+  /* Organiza los hijos en una cuadrícula. */
   display: grid;
+  /* Centra los hijos en horizontal y vertical. */
   place-items: center;
+  /* Fija el ancho en 40px. */
   width: 40px;
+  /* Fija el alto en 40px. */
   height: 40px;
+  /* Quita el relleno interior de los cuatro lados. */
   padding: 0;
+  /* Dibuja un borde alrededor de 1px con línea continua. El color es #e2e8f0. */
   border: 1px solid #e2e8f0;
+  /* Redondea el contorno al 50% para formar un círculo si la caja es cuadrada. */
   border-radius: 50%;
+  /* Pinta el fondo con #ffffff. */
   background: #ffffff;
+  /* Recorta lo que queda fuera de la caja. */
   overflow: hidden;
+  /* Muestra el cursor de mano al pasar por este control. */
   cursor: pointer;
 }
 
+/* Selecciona img dentro del elemento que viene antes en el selector. */
 .campana img {
+  /* Muestra la imagen completa dentro de su caja, aunque sobre espacio. */
   object-fit: contain;
 }
 
 /* Celular: se oculta el texto del usuario para que quepa */
 @media (max-width: 767px) {
+  /* Aplica este bloque al elemento que lleva la clase barra. */
   .barra {
+    /* Relleno interior vertical de 10px y horizontal de 16px. */
     padding: 10px 16px;
   }
 
+  /* Selecciona div dentro del elemento que viene antes en el selector. */
   .usuario div {
+    /* Oculta el elemento y elimina el espacio que ocupaba. */
     display: none;
   }
 }

@@ -1,11 +1,14 @@
 /* Ajusta los enlaces y botones exclusivos del restablecimiento sobre la tarjeta compartida de recuperación. */
 /* RestablecerPage aplica esta clase al texto para pedir otro enlace. El margen lo aparta del formulario. */
 .enlace {
+  /* Margen exterior arriba de 16px, a los lados de 0 y abajo de 0. */
   margin: 16px 0 0;
+  /* Da al texto un tamaño de 0.875rem. */
   font-size: 0.875rem;
 }
 
 /* Se combina con botonEntrar para separar del aviso los botones de iniciar sesión y volver a recuperar. */
 .accion {
+  /* Margen exterior arriba: 20px. */
   margin-top: 20px;
 }

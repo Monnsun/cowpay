@@ -1,18 +1,27 @@
 /* Dos columnas: foto a la izquierda y formulario a la derecha */
 .page {
+  /* Organiza los hijos en una cuadrícula. */
   display: grid;
+  /* Organiza columnas en este orden: 42%, 58%. */
   grid-template-columns: 42% 58%;
+  /* Pone un mínimo de toda la altura visible, ajustada a las barras del navegador al alto. */
   min-height: 100dvh;
 }
 
 /* Panel izquierdo */
 /* El degradado oscurece sobre todo la parte baja de la foto para que el texto se pueda leer. */
 .presentacion {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Apila los hijos de arriba abajo. */
   flex-direction: column;
+  /* Relleno interior en ambos lados horizontales: clamp(28px, 4vw, 58px) (mínimo, valor adaptable y máximo). */
   padding-inline: clamp(28px, 4vw, 58px);
+  /* Relleno interior en ambos lados verticales: clamp(40px, 8svh, 72px) (mínimo, valor adaptable y máximo). */
   padding-block: clamp(40px, 8svh, 72px);
+  /* Pinta el fondo con #1c1917. */
   background-color: #1c1917;
+  /* Pone un degradado encima de la imagen para oscurecer el fondo. */
   background-image:
     linear-gradient(
       180deg,
@@ -21,346 +30,536 @@
       rgba(28, 25, 23, 0.92) 100%
     ),
     url("/media/cocina/cocina-imagen-login.jpg");
+  /* Amplía la imagen hasta cubrir toda la caja sin deformarla. */
   background-size: cover;
+  /* Centra la imagen de fondo dentro de la caja. */
   background-position: center;
+  /* Usa blanco para el texto y los íconos que hereden ese color. */
   color: white;
 }
 
 /* Logo claro sobre la foto */
 .logo {
+  /* Coloca el elemento como bloque en su propia línea. */
   display: block;
+  /* Fija el ancho en 190px. */
   width: 190px;
+  /* Deja que la altura se ajuste de forma automática. */
   height: auto;
+  /* Dibuja una sombra siguiendo la forma de la imagen. */
   filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.45));
 }
 
 /* Texto del panel: margin auto lo empuja hacia abajo */
 .mensaje {
+  /* Pone un máximo de 400px al ancho. */
   max-width: 400px;
+  /* Margen exterior arriba de el tamaño o espacio que calcula el navegador, a los lados de 0 y abajo de 0. */
   margin: auto 0 0;
+  /* Relleno interior arriba: 48px. */
   padding-top: 48px;
 }
 
 /* Título grande en grosor 900 */
 .mensaje h1 {
+  /* Quita el margen exterior de los cuatro lados. */
   margin: 0;
+  /* Da al texto un tamaño de clamp(2rem, 3.4vw, 3rem) (mínimo, valor adaptable y máximo). */
   font-size: clamp(2rem, 3.4vw, 3rem);
+  /* Ajusta el grosor del texto a 900 dentro de los pesos disponibles de la fuente. */
   font-weight: 900;
+  /* Fija la altura de cada renglón en 1.05 veces el tamaño de la letra. */
   line-height: 1.05;
+  /* Acerca las letras 0.03em. */
   letter-spacing: -0.03em;
+  /* Pone una sombra detrás de las letras para destacarlas sobre el fondo. */
   text-shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
 }
 
 /* Parte del título resaltada con el color de cocina */
 .acento {
+  /* Usa #fb923c para el texto y los íconos que hereden ese color. */
   color: #fb923c;
 }
 
+/* El signo > selecciona un hijo directo del elemento anterior. */
 .mensaje > p {
+  /* Margen exterior arriba de 10px, a los lados de 0 y abajo de 0. */
   margin: 10px 0 0;
+  /* Fija la altura de cada renglón en 1.5 veces el tamaño de la letra. */
   line-height: 1.5;
+  /* Usa rgba(255, 255, 255, 0.82) para el texto y los íconos que hereden ese color. */
   color: rgba(255, 255, 255, 0.82);
 }
 
 /* Lista de beneficios con el ícono en un cuadrito */
 .beneficios {
+  /* Organiza los hijos en una cuadrícula. */
   display: grid;
+  /* Deja 18px entre los elementos, sin añadir espacio a los bordes. */
   gap: 18px;
+  /* Margen exterior arriba de 28px, a los lados de 0 y abajo de 0. */
   margin: 28px 0 0;
+  /* Quita el relleno interior de los cuatro lados. */
   padding: 0;
+  /* Quita las viñetas o la numeración de la lista. */
   list-style: none;
 }
 
+/* Selecciona li dentro del elemento que viene antes en el selector. */
 .beneficios li {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Deja 12px entre los elementos, sin añadir espacio a los bordes. */
   gap: 12px;
 }
 
 /* Cuadrito blanco donde va el ícono */
 .iconoBeneficio {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Acomoda el grupo al centro en la dirección principal. */
   justify-content: center;
+  /* Fija el ancho en 38px. */
   width: 38px;
+  /* Fija el alto en 38px. */
   height: 38px;
+  /* Mantiene su tamaño en Flexbox, sin crecer ni encogerse. */
   flex: none;
+  /* Redondea las esquinas con 9px. */
   border-radius: 9px;
+  /* Pinta el fondo con blanco. */
   background-color: white;
+  /* Usa #c2410c para el texto y los íconos que hereden ese color. */
   color: #c2410c;
 }
 
 /* Trazo más grueso para los íconos */
 .iconoBeneficio svg {
+  /* Dibuja el trazo del ícono SVG con grosor 2.6. */
   stroke-width: 2.6;
 }
 
+/* Selecciona este elemento si es el último hijo. */
 .beneficios li:last-child .iconoBeneficio svg {
+  /* Dibuja el trazo del ícono SVG con grosor 3.4. */
   stroke-width: 3.4;
 }
 
+/* Selecciona h3 dentro del elemento que viene antes en el selector. */
 .beneficios h3 {
+  /* Margen exterior arriba de 0, a los lados de 0 y abajo de 3px. */
   margin: 0 0 3px;
+  /* Da al texto un tamaño de 0.9375rem. */
   font-size: 0.9375rem;
 }
 
+/* Selecciona p dentro del elemento que viene antes en el selector. */
 .beneficios p {
+  /* Quita el margen exterior de los cuatro lados. */
   margin: 0;
+  /* Usa rgba(255, 255, 255, 0.75) para el texto y los íconos que hereden ese color. */
   color: rgba(255, 255, 255, 0.75);
+  /* Da al texto un tamaño de 0.875rem. */
   font-size: 0.875rem;
+  /* Fija la altura de cada renglón en 1.45 veces el tamaño de la letra. */
   line-height: 1.45;
 }
 
 /* Panel derecho */
 .acceso {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Acomoda el grupo al centro en la dirección principal. */
   justify-content: center;
+  /* Relleno interior en los cuatro lados: 48px. */
   padding: 48px;
 }
 
 /* Ancho máximo del formulario */
 /* El límite de 420 px evita que crezcan demasiado los campos aunque sobre espacio. */
 .contenido {
+  /* Ocupa todo el ancho disponible en su contenedor. */
   width: 100%;
+  /* Pone un máximo de 420px al ancho. */
   max-width: 420px;
 }
 
 /* Etiqueta pequeña sobre el título, como en la página de inicio */
 .etiqueta {
+  /* Mantiene la caja en la línea y acomoda sus hijos con Flexbox. */
   display: inline-flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Deja 6px entre los elementos, sin añadir espacio a los bordes. */
   gap: 6px;
+  /* Margen exterior arriba de 0, a los lados de 0 y abajo de 12px. */
   margin: 0 0 12px;
+  /* Relleno interior vertical de 5px y horizontal de 10px. */
   padding: 5px 10px;
+  /* Redondea los extremos hasta que queden en forma de píldora. */
   border-radius: 999px;
+  /* Pinta el fondo con #fff7ed. */
   background-color: #fff7ed;
+  /* Usa #c2410c para el texto y los íconos que hereden ese color. */
   color: #c2410c;
+  /* Da al texto un tamaño de 11px. */
   font-size: 11px;
+  /* Ajusta el grosor del texto a 800 dentro de los pesos disponibles de la fuente. */
   font-weight: 800;
+  /* Separa las letras 0.08em. */
   letter-spacing: 0.08em;
+  /* Muestra las letras en mayúsculas sin cambiar el texto original. */
   text-transform: uppercase;
 }
 
 /* Título del formulario */
 .contenido h2 {
+  /* Quita el margen exterior de los cuatro lados. */
   margin: 0;
+  /* Usa #1c1917 para el texto y los íconos que hereden ese color. */
   color: #1c1917;
+  /* Da al texto un tamaño de clamp(1.75rem, 2.6vw, 2.25rem) (mínimo, valor adaptable y máximo). */
   font-size: clamp(1.75rem, 2.6vw, 2.25rem);
+  /* Ajusta el grosor del texto a 900 dentro de los pesos disponibles de la fuente. */
   font-weight: 900;
+  /* Fija la altura de cada renglón en 1.1 veces el tamaño de la letra. */
   line-height: 1.1;
+  /* Acerca las letras 0.03em. */
   letter-spacing: -0.03em;
 }
 
 /* Palabra del título resaltada con el color de cocina */
 .acentoFormulario {
+  /* Usa #c2410c para el texto y los íconos que hereden ese color. */
   color: #c2410c;
 }
 
 /* Texto debajo del título */
 .subtitulo {
+  /* Margen exterior arriba de 8px, a los lados de 0 y abajo de 0. */
   margin: 8px 0 0;
+  /* Usa #6b7280 para el texto y los íconos que hereden ese color. */
   color: #6b7280;
+  /* Fija la altura de cada renglón en 1.5 veces el tamaño de la letra. */
   line-height: 1.5;
 }
 
 /* Formulario con sus campos en columna */
 .formulario {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Apila los hijos de arriba abajo. */
   flex-direction: column;
+  /* Deja 18px entre los elementos, sin añadir espacio a los bordes. */
   gap: 18px;
+  /* Margen exterior arriba: 28px. */
   margin-top: 28px;
 }
 
 /* Etiqueta + campo de texto */
 .campo {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Apila los hijos de arriba abajo. */
   flex-direction: column;
+  /* Deja 6px entre los elementos, sin añadir espacio a los bordes. */
   gap: 6px;
 }
 
+/* Selecciona label dentro del elemento que viene antes en el selector. */
 .campo label {
+  /* Usa #292524 para el texto y los íconos que hereden ese color. */
   color: #292524;
+  /* Da al texto un tamaño de 14px. */
   font-size: 14px;
+  /* Ajusta el grosor del texto a 800 dentro de los pesos disponibles de la fuente. */
   font-weight: 800;
 }
 
 /* Fila con "Recordarme" a la izquierda y el enlace a la derecha */
 .opciones {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Reparte el espacio entre los hijos y deja el primero y el último en los extremos. */
   justify-content: space-between;
+  /* Deja 12px entre los elementos, sin añadir espacio a los bordes. */
   gap: 12px;
+  /* Permite pasar elementos a otra fila cuando ya no caben. */
   flex-wrap: wrap;
 }
 
+/* Aplica este bloque al elemento que lleva la clase recuperar. */
 .recuperar {
+  /* Da al texto un tamaño de 13px. */
   font-size: 13px;
+  /* Pone el texto en negrita. */
   font-weight: 700;
+  /* Usa #c2410c para el texto y los íconos que hereden ese color. */
   color: #c2410c;
+  /* Subraya el texto. */
   text-decoration: underline;
+  /* Separa el subrayado 3px del texto. */
   text-underline-offset: 3px;
 }
 
+/* Selecciona este elemento cuando el puntero pasa por encima. */
 .recuperar:hover {
+  /* Usa #9a3412 para el texto y los íconos que hereden ese color. */
   color: #9a3412;
 }
 
 /* Caja del campo con el ícono a la izquierda */
 /* composes añade CampoConIcono, que mantiene el fondo cuando el navegador llena el campo. */
 .entradaConIcono {
+  /* Suma a esta clase los estilos de campo que vienen del módulo CSS indicado. */
   composes: campo from "../../personal/CampoConIcono.module.css";
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Deja 10px entre los elementos, sin añadir espacio a los bordes. */
   gap: 10px;
+  /* Relleno interior en los cuatro lados: 12px. */
   padding: 12px;
+  /* Dibuja un borde alrededor de 1px con línea continua. El color es #ddd. */
   border: 1px solid #ddd;
+  /* Redondea las esquinas con 12px. */
   border-radius: 12px;
+  /* Pinta el fondo con el color de var(--fondo-campo, #fff). */
   background-color: var(--fondo-campo, #fff);
 }
 
+/* Selecciona svg dentro del elemento que viene antes en el selector. */
 .entradaConIcono svg {
+  /* Conserva el tamaño del elemento cuando falta espacio en Flexbox. */
   flex-shrink: 0;
+  /* Usa #9ca3af para el texto y los íconos que hereden ese color. */
   color: #9ca3af;
 }
 
+/* Selecciona input dentro del elemento que viene antes en el selector. */
 .entradaConIcono input {
+  /* Ocupa todo el ancho disponible en su contenedor. */
   width: 100%;
+  /* Quita el borde alrededor. */
   border: none;
+  /* Quita el contorno propio de este elemento. */
   outline: none;
+  /* Conserva el tamaño y la fuente del elemento padre, también en este control. */
   font: inherit;
 }
 
 /* Al escribir, el borde toma el color del área */
 .entradaConIcono:focus-within {
+  /* Pinta el borde con #c2410c. */
   border-color: #c2410c;
+  /* Añade una sombra alrededor de la caja para separarla visualmente del fondo. */
   box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.12);
 }
 
+/* Selecciona este elemento si este elemento o un control de adentro tiene el foco. */
 .entradaConIcono:focus-within svg {
+  /* Usa #c2410c para el texto y los íconos que hereden ese color. */
   color: #c2410c;
 }
 
 /* Botón del ojo para mostrar u ocultar la contraseña */
 .botonOjo {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Conserva el tamaño del elemento cuando falta espacio en Flexbox. */
   flex-shrink: 0;
+  /* Quita el relleno interior de los cuatro lados. */
   padding: 0;
+  /* Quita el borde alrededor. */
   border: none;
+  /* Quita el fondo de este elemento. */
   background: none;
+  /* Muestra el cursor de mano al pasar por este control. */
   cursor: pointer;
 }
 
+/* Selecciona svg dentro del elemento que viene antes en el selector. */
 .entradaConIcono .botonOjo svg {
+  /* Usa #c2410c para el texto y los íconos que hereden ese color. */
   color: #c2410c;
 }
 
+/* Selecciona este elemento cuando el puntero pasa por encima. */
 .botonOjo:hover svg {
+  /* Usa #9a3412 para el texto y los íconos que hereden ese color. */
   color: #9a3412;
 }
 
 /* Casilla "Recordarme" */
 .recordar {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Deja 8px entre los elementos, sin añadir espacio a los bordes. */
   gap: 8px;
+  /* Da al texto un tamaño de 14px. */
   font-size: 14px;
 }
 
+/* Selecciona input dentro del elemento que viene antes en el selector. */
 .recordar input {
+  /* Da el color #c2410c al control nativo, como una casilla marcada. */
   accent-color: #c2410c;
 }
 
 /* Botón principal "Iniciar sesión" */
 .botonEntrar {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Acomoda el grupo al centro en la dirección principal. */
   justify-content: center;
+  /* Deja 8px entre los elementos, sin añadir espacio a los bordes. */
   gap: 8px;
+  /* Relleno interior en los cuatro lados: 14px. */
   padding: 14px;
+  /* Quita el borde alrededor. */
   border: none;
+  /* Redondea las esquinas con 12px. */
   border-radius: 12px;
+  /* Pinta el fondo con #c2410c. */
   background-color: #c2410c;
+  /* Usa blanco para el texto y los íconos que hereden ese color. */
   color: white;
+  /* Conserva el tamaño y la fuente del elemento padre, también en este control. */
   font: inherit;
+  /* Pone el texto en negrita. */
   font-weight: 700;
+  /* Quita adornos del texto, como el subrayado del enlace. */
   text-decoration: none;
+  /* Muestra el cursor de mano al pasar por este control. */
   cursor: pointer;
 }
 
 /* El hover solo aplica cuando el botón se puede usar */
 .botonEntrar:hover:not(:disabled) {
+  /* Pinta el fondo con #9a3412. */
   background-color: #9a3412;
 }
 
+/* Selecciona este elemento cuando el control está desactivado. */
 .botonEntrar:disabled {
+  /* Muestra el cursor de acción no disponible. */
   cursor: not-allowed;
+  /* Deja ver el elemento al 70% de opacidad. */
   opacity: 0.7;
 }
 
 /* Mensaje cuando el correo o la contraseña no coinciden */
 .error {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Deja 8px entre los elementos, sin añadir espacio a los bordes. */
   gap: 8px;
+  /* Pone un mínimo de 20px al alto. */
   min-height: 20px;
+  /* Usa #b91c1c para el texto y los íconos que hereden ese color. */
   color: #b91c1c;
+  /* Da al texto un tamaño de 14px. */
   font-size: 14px;
 }
 
 /* Sin mensaje, la caja de error no ocupa espacio */
 .error:empty {
+  /* Oculta el elemento y elimina el espacio que ocupaba. */
   display: none;
 }
 
 /* Recuadro azul con información */
 .aviso {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al inicio. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: flex-start;
+  /* Deja 10px entre los elementos, sin añadir espacio a los bordes. */
   gap: 10px;
+  /* Margen exterior arriba de 24px, a los lados de 0 y abajo de 0. */
   margin: 24px 0 0;
+  /* Relleno interior en los cuatro lados: 14px. */
   padding: 14px;
+  /* Redondea las esquinas con 12px. */
   border-radius: 12px;
+  /* Pinta el fondo con #eff6ff. */
   background-color: #eff6ff;
+  /* Usa #1e40af para el texto y los íconos que hereden ese color. */
   color: #1e40af;
+  /* Da al texto un tamaño de 13px. */
   font-size: 13px;
+  /* Fija la altura de cada renglón en 1.5 veces el tamaño de la letra. */
   line-height: 1.5;
 }
 
+/* Selecciona svg dentro del elemento que viene antes en el selector. */
 .aviso svg {
+  /* Conserva el tamaño del elemento cuando falta espacio en Flexbox. */
   flex-shrink: 0;
+  /* Margen exterior arriba: 2px. */
   margin-top: 2px;
 }
 
 /* Celular */
 /* Apila la imagen y el formulario. Oculta la lista de beneficios para reducir el desplazamiento. */
 @media (max-width: 768px) {
+  /* Aplica este bloque al elemento que lleva la clase page. */
   .page {
+    /* Crea una sola columna que ocupa el espacio libre. */
     grid-template-columns: 1fr;
   }
 
+  /* Aplica este bloque al elemento que lleva la clase presentacion. */
   .presentacion {
+    /* Relleno interior en los cuatro lados: 24px. */
     padding: 24px;
   }
 
+  /* Aplica este bloque al elemento que lleva la clase mensaje. */
   .mensaje {
+    /* Margen exterior arriba de 24px, a los lados de 0 y abajo de 0. */
     margin: 24px 0 0;
   }
 
+  /* Aplica este bloque al elemento que lleva la clase logo. */
   .logo {
+    /* Fija el ancho en 150px. */
     width: 150px;
   }
 
+  /* Selecciona h1 dentro del elemento que viene antes en el selector. */
   .mensaje h1 {
+    /* Da al texto un tamaño de 28px. */
     font-size: 28px;
   }
 
+  /* Aplica este bloque al elemento que lleva la clase beneficios. */
   .beneficios {
+    /* Oculta el elemento y elimina el espacio que ocupaba. */
     display: none;
   }
 
+  /* Aplica este bloque al elemento que lleva la clase acceso. */
   .acceso {
+    /* Alinea los hijos al inicio. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
     align-items: flex-start;
+    /* Relleno interior vertical de 32px y horizontal de 24px. */
     padding: 32px 24px;
   }
 }

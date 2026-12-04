@@ -1,9 +1,11 @@
 /* Espaciado base de la maqueta de detalle de una solicitud. */
 .page {
+  /* Relleno interior en los cuatro lados: 24px. */
   padding: 24px;
 }
 
 /* La regla solo afecta al título dentro de `.page`. Quita su margen superior para conservar los 24 px del contenedor. */
 .page h1 {
+  /* Margen exterior arriba: 0. */
   margin-top: 0;
 }

@@ -4,38 +4,57 @@
 
 /* La cuadrícula reserva 240 px para la barra lateral. `100dvh` sigue la altura visible aunque cambien las barras del navegador. */
 .contenedor {
+  /* Organiza los hijos en una cuadrícula. */
   display: grid;
+  /* Organiza columnas en este orden: 240px, con una parte del espacio sobrante. */
   grid-template-columns: 240px 1fr;
+  /* Crea una sola fila que ocupa el espacio libre y puede encogerse hasta cero. */
   grid-template-rows: minmax(0, 1fr);
+  /* Fija el alto en toda la altura visible, ajustada a las barras del navegador. */
   height: 100dvh;
+  /* Recorta lo que queda fuera de la caja. */
   overflow: hidden;
+  /* Pinta el fondo con #f8fafc. */
   background: #f8fafc;
 }
 
 /* La fila `auto` toma la altura de `AdminTopbar`. `minmax(0, 1fr)` deja el resto al contenido sin empujar la barra. */
 .derecha {
+  /* Organiza los hijos en una cuadrícula. */
   display: grid;
+  /* Organiza filas en este orden: ajustada al contenido, 1fr del reparto, con mínimo cero. */
   grid-template-rows: auto minmax(0, 1fr);
+  /* Permite que el ancho se reduzca hasta cero si falta espacio. */
   min-width: 0;
+  /* Permite que la altura se reduzca hasta cero si falta espacio. */
   min-height: 0;
 }
 
 /* `overflow-y: auto` permite desplazar solo la página interior cuando su contenido supera la altura disponible. */
 .contenido {
+  /* Permite desplazarse hacia arriba y abajo cuando el contenido es más alto. */
   overflow-y: auto;
+  /* Usa una barra de desplazamiento más delgada. */
   scrollbar-width: thin;
+  /* Pinta el control de desplazamiento y su pista, en ese orden: #64748b transparent. */
   scrollbar-color: #64748b transparent;
+  /* Relleno interior en los cuatro lados: 24px. */
   padding: 24px;
 }
 
 /* Celular: el menú pasa arriba y todo va en una columna */
 @media (max-width: 767px) {
+  /* Aplica este bloque al elemento que lleva la clase contenedor. */
   .contenedor {
+    /* Crea una sola columna que ocupa el espacio libre. */
     grid-template-columns: 1fr;
+    /* Organiza filas en este orden: ajustada al contenido, 1fr del reparto, con mínimo cero. */
     grid-template-rows: auto minmax(0, 1fr);
   }
 
+  /* Aplica este bloque al elemento que lleva la clase contenido. */
   .contenido {
+    /* Relleno interior en los cuatro lados: 16px. */
     padding: 16px;
   }
 }

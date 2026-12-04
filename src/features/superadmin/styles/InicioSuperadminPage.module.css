@@ -1,393 +1,644 @@
+/* Aplica este bloque al elemento que lleva la clase page. */
 .page {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Apila los hijos de arriba abajo. */
   flex-direction: column;
+  /* Deja 18px entre los elementos, sin añadir espacio a los bordes. */
   gap: 18px;
+  /* Pone un máximo de 1500px al ancho. */
   max-width: 1500px;
+  /* Quita el margen vertical y centra horizontalmente cuando sobra ancho. */
   margin: 0 auto;
+  /* Usa #172033 para el texto y los íconos que hereden ese color. */
   color: #172033;
 }
 
+/* Aplica este bloque al elemento que lleva la clase pageHeader. */
 .pageHeader {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Reparte el espacio entre los hijos y deja el primero y el último en los extremos. */
   justify-content: space-between;
+  /* Deja 16px entre los elementos, sin añadir espacio a los bordes. */
   gap: 16px;
 }
 
+/* Selecciona h1 dentro del elemento que viene antes en el selector. */
 .pageHeader h1 {
+  /* Quita el margen exterior de los cuatro lados. */
   margin: 0;
+  /* Da al texto un tamaño de 24px. */
   font-size: 24px;
+  /* Pone el texto en negrita. */
   font-weight: 700;
+  /* Acerca las letras 0.03em. */
   letter-spacing: -0.03em;
 }
 
+/* Selecciona p dentro del elemento que viene antes en el selector. */
 .pageHeader p {
+  /* Margen exterior arriba de 5px, a los lados de 0 y abajo de 0. */
   margin: 5px 0 0;
+  /* Usa #778195 para el texto y los íconos que hereden ese color. */
   color: #778195;
+  /* Da al texto un tamaño de 13px. */
   font-size: 13px;
 }
 
+/* Aplica este bloque al elemento que lleva la clase date. */
 .date {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Deja 8px entre los elementos, sin añadir espacio a los bordes. */
   gap: 8px;
+  /* Relleno interior vertical de 9px y horizontal de 12px. */
   padding: 9px 12px;
+  /* Dibuja un borde alrededor de 1px con línea continua. El color es #e4e9f1. */
   border: 1px solid #e4e9f1;
+  /* Redondea las esquinas con 8px. */
   border-radius: 8px;
+  /* Pinta el fondo con #fff. */
   background: #fff;
+  /* Usa #4b5565 para el texto y los íconos que hereden ese color. */
   color: #4b5565;
+  /* Da al texto un tamaño de 12px. */
   font-size: 12px;
+  /* Mantiene el texto en un solo renglón. */
   white-space: nowrap;
 }
 
+/* Aplica este bloque al elemento que lleva la clase demoNote. */
 .demoNote {
+  /* Coloca solo este elemento al final en la dirección transversal y puede sobrescribir align-items. */
   align-self: flex-end;
+  /* Margen exterior arriba de -12px, a los lados de 0 y abajo de -7px. */
   margin: -12px 0 -7px;
+  /* Usa #8a94a6 para el texto y los íconos que hereden ese color. */
   color: #8a94a6;
+  /* Da al texto un tamaño de 11px. */
   font-size: 11px;
 }
 
 /* La cuadrícula reparte los cuatro indicadores en columnas de igual ancho. */
 .metrics {
+  /* Organiza los hijos en una cuadrícula. */
   display: grid;
+  /* Crea 4 columnas iguales, que se reparten el espacio disponible. */
   grid-template-columns: repeat(4, minmax(0, 1fr));
+  /* Deja 14px entre los elementos, sin añadir espacio a los bordes. */
   gap: 14px;
 }
 
+/* La coma aplica este mismo bloque a los 2 selectores de la lista. */
 .metric,
 .card {
+  /* Dibuja un borde alrededor de 1px con línea continua. El color es #e5eaf2. */
   border: 1px solid #e5eaf2;
+  /* Redondea las esquinas con 10px. */
   border-radius: 10px;
+  /* Pinta el fondo con #fff. */
   background: #fff;
+  /* Añade una sombra alrededor de la caja para separarla visualmente del fondo. */
   box-shadow: 0 3px 12px rgb(20 35 60 / 4%);
 }
 
+/* Aplica este bloque al elemento que lleva la clase metric. */
 .metric {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Apila los hijos de arriba abajo. */
   flex-direction: column;
+  /* Deja 10px entre los elementos, sin añadir espacio a los bordes. */
   gap: 10px;
+  /* Permite que el ancho se reduzca hasta cero si falta espacio. */
   min-width: 0;
+  /* Relleno interior arriba de 15px, a los lados de 16px y abajo de 13px. */
   padding: 15px 16px 13px;
 }
 
+/* Aplica este bloque al elemento que lleva la clase metricTop. */
 .metricTop {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Reparte el espacio entre los hijos y deja el primero y el último en los extremos. */
   justify-content: space-between;
+  /* Deja 8px entre los elementos, sin añadir espacio a los bordes. */
   gap: 8px;
+  /* Usa #657086 para el texto y los íconos que hereden ese color. */
   color: #657086;
+  /* Da al texto un tamaño de 12px. */
   font-size: 12px;
 }
 
+/* Selecciona este elemento si es el primer hijo. */
 .metricTop > span:first-child {
+  /* Permite que el ancho se reduzca hasta cero si falta espacio. */
   min-width: 0;
+  /* Permite cortar palabras largas si ya no caben en la línea. */
   overflow-wrap: anywhere;
 }
 
+/* Aplica este bloque al elemento que lleva la clase metricIcon. */
 .metricIcon {
+  /* Organiza los hijos en una cuadrícula. */
   display: grid;
+  /* En Flexbox, parte de 30px, no crece y no se encoge. */
   flex: 0 0 30px;
+  /* Fija el ancho en 30px. */
   width: 30px;
+  /* Fija el alto en 30px. */
   height: 30px;
+  /* Centra los hijos en horizontal y vertical. */
   place-items: center;
+  /* Redondea las esquinas con 7px. */
   border-radius: 7px;
 }
 
+/* Aplica este bloque al elemento que lleva la clase green. */
 .green {
+  /* Pinta el fondo con #dcfce7. */
   background: #dcfce7;
+  /* Usa #16a34a para el texto y los íconos que hereden ese color. */
   color: #16a34a;
 }
 
+/* Aplica este bloque al elemento que lleva la clase red. */
 .red {
+  /* Pinta el fondo con #fee2e2. */
   background: #fee2e2;
+  /* Usa #dc2626 para el texto y los íconos que hereden ese color. */
   color: #dc2626;
 }
 
+/* Aplica este bloque al elemento que lleva la clase blue. */
 .blue {
+  /* Pinta el fondo con #dbeafe. */
   background: #dbeafe;
+  /* Usa #2563eb para el texto y los íconos que hereden ese color. */
   color: #2563eb;
 }
 
+/* Aplica este bloque al elemento que lleva la clase yellow. */
 .yellow {
+  /* Pinta el fondo con #fef3c7. */
   background: #fef3c7;
+  /* Usa #d97706 para el texto y los íconos que hereden ese color. */
   color: #d97706;
 }
 
+/* El signo > selecciona un hijo directo del elemento anterior. */
 .metric > strong {
+  /* Da al texto un tamaño de 25px. */
   font-size: 25px;
+  /* Fija la altura de cada renglón en 1 veces el tamaño de la letra. */
   line-height: 1;
 }
 
+/* El signo > selecciona un hijo directo del elemento anterior. */
 .metric > small {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Deja 3px entre los elementos, sin añadir espacio a los bordes. */
   gap: 3px;
+  /* Da al texto un tamaño de 10px. */
   font-size: 10px;
+  /* Ajusta el grosor del texto a 600 dentro de los pesos disponibles de la fuente. */
   font-weight: 600;
 }
 
+/* Aplica este bloque al elemento que lleva la clase positive. */
 .positive {
+  /* Usa #16a34a para el texto y los íconos que hereden ese color. */
   color: #16a34a;
 }
 
+/* Aplica este bloque al elemento que lleva la clase negative. */
 .negative {
+  /* Usa #dc2626 para el texto y los íconos que hereden ese color. */
   color: #dc2626;
 }
 
+/* Aplica este bloque al elemento que lleva la clase overview. */
 .overview {
+  /* Organiza los hijos en una cuadrícula. */
   display: grid;
+  /* Organiza columnas en este orden: 1.65fr del reparto, con mínimo cero, minmax(280px, 0.9fr). */
   grid-template-columns: minmax(0, 1.65fr) minmax(280px, 0.9fr);
+  /* Deja 14px entre los elementos, sin añadir espacio a los bordes. */
   gap: 14px;
 }
 
+/* Aplica este bloque al elemento que lleva la clase card. */
 .card {
+  /* Permite que el ancho se reduzca hasta cero si falta espacio. */
   min-width: 0;
+  /* Relleno interior en los cuatro lados: 16px. */
   padding: 16px;
 }
 
+/* Aplica este bloque al elemento que lleva la clase cardHeading. */
 .cardHeading {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al inicio. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: flex-start;
+  /* Reparte el espacio entre los hijos y deja el primero y el último en los extremos. */
   justify-content: space-between;
+  /* Deja 12px entre los elementos, sin añadir espacio a los bordes. */
   gap: 12px;
 }
 
+/* Selecciona h2 dentro del elemento que viene antes en el selector. */
 .cardHeading h2 {
+  /* Quita el margen exterior de los cuatro lados. */
   margin: 0;
+  /* Usa #202a3b para el texto y los íconos que hereden ese color. */
   color: #202a3b;
+  /* Da al texto un tamaño de 14px. */
   font-size: 14px;
+  /* Ajusta el grosor del texto a 650 dentro de los pesos disponibles de la fuente. */
   font-weight: 650;
 }
 
+/* Selecciona p dentro del elemento que viene antes en el selector. */
 .cardHeading p {
+  /* Margen exterior arriba de 5px, a los lados de 0 y abajo de 0. */
   margin: 5px 0 0;
+  /* Usa #8a94a6 para el texto y los íconos que hereden ese color. */
   color: #8a94a6;
+  /* Da al texto un tamaño de 11px. */
   font-size: 11px;
 }
 
+/* Aplica este bloque al elemento que lleva la clase total. */
 .total {
+  /* Relleno interior vertical de 6px y horizontal de 9px. */
   padding: 6px 9px;
+  /* Redondea las esquinas con 6px. */
   border-radius: 6px;
+  /* Pinta el fondo con #fff1e6. */
   background: #fff1e6;
+  /* Usa #c2410c para el texto y los íconos que hereden ese color. */
   color: #c2410c;
+  /* Da al texto un tamaño de 10px. */
   font-size: 10px;
+  /* Mantiene el texto en un solo renglón. */
   white-space: nowrap;
 }
 
 /* Cada columna del gráfico representa un día. La altura de la barra llega como porcentaje desde la vista. */
 .chart {
+  /* Organiza los hijos en una cuadrícula. */
   display: grid;
+  /* Crea 7 columnas iguales, que se reparten el espacio disponible. */
   grid-template-columns: repeat(7, minmax(0, 1fr));
+  /* Deja 12px entre los elementos, sin añadir espacio a los bordes. */
   gap: 12px;
+  /* Fija el alto en 185px. */
   height: 185px;
+  /* Relleno interior arriba de 12px, a los lados de 4px y abajo de 0. */
   padding: 12px 4px 0;
 }
 
+/* Aplica este bloque al elemento que lleva la clase chartColumn. */
 .chartColumn {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Apila los hijos de arriba abajo. */
   flex-direction: column;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Deja 7px entre los elementos, sin añadir espacio a los bordes. */
   gap: 7px;
+  /* Permite que el ancho se reduzca hasta cero si falta espacio. */
   min-width: 0;
 }
 
 /* Flexbox alinea las barras con la base del gráfico. El ancho máximo mantiene delgadas las columnas. */
 .barArea {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Permite que este elemento comparta el espacio que sobra en Flexbox. */
   flex: 1;
+  /* Alinea los hijos al final. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: flex-end;
+  /* Ocupa todo el ancho disponible en su contenedor. */
   width: 100%;
+  /* Pone un máximo de 20px al ancho. */
   max-width: 20px;
 }
 
+/* Aplica este bloque al elemento que lleva la clase bar. */
 .bar {
+  /* Coloca el elemento como bloque en su propia línea. */
   display: block;
+  /* Ocupa todo el ancho disponible en su contenedor. */
   width: 100%;
+  /* Redondea las esquinas con 5px 5px 0 0. */
   border-radius: 5px 5px 0 0;
+  /* Pinta el fondo con #f97316. */
   background: #f97316;
 }
 
+/* Aplica este bloque al elemento que lleva la clase day. */
 .day {
+  /* Usa #7b8495 para el texto y los íconos que hereden ese color. */
   color: #7b8495;
+  /* Da al texto un tamaño de 10px. */
   font-size: 10px;
 }
 
+/* Selecciona .cardHeading dentro del elemento que viene antes en el selector. */
 .alertsCard .cardHeading {
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
 }
 
+/* El signo > selecciona un hijo directo del elemento anterior. */
 .alertsCard .cardHeading > svg {
+  /* Usa #f97316 para el texto y los íconos que hereden ese color. */
   color: #f97316;
 }
 
+/* Aplica este bloque al elemento que lleva la clase alertList. */
 .alertList {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Apila los hijos de arriba abajo. */
   flex-direction: column;
+  /* Deja 8px entre los elementos, sin añadir espacio a los bordes. */
   gap: 8px;
+  /* Margen exterior arriba de 13px, a los lados de 0 y abajo de 0. */
   margin: 13px 0 0;
+  /* Quita el relleno interior de los cuatro lados. */
   padding: 0;
+  /* Quita las viñetas o la numeración de la lista. */
   list-style: none;
 }
 
+/* Aplica este bloque al elemento que lleva la clase alert. */
 .alert {
+  /* Organiza los hijos en una cuadrícula. */
   display: grid;
+  /* Organiza columnas en este orden: 7px, 1fr del reparto, con mínimo cero, ajustada al contenido. */
   grid-template-columns: 7px minmax(0, 1fr) auto;
+  /* Alinea los hijos al inicio. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: start;
+  /* Deja 8px entre los elementos, sin añadir espacio a los bordes. */
   gap: 8px;
+  /* Relleno interior en los cuatro lados: 10px. */
   padding: 10px;
+  /* Redondea las esquinas con 7px. */
   border-radius: 7px;
+  /* Usa #374151 para el texto y los íconos que hereden ese color. */
   color: #374151;
+  /* Da al texto un tamaño de 10px. */
   font-size: 10px;
+  /* Fija la altura de cada renglón en 1.45 veces el tamaño de la letra. */
   line-height: 1.45;
 }
 
+/* Selecciona small dentro del elemento que viene antes en el selector. */
 .alert small {
+  /* Usa #8992a2 para el texto y los íconos que hereden ese color. */
   color: #8992a2;
+  /* Da al texto un tamaño de 9px. */
   font-size: 9px;
+  /* Mantiene el texto en un solo renglón. */
   white-space: nowrap;
 }
 
 /* El pseudoelemento dibuja un punto sin añadir una etiqueta HTML. `--alert-dot` cambia según el tipo de alerta. */
 .alert::before {
+  /* Crea la pieza visual de ::before o ::after sin añadir texto. */
   content: "";
+  /* Pinta el fondo con el color de var(--alert-dot). */
   background: var(--alert-dot);
+  /* Fija el ancho en 6px. */
   width: 6px;
+  /* Fija el alto en 6px. */
   height: 6px;
+  /* Margen exterior arriba: 4px. */
   margin-top: 4px;
+  /* Redondea el contorno al 50% para formar un círculo si la caja es cuadrada. */
   border-radius: 50%;
 }
 
+/* Aplica este bloque al elemento que lleva la clase alertRed. */
 .alertRed {
+  /* Variable reutilizable con var(...) para color del punto de alerta: #ef4444. */
   --alert-dot: #ef4444;
+  /* Pinta el fondo con #fee2e2. */
   background: #fee2e2;
 }
 
+/* Aplica este bloque al elemento que lleva la clase alertYellow. */
 .alertYellow {
+  /* Variable reutilizable con var(...) para color del punto de alerta: #f59e0b. */
   --alert-dot: #f59e0b;
+  /* Pinta el fondo con #fef3c7. */
   background: #fef3c7;
 }
 
+/* Aplica este bloque al elemento que lleva la clase alertBlue. */
 .alertBlue {
+  /* Variable reutilizable con var(...) para color del punto de alerta: #3b82f6. */
   --alert-dot: #3b82f6;
+  /* Pinta el fondo con #dbeafe. */
   background: #dbeafe;
 }
 
+/* Aplica este bloque al elemento que lleva la clase activityCard. */
 .activityCard {
+  /* Relleno interior abajo: 12px. */
   padding-bottom: 12px;
 }
 
+/* Aplica este bloque al elemento que lleva la clase historyLabel. */
 .historyLabel {
+  /* Usa #9a3412 para el texto y los íconos que hereden ese color. */
   color: #9a3412;
+  /* Da al texto un tamaño de 10px. */
   font-size: 10px;
 }
 
 /* La actividad reciente se desplaza dentro de la tarjeta si la tabla supera su ancho. */
 .tableWrap {
+  /* Permite desplazarse de lado a lado cuando el contenido se desborda. */
   overflow-x: auto;
+  /* Margen exterior arriba: 14px. */
   margin-top: 14px;
 }
 
 /* El borde de foco señala la zona desplazable al llegar a ella con el teclado. */
 .tableWrap:focus-visible {
+  /* Dibuja el contorno (2px solid #c2410c) sin alterar el tamaño de la caja. */
   outline: 2px solid #c2410c;
+  /* Separa el contorno 3px del borde. */
   outline-offset: 3px;
 }
 
+/* Aplica este bloque al elemento que lleva la clase table. */
 .table {
+  /* Ocupa todo el ancho disponible en su contenedor. */
   width: 100%;
+  /* Une los bordes vecinos de las celdas en una sola línea. */
   border-collapse: collapse;
+  /* Da al texto un tamaño de 10px. */
   font-size: 10px;
+  /* Alinea el texto a la izquierda. */
   text-align: left;
+  /* Mantiene el texto en un solo renglón. */
   white-space: nowrap;
 }
 
+/* Selecciona th dentro del elemento que viene antes en el selector. */
 .table th {
+  /* Relleno interior en los cuatro lados: 10px. */
   padding: 10px;
+  /* Pinta el fondo con #f8fafc. */
   background: #f8fafc;
+  /* Usa #788295 para el texto y los íconos que hereden ese color. */
   color: #788295;
+  /* Ajusta el grosor del texto a 500 dentro de los pesos disponibles de la fuente. */
   font-weight: 500;
 }
 
+/* Selecciona td dentro del elemento que viene antes en el selector. */
 .table td {
+  /* Relleno interior vertical de 11px y horizontal de 10px. */
   padding: 11px 10px;
+  /* Dibuja un borde superior de 1px con línea continua. El color es #e7ebf2. */
   border-top: 1px solid #e7ebf2;
+  /* Usa #4b5565 para el texto y los íconos que hereden ese color. */
   color: #4b5565;
 }
 
+/* Selecciona este elemento si es el primer hijo. */
 .table th:first-child {
+  /* Redondea las esquinas con 6px 0 0. */
   border-radius: 6px 0 0;
 }
 
+/* Selecciona este elemento si es el último hijo. */
 .table th:last-child {
+  /* Redondea las esquinas con 0 6px 0 0. */
   border-radius: 0 6px 0 0;
 }
 
+/* Aplica este bloque al elemento que lleva la clase restaurantName. */
 .restaurantName {
+  /* Usa #202a3b para el texto y los íconos que hereden ese color; !important da prioridad a esta declaración. */
   color: #202a3b !important;
+  /* Ajusta el grosor del texto a 600 dentro de los pesos disponibles de la fuente. */
   font-weight: 600;
 }
 
+/* Aplica este bloque al elemento que lleva la clase status. */
 .status {
+  /* Mantiene la caja en la línea y acomoda sus hijos con Flexbox. */
   display: inline-flex;
+  /* Relleno interior vertical de 4px y horizontal de 7px. */
   padding: 4px 7px;
+  /* Redondea las esquinas con 5px. */
   border-radius: 5px;
+  /* Da al texto un tamaño de 9px. */
   font-size: 9px;
+  /* Ajusta el grosor del texto a 600 dentro de los pesos disponibles de la fuente. */
   font-weight: 600;
 }
 
+/* Aplica este bloque al elemento que lleva la clase statusDone. */
 .statusDone {
+  /* Pinta el fondo con #dcfce7. */
   background: #dcfce7;
+  /* Usa #15803d para el texto y los íconos que hereden ese color. */
   color: #15803d;
 }
 
+/* Aplica este bloque al elemento que lleva la clase statusPending. */
 .statusPending {
+  /* Pinta el fondo con #fef3c7. */
   background: #fef3c7;
+  /* Usa #b45309 para el texto y los íconos que hereden ese color. */
   color: #b45309;
 }
 
+/* Aplica este bloque al elemento que lleva la clase statusReview. */
 .statusReview {
+  /* Pinta el fondo con #dbeafe. */
   background: #dbeafe;
+  /* Usa #1d4ed8 para el texto y los íconos que hereden ese color. */
   color: #1d4ed8;
 }
 
 /* Con menos espacio se muestran dos métricas por fila y se apilan el gráfico y las alertas. */
 @media (max-width: 1100px) {
+  /* Aplica este bloque al elemento que lleva la clase metrics. */
   .metrics {
+    /* Crea 2 columnas iguales, que se reparten el espacio disponible. */
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  /* Aplica este bloque al elemento que lleva la clase overview. */
   .overview {
+    /* Crea una sola columna que ocupa el espacio libre y puede encogerse hasta cero. */
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
+/* Aplica este bloque solo cuando el ancho es de 600px o menos. */
 @media (max-width: 600px) {
+  /* Aplica este bloque al elemento que lleva la clase pageHeader. */
   .pageHeader {
+    /* Alinea los hijos al inicio. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
     align-items: flex-start;
+    /* Apila los hijos de arriba abajo. */
     flex-direction: column;
   }
 
+  /* Aplica este bloque al elemento que lleva la clase date. */
   .date {
+    /* Coloca solo este elemento al inicio en la dirección transversal y puede sobrescribir align-items. */
     align-self: flex-start;
   }
 
+  /* Aplica este bloque al elemento que lleva la clase metrics. */
   .metrics {
+    /* Deja 9px entre los elementos, sin añadir espacio a los bordes. */
     gap: 9px;
   }
 
+  /* Aplica este bloque al elemento que lleva la clase metric. */
   .metric {
+    /* Relleno interior en los cuatro lados: 12px. */
     padding: 12px;
   }
 
+  /* Aplica este bloque al elemento que lleva la clase metricTop. */
   .metricTop {
+    /* Da al texto un tamaño de 10px. */
     font-size: 10px;
   }
 
+  /* El signo > selecciona un hijo directo del elemento anterior. */
   .metric > strong {
+    /* Da al texto un tamaño de 22px. */
     font-size: 22px;
   }
 
+  /* Aplica este bloque al elemento que lleva la clase card. */
   .card {
+    /* Relleno interior en los cuatro lados: 13px. */
     padding: 13px;
   }
 }

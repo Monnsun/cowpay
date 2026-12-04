@@ -1,9 +1,11 @@
 /* Espaciado base de la vista provisional de menú. */
 .page {
+  /* Relleno interior en los cuatro lados: 24px. */
   padding: 24px;
 }
 
 /* La regla alcanza a los títulos `h1` dentro de esta vista. El margen superior empieza en cero porque `.page` ya da espacio. */
 .page h1 {
+  /* Margen exterior arriba: 0. */
   margin-top: 0;
 }

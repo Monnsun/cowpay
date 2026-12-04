@@ -1,195 +1,311 @@
 /* Contenedor del tablero */
 .page {
+  /* Relleno interior en los cuatro lados: 24px. */
   padding: 24px;
 }
 
 /* Visible para lectores de pantalla, oculto en la vista */
 .oculto {
+  /* Saca la caja del flujo y la coloca respecto al contenedor de referencia. */
   position: absolute;
+  /* Fija el ancho en 1px. */
   width: 1px;
+  /* Fija el alto en 1px. */
   height: 1px;
+  /* Recorta lo que queda fuera de la caja. */
   overflow: hidden;
+  /* Recorta el área visible hacia el centro para ocultarla visualmente. */
   clip-path: inset(50%);
+  /* Mantiene el texto en un solo renglón. */
   white-space: nowrap;
 }
 
 /* Contadores del turno */
 .resumen {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Reparte el espacio entre los hijos y deja el primero y el último en los extremos. */
   justify-content: space-between;
+  /* Deja 16px entre los elementos, sin añadir espacio a los bordes. */
   gap: 16px;
+  /* Margen exterior abajo: 20px. */
   margin-bottom: 20px;
+  /* Relleno interior vertical de 16px y horizontal de 20px. */
   padding: 16px 20px;
+  /* Dibuja un borde alrededor de 1px con línea continua. El color es #e5e7eb. */
   border: 1px solid #e5e7eb;
+  /* Redondea las esquinas con 16px. */
   border-radius: 16px;
+  /* Pinta el fondo con blanco. */
   background-color: white;
 }
 
+/* Aplica este bloque al elemento que lleva la clase contadores. */
 .contadores {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Deja 32px entre los elementos, sin añadir espacio a los bordes. */
   gap: 32px;
+  /* Quita el margen exterior de los cuatro lados. */
   margin: 0;
 }
 
 /* div + div selecciona los contadores precedidos inmediatamente por otro contador para añadirles una línea divisoria. */
 .contadores div + div {
+  /* Relleno interior a la izquierda: 32px. */
   padding-left: 32px;
+  /* Dibuja un borde izquierdo de 1px con línea continua. El color es #e5e7eb. */
   border-left: 1px solid #e5e7eb;
 }
 
+/* Selecciona dt dentro del elemento que viene antes en el selector. */
 .contadores dt {
+  /* Da al texto un tamaño de 11px. */
   font-size: 11px;
+  /* Pone el texto en negrita. */
   font-weight: 700;
+  /* Usa #6b7280 para el texto y los íconos que hereden ese color. */
   color: #6b7280;
+  /* Muestra las letras en mayúsculas sin cambiar el texto original. */
   text-transform: uppercase;
 }
 
+/* Selecciona dd dentro del elemento que viene antes en el selector. */
 .contadores dd {
+  /* Margen exterior arriba de 4px, a los lados de 0 y abajo de 0. */
   margin: 4px 0 0;
+  /* Da al texto un tamaño de 24px. */
   font-size: 24px;
+  /* Pone el texto en negrita. */
   font-weight: 700;
 }
 
+/* Selecciona .alerta dentro del elemento que viene antes en el selector. */
 .contadores .alerta {
+  /* Usa #dc2626 para el texto y los íconos que hereden ese color. */
   color: #dc2626;
 }
 
 /* Enlace "Marcar agotados" */
 .agotados {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Deja 6px entre los elementos, sin añadir espacio a los bordes. */
   gap: 6px;
+  /* Relleno interior vertical de 10px y horizontal de 14px. */
   padding: 10px 14px;
+  /* Dibuja un borde alrededor de 1px con línea continua. El color es #e5e7eb. */
   border: 1px solid #e5e7eb;
+  /* Redondea las esquinas con 10px. */
   border-radius: 10px;
+  /* Usa #111827 para el texto y los íconos que hereden ese color. */
   color: #111827;
+  /* Da al texto un tamaño de 14px. */
   font-size: 14px;
+  /* Pone el texto en negrita. */
   font-weight: 700;
+  /* Quita adornos del texto, como el subrayado del enlace. */
   text-decoration: none;
 }
 
+/* Selecciona este elemento cuando el puntero pasa por encima. */
 .agotados:hover {
+  /* Pinta el fondo con #f9fafb. */
   background-color: #f9fafb;
 }
 
 /* Columnas del tablero */
 /* Las tres columnas empiezan a la misma altura y pueden terminar a alturas distintas según sus pedidos. */
 .tablero {
+  /* Organiza los hijos en una cuadrícula. */
   display: grid;
+  /* Crea 3 columnas iguales, que se reparten el espacio disponible. */
   grid-template-columns: repeat(3, 1fr);
+  /* Deja 20px entre los elementos, sin añadir espacio a los bordes. */
   gap: 20px;
+  /* Alinea los hijos al inicio. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: start;
 }
 
+/* Aplica este bloque al elemento que lleva la clase columna. */
 .columna {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Apila los hijos de arriba abajo. */
   flex-direction: column;
+  /* Deja 14px entre los elementos, sin añadir espacio a los bordes. */
   gap: 14px;
+  /* Relleno interior en los cuatro lados: 16px. */
   padding: 16px;
+  /* Dibuja un borde alrededor de 1px con línea continua. El color es #e5e7eb. */
   border: 1px solid #e5e7eb;
+  /* Redondea las esquinas con 16px. */
   border-radius: 16px;
+  /* Pinta el fondo con blanco. */
   background-color: white;
 }
 
+/* Selecciona h2 dentro del elemento que viene antes en el selector. */
 .columna h2 {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Deja 8px entre los elementos, sin añadir espacio a los bordes. */
   gap: 8px;
+  /* Quita el margen exterior de los cuatro lados. */
   margin: 0;
+  /* Da al texto un tamaño de 15px. */
   font-size: 15px;
 }
 
 /* Número pequeño junto al título */
 .cantidad {
+  /* Relleno interior vertical de 2px y horizontal de 8px. */
   padding: 2px 8px;
+  /* Redondea los extremos hasta que queden en forma de píldora. */
   border-radius: 999px;
+  /* Pinta el fondo con #f3f4f6. */
   background-color: #f3f4f6;
+  /* Da al texto un tamaño de 12px. */
   font-size: 12px;
 }
 
 /* Columna sin pedidos */
 .vacio {
+  /* Relleno interior vertical de 32px y horizontal de 16px. */
   padding: 32px 16px;
+  /* Alinea el texto al centro. */
   text-align: center;
+  /* Usa #6b7280 para el texto y los íconos que hereden ese color. */
   color: #6b7280;
+  /* Da al texto un tamaño de 13px. */
   font-size: 13px;
 }
 
+/* Selecciona p dentro del elemento que viene antes en el selector. */
 .vacio p {
+  /* Margen exterior arriba de 4px, a los lados de 0 y abajo de 0. */
   margin: 4px 0 0;
 }
 
+/* Aplica este bloque al elemento que lleva la clase iconoVacio. */
 .iconoVacio {
+  /* Mantiene la caja en la línea y acomoda sus hijos con Flexbox. */
   display: inline-flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Acomoda el grupo al centro en la dirección principal. */
   justify-content: center;
+  /* Fija el ancho en 48px. */
   width: 48px;
+  /* Fija el alto en 48px. */
   height: 48px;
+  /* Margen exterior abajo: 8px. */
   margin-bottom: 8px;
+  /* Redondea el contorno al 50% para formar un círculo si la caja es cuadrada. */
   border-radius: 50%;
+  /* Pinta el fondo con #f3f4f6. */
   background-color: #f3f4f6;
+  /* Usa #374151 para el texto y los íconos que hereden ese color. */
   color: #374151;
 }
 
+/* Selecciona .vacioTitulo dentro del elemento que viene antes en el selector. */
 .vacio .vacioTitulo {
+  /* Usa #111827 para el texto y los íconos que hereden ese color. */
   color: #111827;
+  /* Da al texto un tamaño de 14px. */
   font-size: 14px;
+  /* Pone el texto en negrita. */
   font-weight: 700;
 }
 
 /* Aviso de datos de demostración */
 .nota {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al inicio. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: flex-start;
+  /* Deja 8px entre los elementos, sin añadir espacio a los bordes. */
   gap: 8px;
+  /* Pone un máximo de 640px al ancho. */
   max-width: 640px;
+  /* Margen exterior arriba de 24px, a los lados de el tamaño o espacio que calcula el navegador y abajo de 0. */
   margin: 24px auto 0;
+  /* Relleno interior vertical de 12px y horizontal de 16px. */
   padding: 12px 16px;
+  /* Redondea las esquinas con 12px. */
   border-radius: 12px;
+  /* Pinta el fondo con #eff6ff. */
   background-color: #eff6ff;
+  /* Usa #1e40af para el texto y los íconos que hereden ese color. */
   color: #1e40af;
+  /* Da al texto un tamaño de 13px. */
   font-size: 13px;
+  /* Fija la altura de cada renglón en 1.5 veces el tamaño de la letra. */
   line-height: 1.5;
 }
 
+/* Selecciona svg dentro del elemento que viene antes en el selector. */
 .nota svg {
+  /* Conserva el tamaño del elemento cuando falta espacio en Flexbox. */
   flex-shrink: 0;
+  /* Margen exterior arriba: 2px. */
   margin-top: 2px;
 }
 
 /* Tablet: ajustes de tamaño */
 /* Apila los estados para mantener legible cada tarjeta cuando ya no caben tres columnas. */
 @media (max-width: 1024px) {
+  /* Aplica este bloque al elemento que lleva la clase tablero. */
   .tablero {
+    /* Crea una sola columna que ocupa el espacio libre. */
     grid-template-columns: 1fr;
   }
 }
 
 /* Pantallas pequeñas (celular) */
 @media (max-width: 768px) {
+  /* Aplica este bloque al elemento que lleva la clase page. */
   .page {
+    /* Relleno interior en los cuatro lados: 16px. */
     padding: 16px;
   }
 
+  /* Aplica este bloque al elemento que lleva la clase resumen. */
   .resumen {
+    /* Apila los hijos de arriba abajo. */
     flex-direction: column;
+    /* Alinea los hijos estirados hasta ocupar el espacio. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
     align-items: stretch;
   }
 
   /* En móvil los contadores pasan a una cuadrícula de dos columnas sin las líneas divisorias. */
   .contadores {
+    /* Organiza los hijos en una cuadrícula. */
     display: grid;
+    /* Crea 2 columnas iguales, que se reparten el espacio disponible. */
     grid-template-columns: repeat(2, 1fr);
+    /* Deja 16px entre los elementos, sin añadir espacio a los bordes. */
     gap: 16px;
   }
 
+  /* El signo + aplica el estilo al elemento que viene justo después del anterior. */
   .contadores div + div {
+    /* Relleno interior a la izquierda: 0. */
     padding-left: 0;
+    /* Quita el borde izquierdo. */
     border-left: none;
   }
 
+  /* Aplica este bloque al elemento que lleva la clase agotados. */
   .agotados {
+    /* Acomoda el grupo al centro en la dirección principal. */
     justify-content: center;
   }
 }

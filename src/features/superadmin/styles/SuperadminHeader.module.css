@@ -1,41 +1,66 @@
 /* La navegación permanece a la vista en escritorio y pasa al flujo normal en móvil. */
 .sidebar {
+  /* Mantiene la caja en el flujo y la pega al llegar al límite indicado. */
   position: sticky;
+  /* Coloca el elemento arriba con una distancia de 0. */
   top: 0;
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Apila los hijos de arriba abajo. */
   flex-direction: column;
+  /* Fija el ancho en 248px. */
   width: 248px;
+  /* Fija el alto en toda la altura de la ventana. */
   height: 100vh;
+  /* Relleno interior arriba de 18px, a los lados de 14px y abajo de 14px. */
   padding: 18px 14px 14px;
+  /* Pinta el fondo con #fff7ed. */
   background: #fff7ed;
+  /* Dibuja un borde derecho de 1px con línea continua. El color es #fed7aa. */
   border-right: 1px solid #fed7aa;
 }
 
+/* Aplica este bloque al elemento que lleva la clase brand. */
 .brand {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Pone un mínimo de 34px al alto. */
   min-height: 34px;
+  /* Margen exterior arriba de 0, a los lados de 2px y abajo de 24px. */
   margin: 0 2px 24px;
 }
 
 /* El logo ocupa 120 px de ancho y conserva su proporción mediante `height: auto`. */
 .brand img {
+  /* Fija el ancho en 120px. */
   width: 120px;
+  /* Deja que la altura se ajuste de forma automática. */
   height: auto;
 }
 
 /* En móvil, la barra deja de quedar fija al desplazarse y su borde inferior la separa del contenido. */
 @media (max-width: 760px) {
+  /* Aplica este bloque al elemento que lleva la clase sidebar. */
   .sidebar {
+    /* Vuelve a ubicar el elemento en su lugar normal dentro de la página. */
     position: static;
+    /* Ocupa todo el ancho disponible en su contenedor. */
     width: 100%;
+    /* Deja que la altura se ajuste de forma automática. */
     height: auto;
+    /* Relleno interior vertical de 12px y horizontal de 14px. */
     padding: 12px 14px;
+    /* Quita el borde derecho. */
     border-right: 0;
+    /* Dibuja un borde inferior de 1px con línea continua. El color es #fed7aa. */
     border-bottom: 1px solid #fed7aa;
   }
 
+  /* Aplica este bloque al elemento que lleva la clase brand. */
   .brand {
+    /* Margen exterior abajo: 12px. */
     margin-bottom: 12px;
   }
 }

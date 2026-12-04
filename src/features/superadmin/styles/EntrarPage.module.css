@@ -1,70 +1,112 @@
 /* El acceso usa dos columnas en pantallas amplias y oculta la foto en pantallas pequeñas o estrechas. */
 .pagina {
+  /* Variable reutilizable con var(...) para color principal de los controles: #c2410c. */
   --acento: #c2410c;
+  /* Variable reutilizable con var(...) para fondo suave del color principal: #fff7ed. */
   --acento-suave: #fff7ed;
+  /* Variable reutilizable con var(...) para versión oscura del color principal: #9a3412. */
   --acento-oscuro: #9a3412;
+  /* Organiza los hijos en una cuadrícula. */
   display: grid;
+  /* Crea 2 columnas iguales, que se reparten el espacio disponible. */
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* Pone un mínimo de toda la altura de la vista con las barras del navegador visibles al alto. */
   min-height: 100svh;
 }
 
 /* La imagen es un fondo decorativo que ocupa una columna de la cuadrícula. */
 .imagen {
+  /* Pone un degradado encima de la imagen para oscurecer el fondo. */
   background:
     linear-gradient(180deg, rgb(29 21 16 / 8%) 35%, rgb(29 21 16 / 32%)),
     #2c241e url("/media/superadmin/scoss.jpeg") 51% 30% / cover no-repeat;
 }
 
+/* Aplica este bloque al elemento que lleva la clase lado. */
 .lado {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Acomoda el grupo al centro en la dirección principal. */
   justify-content: center;
+  /* Relleno interior en los cuatro lados: 24px. */
   padding: 24px;
+  /* Pinta el fondo con #fff7ed. */
   background: #fff7ed;
 }
 
 /* El ancho máximo de 440 px mantiene juntos los campos y el botón, incluso en pantallas amplias. */
 .tarjeta {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Apila los hijos de arriba abajo. */
   flex-direction: column;
+  /* Ocupa todo el ancho disponible en su contenedor. */
   width: 100%;
+  /* Pone un máximo de 440px al ancho. */
   max-width: 440px;
+  /* Relleno interior vertical de 40px y horizontal de 32px. */
   padding: 40px 32px;
+  /* Pinta el fondo con #fff. */
   background: #fff;
+  /* Dibuja un borde alrededor de 1px con línea continua. El color es #fed7aa. */
   border: 1px solid #fed7aa;
+  /* Redondea las esquinas con 16px. */
   border-radius: 16px;
+  /* Añade una sombra alrededor de la caja para separarla visualmente del fondo. */
   box-shadow: 0 4px 16px rgb(0 0 0 / 6%);
 }
 
+/* Aplica este bloque al elemento que lleva la clase logo. */
 .logo {
+  /* Coloca solo este elemento al centro en la dirección transversal y puede sobrescribir align-items. */
   align-self: center;
+  /* Fija el ancho en 132px. */
   width: 132px;
+  /* Deja que la altura se ajuste de forma automática. */
   height: auto;
+  /* Margen exterior abajo: 20px. */
   margin-bottom: 20px;
 }
 
+/* Aplica este bloque al elemento que lleva la clase titulo. */
 .titulo {
+  /* Quita el margen exterior de los cuatro lados. */
   margin: 0;
+  /* Usa #111827 para el texto y los íconos que hereden ese color. */
   color: #111827;
+  /* Da al texto un tamaño de 24px. */
   font-size: 24px;
+  /* Pone el texto en negrita. */
   font-weight: 700;
+  /* Alinea el texto al centro. */
   text-align: center;
 }
 
+/* Aplica este bloque al elemento que lleva la clase subtitulo. */
 .subtitulo {
+  /* Margen exterior arriba de 12px, a los lados de 0 y abajo de 24px. */
   margin: 12px 0 24px;
+  /* Usa #6b7280 para el texto y los íconos que hereden ese color. */
   color: #6b7280;
+  /* Da al texto un tamaño de 14px. */
   font-size: 14px;
+  /* Alinea el texto al centro. */
   text-align: center;
 }
 
 /* La coma permite que se cumpla cualquiera de las dos condiciones. La segunda cubre pantallas relativamente altas que todavía serían demasiado estrechas para dos columnas. */
 @media (max-width: 768px), (max-width: 1100px) and (max-aspect-ratio: 3 / 2) {
+  /* Aplica este bloque al elemento que lleva la clase pagina. */
   .pagina {
+    /* Crea una sola columna que ocupa el espacio libre. */
     grid-template-columns: 1fr;
   }
 
+  /* Aplica este bloque al elemento que lleva la clase imagen. */
   .imagen {
+    /* Oculta el elemento y elimina el espacio que ocupaba. */
     display: none;
   }
 }
