@@ -1,3 +1,4 @@
+// Pantalla provisional de métodos de pago para la demostración. Todavía no se conecta a un proveedor de pagos.
 import styles from "../styles/PagarMesaPage.module.css";
 
 type ComensalRSlugMesaCodePagarPageProps = {

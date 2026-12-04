@@ -1,3 +1,4 @@
+/* Los errores de formato y envío tienen el mismo aspecto en todos los cargos. */
 .error {
   margin: 8px 0 0;
   color: #a02424;
@@ -5,6 +6,7 @@
   line-height: 1.4;
 }
 
+/* Atenúa el botón durante el envío sin cambiar los colores propios del formulario. */
 .boton:disabled {
   cursor: default;
   opacity: 0.75;

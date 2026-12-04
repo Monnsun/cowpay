@@ -1,3 +1,4 @@
+// Pantalla provisional de seguimiento. Muestra los identificadores de la mesa mientras queda pendiente consultar un pedido.
 import styles from "../styles/EstadoPedidoMesaPage.module.css";
 
 type ComensalRSlugMesaCodePedidoPageProps = {

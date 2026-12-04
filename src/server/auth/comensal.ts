@@ -10,6 +10,7 @@ import { enviarCorreoRestablecimiento } from "./correo-restablecimiento";
 import { proveedorGoogleComensal } from "./google-comensal";
 import { duracionSesionCowPay, vencimientoAlCrearSesion } from "./duracion-sesion";
 
+// El comensal puede crear su cuenta, iniciar sesión con su usuario y usar Google si está configurado.
 export const authComensal = betterAuth({
   basePath: "/api/auth/comensal",
   advanced: { cookiePrefix: "cowpay-comensal" },
@@ -20,6 +21,7 @@ export const authComensal = betterAuth({
   user: { modelName: "Comensal" },
   account: {
     modelName: "CredencialComensal",
+    // Al volver de Google, Better Auth usa la cookie para validar que el navegador inició el flujo.
     storeStateStrategy: "cookie",
   },
   session: { modelName: "SessionComensal", ...duracionSesionCowPay },

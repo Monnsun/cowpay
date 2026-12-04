@@ -1,3 +1,4 @@
+/* Adapta el gráfico al ancho disponible junto al menú lateral. */
 .inicio {
     container-type: inline-size;
 }

@@ -4,6 +4,7 @@ type SuperadminOperacionCowpaySolicitudesIdPageProps = {
   id: string;
 };
 
+// El identificador viene de la URL y da contexto a la maqueta de aprobación.
 export function SolicitudDetallePage({ id }: SuperadminOperacionCowpaySolicitudesIdPageProps) {
   return (
     <main className={styles.page}>

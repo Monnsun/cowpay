@@ -1,5 +1,6 @@
 "use client";
 
+// Mantiene un solo texto de búsqueda para los campos de escritorio y móvil y el catálogo de la cuenta.
 import { Search } from "lucide-react";
 import { createContext, useContext, useState, type ReactNode, type SubmitEvent } from "react";
 import styles from "../styles/InicioComensalPage.module.css";
@@ -34,6 +35,7 @@ export function BuscadorComensal({ className }: { className: string }) {
 
   function irAResultados(evento: SubmitEvent<HTMLFormElement>) {
     evento.preventDefault();
+    // Los resultados ya cambian al escribir. Enviar el formulario solo lleva al catálogo en la misma página.
     document.getElementById("cerca-de-ti")?.scrollIntoView({ block: "start" });
   }
 

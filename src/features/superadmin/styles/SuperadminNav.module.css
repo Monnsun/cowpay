@@ -115,6 +115,7 @@
   color: #991b1b;
 }
 
+/* En móvil los enlaces se reparten en dos columnas para ocupar menos altura. */
 @media (max-width: 760px) {
   .links {
     display: grid;

@@ -11,6 +11,7 @@
   background: #374151;
 }
 
+/* El contenido se desplaza dentro del panel y deja fija la navegación lateral. */
 .content {
   flex: 1;
   min-height: 0;

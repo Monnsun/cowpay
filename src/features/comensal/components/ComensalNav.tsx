@@ -1,3 +1,4 @@
+// Atajos de prueba para el recorrido del comensal. Las rutas de mesa usan siempre Arepique y el código AX7K2.
 import Link from "next/link";
 import styles from "../styles/ComensalNav.module.css";
 

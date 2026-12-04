@@ -1,3 +1,4 @@
+/* Base compartida. border-box mantiene el ancho declarado al agregar borde o relleno. */
 * {
   box-sizing: border-box;
 }
@@ -7,6 +8,7 @@ body {
   font-family: Arial, sans-serif;
 }
 
+/* Colores que reutilizan las pantallas públicas. */
 :root {
   --color-verde-para-los-botones: #2a7d2a;
   --color-de-fondo-para-el-footer-publico: #111114;

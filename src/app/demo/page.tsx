@@ -1,3 +1,4 @@
+// Índice de desarrollo con enlaces de prueba organizados por rol. Fuera de desarrollo devuelve 404.
 import Link from "next/link";
 import { notFound } from "next/navigation";
 

@@ -1,3 +1,4 @@
+/* El formulario ocupa la columna más ancha y la foto conserva un espacio propio. */
 .page {
   --acento: #08776c;
   --texto: #172620;
@@ -315,6 +316,7 @@
   outline-offset: 3px;
 }
 
+/* En móvil se apilan ambos paneles y se ocultan los beneficios para acercar el formulario. */
 @media (max-width: 767px) {
   .page {
     grid-template-columns: minmax(0, 1fr);

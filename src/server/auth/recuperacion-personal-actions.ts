@@ -23,6 +23,7 @@ export async function enviarSolicitudPersonal(cargo: CargoPersonal, datos: FormD
     redirect(`${ruta}?error=envio`);
   }
 
+  // Muestra el mismo resultado con un correo existente o desconocido para proteger la lista de cuentas.
   redirect(`${ruta}?enviada=1`);
 }
 
@@ -46,6 +47,7 @@ export async function completarRestablecimientoPersonal(token: string, datos: Fo
   if (cuenta === undefined) redirect(`/personal/restablecer?token=${token}&estado=error`);
   if (!cuenta) redirect("/personal/restablecer?estado=enlace");
 
+  // El cambio de contraseña ya quedó guardado. El correo solo lo notifica.
   after(async () => {
     if (!(await notificarCambioDeClavePersonal(cuenta.email))) {
       console.error("No se pudo enviar la notificación de cambio de contraseña del personal.");

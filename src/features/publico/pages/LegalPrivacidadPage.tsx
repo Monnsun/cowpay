@@ -1,3 +1,4 @@
+// Pantalla reservada para la política de privacidad. El contenido publicado aquí es provisional.
 import styles from "../styles/LegalPrivacidadPage.module.css";
 
 export function LegalPrivacidadPage() {

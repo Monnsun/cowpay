@@ -1,3 +1,4 @@
+// Presentación visual reutilizada por las pantallas de acceso. Describe el recorrido previsto en la mesa.
 import { QrCode, ShieldCheck, Split } from "lucide-react";
 import Image from "next/image";
 import styles from "../styles/EntrarPage.module.css";

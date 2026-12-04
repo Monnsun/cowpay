@@ -4,6 +4,7 @@ import styles from "../styles/AdminHeader.module.css";
 
 let ruta_del_logo_de_cowpay = "/media/compartido/logo-cowpay-removebg.png";
 
+// La cabecera combina la marca estática con el menú interactivo del panel.
 export function AdminHeader() {
   return (
     <header className={styles.header}>

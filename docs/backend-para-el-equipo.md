@@ -1,48 +1,79 @@
-# Cómo seguimos con el backend de CowPay
+# Cómo funciona CowPay
 
-## Qué dejamos preparado
+Para instalarlo, configurar la base y probar el correo, sigue [Instalar y probar CowPay](instalar-cowpay.md).
 
-Usamos PostgreSQL en la nube para compartir los datos de prueba, Prisma para leer y cambiar esos datos desde el servidor de Next.js, y Better Auth para manejar contraseñas y sesiones. En el [recorrido del modelo de datos](modelo-de-datos.md) dejamos cómo armamos el esquema, las migraciones y la conexión.
+## Qué hace cada herramienta
 
-| Área | Qué tenemos en el código | Qué falta conectar |
-| --- | --- | --- |
-| SuperAdmin | Inicio y cierre de sesión, recuperación por correo, lista y ficha de restaurantes, creación y edición de restaurantes, desactivación y reactivación, y creación de Admin desde la ficha. | Completar la gestión de administradores y conectar el campo del logo. |
-| Admin | Panel protegido, listado de personal, creación, desactivación, reactivación, eliminación y recuperación de contraseñas de su restaurante. | Conectar la solicitud de recuperación de Admin a SuperAdmin. |
-| Mesero, Cocina y Caja | Inicio y cierre de sesión, páginas protegidas y solicitud de contraseña al Admin de su restaurante. | Completar las operaciones de cada panel. |
-| Comensal | Modelo de cuenta y pantallas iniciales. | Conectar registro público, inicio y cierre de sesión. |
-
-## Cómo probamos en nuestro computador
-
-1. Recibimos los cambios del backend en nuestra rama siguiendo la [guía de trabajo colaborativo](trabajo-colaborativo.md). Si ya tenemos una tarea en curso, guardamos nuestro avance antes de traer esos cambios.
-2. Desde la raíz de CowPay, ejecutamos `pnpm install` para instalar las dependencias y `pnpm exec prisma generate` para generar el cliente de Prisma que usa el código. Volvemos a generar ese cliente si recibimos cambios en `schema.prisma`.
-3. Preparamos nuestro `.env` con la [guía de conexión compartida](modelo-de-datos.md#conectarnos-a-la-base-compartida-desde-cada-pc). Oscar comparte `DATABASE_URL` por privado y cada uno genera su `BETTER_AUTH_SECRET` en su PC. El `.env` se queda fuera de GitHub.
-4. Ejecutamos `pnpm dev` para abrir CowPay en nuestro computador. Para probar un acceso de personal, entramos primero con nuestro SuperAdmin, creamos o elegimos un restaurante de prueba, creamos un Admin desde su ficha y, con ese Admin, creamos la cuenta en `/admin/personal`. Probamos el acceso de Mesero en `/mesero/login`.
-
-Las migraciones son los cambios de estructura de la base y quedan guardadas en `prisma/migrations`. Conservamos esos archivos en GitHub. Cuando haya una migración nueva para la base compartida, Oscar revisa el SQL y aplica la migración una vez con `pnpm exec prisma migrate deploy`. Los demás generamos nuestro cliente local cuando cambie el esquema. No necesitamos volver a crear las tablas ni correr el seed para probar la base compartida.
-
-## Cómo conectamos un CRUD
-
-CRUD significa **crear, consultar, editar y dar de baja**. Podemos seguir el código de restaurantes porque ya tenemos las cuatro operaciones. La baja de un restaurante cambia su estado a `INACTIVO` y podemos volver a `ACTIVO` desde su ficha.
-
-| Lo que queremos hacer | Dónde lo vemos en CowPay |
+| Herramienta | Para qué la usamos |
 | --- | --- |
-| Crear | El [formulario de restaurante](../src/features/superadmin/pages/NuevoRestaurantePage.tsx) envía los datos a [la acción `crearRestaurante`](../src/app/superadmin/%28panel%29/restaurantes/nuevo/page.tsx), que guarda el registro. |
-| Consultar | [La lista](../src/app/superadmin/%28panel%29/restaurantes/page.tsx) consulta varios con `findMany`. [La ficha](../src/app/superadmin/%28panel%29/restaurantes/%5Bid%5D/page.tsx) consulta uno por ID con `findUnique`. |
-| Editar | En la ficha, `guardarCambios` revisa lo que llegó del formulario y guarda los cambios con `update`. |
-| Dar de baja | En esa misma ficha, `cambiarEstado` guarda `INACTIVO` para desactivar o `ACTIVO` para reactivar. |
+| Node.js y pnpm | Node ejecuta el servidor y las herramientas. pnpm instala las dependencias que fija el repositorio. |
+| Next.js y React | Next.js resuelve las URLs, ejecuta código de servidor y prepara el sitio. React organiza las pantallas y el estado de los controles. |
+| TypeScript y CSS Modules | TypeScript define qué datos recibe cada función. Los módulos CSS mantienen los estilos de cada pantalla en su ámbito. |
+| PostgreSQL y Prisma | PostgreSQL guarda los datos. Prisma traduce las consultas de TypeScript a la base y mantiene el esquema y las migraciones. |
+| Better Auth | Verifica credenciales, crea y cierra sesiones, separa el acceso por cargo y maneja la recuperación directa de cuentas. |
+| Gmail SMTP y Resend | Envían los enlaces de recuperación y las notificaciones de contraseña. Resend queda disponible como alternativa configurada. |
 
-### Cuentas de personal
+## Dónde buscar el código
 
-El [panel de personal](../src/app/admin/%28panel%29/personal/page.tsx) obtiene el restaurante de la sesión del administrador en cada operación. **Desactivar** bloquea el acceso y cierra las sesiones. **Reactivar** permite iniciar sesión de nuevo. **Eliminar** borra la cuenta, su credencial y sus sesiones.
+| Carpeta | Qué hay ahí |
+| --- | --- |
+| `src/app` | Páginas, layouts, acciones de servidor y rutas HTTP. Los paréntesis agrupan páginas sin cambiar su URL. Los corchetes representan parámetros, como el ID de un restaurante. |
+| `src/features` | Formularios, componentes, estilos y datos de ejemplo por área. Es donde cambiamos la mayor parte de la interfaz. |
+| `src/components/ui` | Controles que se comparten entre módulos, como el formulario de login administrativo. |
+| `src/server/auth` | Sesiones, configuración de Better Auth, gestión de cuentas y envío de correo. |
+| `src/server/db` y `prisma` | Conexión del servidor a la base, esquema y migraciones. Prisma genera su cliente en `src/generated/prisma`. |
+| `public` | Imágenes y demás recursos estáticos. Un archivo bajo `public/media` se solicita en el navegador como `/media/...`. |
 
-El personal usa **Olvidé mi contraseña** en el acceso de su cargo. El administrador revisa la solicitud desde **Cuentas de personal** y puede aprobarla para enviar un enlace de un solo uso, válido durante 30 minutos. También puede asignar una contraseña nueva desde la cuenta. En ambos casos se cierran las sesiones anteriores y se envía un aviso sin incluir la contraseña.
+En Next.js, los archivos de `app` renderizan en el servidor por defecto. Un componente con `"use client"` puede responder a clics, cambiar la visibilidad de una clave o procesar una foto en el navegador. Un formulario puede acabar en una acción `"use server"` que comprueba permisos, consulta Prisma y devuelve el resultado a la página. Los secretos de SMTP, autenticación y PostgreSQL se leen en el servidor.
 
-Para enviar con Gmail, configura `GMAIL_SMTP_USER` con la dirección de la cuenta de CowPay y `GMAIL_SMTP_APP_PASSWORD` con su contraseña de aplicación en el `.env` del servidor que envía el correo. Guarda esa contraseña solo en el servidor. Para recibir o abrir el enlace, el personal no necesita las credenciales de Gmail.
+`package.json` define los comandos y las dependencias directas. `pnpm-lock.yaml` fija sus versiones resueltas y `pnpm-workspace.yaml` autoriza los scripts de instalación que usa el proyecto. `tsconfig.json` ajusta la comprobación de tipos. `prisma7.config.ts` indica a Prisma CLI dónde están el esquema y las migraciones, y qué URL usar.
 
-Si las dos variables de Gmail están vacías, CowPay usa Resend con `RESEND_API_KEY` y `RESEND_FROM_EMAIL`. Con `onboarding@resend.dev`, el destinatario debe ser el correo de la cuenta de Resend. Para enviar a otros destinatarios con Resend, usa un remitente de un dominio verificado. Si el envío falla, el panel muestra el motivo y permite volver a intentar.
+## El recorrido del acceso
 
-Los enlaces apuntan a `BETTER_AUTH_URL`. En una prueba en el mismo computador, usa la dirección y el puerto que muestra `pnpm dev`. Si el empleado abre el enlace desde otro equipo, configura una URL de CowPay accesible desde ese equipo. Reinicia Next.js después de guardar el `.env`.
+1. El formulario manda el correo y la contraseña al endpoint de su rol. Para Mesero, el normal es `/api/auth/mesero/sign-in/email`.
+2. El archivo `route.ts` entrega la petición a Better Auth. Better Auth consulta la cuenta y compara la contraseña con su hash. Si todo está bien, guarda la sesión y entrega una cookie al navegador.
+3. Al entrar a un panel, su layout pide la sesión al servidor. Si la sesión falta, venció o la cuenta ya quedó desactivada, el acceso se rechaza según las reglas del rol.
+4. Al cerrar sesión, el servidor revoca la sesión actual. El proyecto limita las sesiones a dos horas desde su creación. «Recordarme» controla la persistencia de la cookie en el navegador dentro de ese límite.
 
-## Logo del restaurante
+El código de [Mesero](../src/server/auth/mesero.ts) es un buen ejemplo corto. [El acceso de personal](../src/server/auth/personal.ts) reutiliza la configuración para Mesero, Cocina y Caja con modelos y cookies separados. Comensal también admite nombre de usuario y, si está configurado, Google.
 
-`Restaurante.logoUrl` ya guarda la dirección de una imagen. Podemos probar con `/media/admin/arepique.jpeg`, que corresponde a un archivo en `public`. Queda pendiente conectar el campo al formulario de SuperAdmin y hacer que la [barra de Admin](../src/features/admin/components/AdminTopbar.tsx) muestre el logo de su restaurante. Después podemos dejar que el Admin lo cambie desde su propia cuenta, usando el `restauranteId` de su sesión. Para permitir que subamos archivos desde el computador, guardaremos las imágenes en un almacenamiento compartido y seguiremos guardando su dirección en `logoUrl`.
+## Cómo se organizan las cuentas
+
+En [schema.prisma](../prisma/schema.prisma), cada rol tiene su propio modelo de usuario y sus tablas de credenciales, sesiones y verificaciones. `Restaurante` guarda la información del negocio. El campo `restauranteId` liga a los Admin y al personal a un restaurante. Las cuentas de Comensal y Superadmin tienen alcance propio.
+
+El correo es único dentro de la tabla del rol. Un mismo correo puede existir en roles distintos. Al consultar o editar personal, el servidor toma el restaurante de la sesión de Admin y filtra con ese ID. El cliente puede indicar qué cuenta quiere editar, y el servidor comprueba que esa cuenta pertenece a su restaurante.
+
+### Qué cambiaron las migraciones
+
+| Migraciones | Qué agregaron o cambiaron |
+| --- | --- |
+| Base inicial, estado de restaurante y accesos por perfil | Crearon las cuentas y restaurantes, agregaron el estado del negocio y separaron las credenciales y sesiones por rol. |
+| Correo por restaurante y retorno a correo único | Primero se probó la unicidad por restaurante. La segunda migración restauró el correo único por cargo, como está hoy. |
+| Recuperación y teléfono de personal | Agregaron el estado de la cuenta, la tabla de solicitudes y la columna opcional de teléfono. El formulario actual prescinde del teléfono. |
+| Límite de dos horas y gestión de Admin | Recortaron las sesiones previas y agregaron a Admin un estado y una fecha de revocación de sesiones. |
+
+Prisma registra las migraciones aplicadas y su suma de comprobación. Cualquier ajuste futuro al esquema se incorpora con una nueva migración.
+
+### Cómo conectamos un CRUD
+
+- **Crear.** Superadmin envía el formulario de restaurante y el servidor revisa el nombre y el NIT antes de guardar.
+- **Consultar.** [La lista de restaurantes](../src/app/superadmin/%28panel%29/restaurantes/page.tsx) busca y filtra con Prisma. La ficha consulta por ID y muestra las cuentas asociadas.
+- **Editar.** [Las acciones del restaurante](../src/app/superadmin/%28panel%29/restaurantes/acciones-restaurante.ts) reciben los campos y actualizan el registro. [Las acciones de cuentas Admin](../src/app/superadmin/%28panel%29/restaurantes/%5Bid%5D/cuentas-admin.ts) trabajan con el ID de la cuenta y del negocio.
+- **Desactivar.** Superadmin puede inactivar el restaurante o una cuenta Admin. Al desactivar un Admin, el servidor guarda el corte de revocación y elimina sus sesiones. Reactivar permite abrir una sesión nueva.
+
+Para seguir una acción del personal, abre [Cuentas de personal](../src/app/admin/%28panel%29/personal/page.tsx) y luego [gestión de personal](../src/server/auth/gestion-personal.ts). La foto se comprime en el navegador si supera el límite. El servidor vuelve a revisar el tamaño y el formato antes de guardar.
+
+## Cómo se restablece una contraseña
+
+**Comensal, Admin y Superadmin** solicitan el cambio desde la pantalla de recuperación de su rol. Better Auth genera el token temporal y llama a [correo-restablecimiento.ts](../src/server/auth/correo-restablecimiento.ts). El destinatario abre el enlace, define la clave nueva y el servidor cierra las sesiones anteriores.
+
+**Mesero, Cocina y Caja** primero dejan una solicitud para el administrador de su restaurante. El admin la revisa en `/admin/personal` y autoriza el envío. El enlace vence en 30 minutos. El servidor guarda un hash del token, lo consume en la misma transacción que cambia el hash de la contraseña y revoca las sesiones. El aviso final informa del cambio sin incluir la contraseña.
+
+El servicio de correo usa Gmail si están configuradas sus dos variables. Cuando ambas faltan, usa Resend. La dirección de la instancia determina adónde lleva el enlace. El envío puede completarse aunque el enlace local no se pueda abrir desde otro equipo, por eso la prueba incluye abrirlo y volver a iniciar sesión.
+
+## Qué se puede demostrar hoy
+
+- Superadmin gestiona restaurantes y cuentas de Admin. Admin gestiona las cuentas del personal de su restaurante.
+- Los roles conectados comprueban el acceso en el servidor. Comensal puede registrar una cuenta y solicitar recuperación directa.
+- Hay pantallas que muestran ejemplos de menú, pedidos, mesas, caja, pagos, reportes o actividad. Si una pantalla lee un archivo de datos de ejemplo o usa solo estado de React, esa parte se demuestra como interfaz. Para afirmar que algo queda guardado, ubica la acción o consulta de Prisma que lo escribe.
+- En desarrollo, `/demo` sirve de índice para recorrer las pantallas. El [mapa de rutas](rutas.md) conserva la planificación del proyecto.

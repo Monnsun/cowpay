@@ -1,3 +1,4 @@
+// Tarjeta reutilizable de un paso del recorrido. La portada aporta el número, el título y la explicación.
 import styles from "./styles/PasosParaUsarCowpay.module.css";
 
 

@@ -1,3 +1,4 @@
+// Catálogo fijo de ejemplo para el inicio de comensal. Incluye distancias, calificaciones, horarios y favoritos de muestra.
 type RestauranteDemo = {
   nombre: string;
   cocina: string;

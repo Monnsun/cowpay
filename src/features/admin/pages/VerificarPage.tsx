@@ -1,5 +1,6 @@
 import styles from "../styles/VerificarPage.module.css";
 
+// La verificación es un prototipo de interfaz. La autenticación multifactor queda pendiente.
 export function VerificarPage() {
   return (
     <main className={styles.page}>

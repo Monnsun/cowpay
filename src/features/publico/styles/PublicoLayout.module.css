@@ -1,3 +1,4 @@
+/* Estilos compartidos del encabezado, el contenido y el pie. Define una altura de respaldo para la portada mientras se mide el encabezado. */
 .layout {
   --alto-encabezado-publico: 69px;
   min-height: 100svh;

@@ -1,5 +1,7 @@
+// Página pública abierta desde el enlace de recuperación. Entrega a la pantalla el token de la URL si la solicitud llega sin error.
 import { RestablecerPage } from "../../../features/comensal/pages/RestablecerPage";
 
+// Evita que el enlace se indexe o que la URL con el token viaje como referencia al abrir otro sitio.
 export const metadata = {
   robots: { index: false, follow: false },
   referrer: "no-referrer",

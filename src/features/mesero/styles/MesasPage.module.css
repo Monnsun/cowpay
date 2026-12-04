@@ -7,6 +7,7 @@
   font-size: 32px;
 }
 
+/* Limita el ancho del texto para que sea fácil de leer en pantallas amplias. */
 .description {
   max-width: 640px;
   line-height: 1.5;

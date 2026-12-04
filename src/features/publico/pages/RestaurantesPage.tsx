@@ -1,3 +1,4 @@
+// Pantalla provisional del directorio. La búsqueda, los filtros y el catálogo todavía están pendientes.
 import styles from "../styles/RestaurantesPage.module.css";
 
 export function RestaurantesPage() {

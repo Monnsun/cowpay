@@ -1,3 +1,4 @@
+// Ruta pública para crear una cuenta de comensal. La configuración del servidor determina si se ofrece el registro con Google.
 import { RegistroPage } from "../../../features/comensal/pages/RegistroPage";
 import { proveedorGoogleComensal } from "../../../server/auth/google-comensal";
 

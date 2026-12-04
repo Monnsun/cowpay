@@ -1,3 +1,4 @@
+// Ruta del menú de mesa. Entrega el restaurante y la mesa a la pantalla provisional.
 import { MenuMesaPage } from "../../../../../../../features/comensal/pages/MenuMesaPage";
 
 type PageProps = {

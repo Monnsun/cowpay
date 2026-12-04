@@ -1,3 +1,4 @@
+// Pantalla provisional del carrito. Muestra el restaurante y la mesa de la URL antes de incorporar los platos y el envío.
 import styles from "../styles/CarritoMesaPage.module.css";
 
 type ComensalRSlugMesaCodeCarritoPageProps = {

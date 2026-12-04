@@ -1,3 +1,4 @@
+// Estado vacío del historial privado. Las visitas y los recibos todavía no se consultan.
 import { ReceiptText } from "lucide-react";
 import styles from "../styles/InicioComensalPage.module.css";
 

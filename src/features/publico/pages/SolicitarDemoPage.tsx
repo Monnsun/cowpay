@@ -1,3 +1,4 @@
+// Pantalla provisional para solicitar una demostración. La captura y el envío de solicitudes aún están pendientes.
 import styles from "../styles/SolicitarDemoPage.module.css";
 
 export function SolicitarDemoPage() {

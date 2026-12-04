@@ -1,5 +1,6 @@
 import { SeccionSuperadminPage } from "../../../../features/superadmin/pages/SeccionSuperadminPage";
 
+// Esta sección reserva el acceso al historial de pagos y transacciones de la plataforma.
 export default function Page() {
   return (
     <SeccionSuperadminPage

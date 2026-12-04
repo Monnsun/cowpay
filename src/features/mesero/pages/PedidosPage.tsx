@@ -1,5 +1,6 @@
 import styles from "../styles/PedidosPage.module.css";
 
+// Pantalla en construcción para consultar el estado y los avisos de los pedidos de cocina.
 export function PedidosPage() {
   return (
     <main className={styles.page}>

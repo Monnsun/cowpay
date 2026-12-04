@@ -27,6 +27,7 @@ export function RecuperarPage() {
         redirectTo: `${window.location.origin}/superadmin/restablecer`,
       });
 
+      // El mensaje de confirmación evita revelar si el correo pertenece a una cuenta.
       setMensaje(
         error
           ? "No pudimos procesar la solicitud. Intenta de nuevo."

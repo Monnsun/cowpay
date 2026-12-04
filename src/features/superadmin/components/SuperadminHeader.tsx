@@ -11,6 +11,7 @@ type SuperadminHeaderProps = {
   correo: string;
 };
 
+// La acción pasa las cabeceras del navegador a Better Auth para cerrar la sesión de superadmin.
 async function cerrarSesion() {
   "use server";
 

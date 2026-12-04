@@ -1,3 +1,4 @@
+// Ruta de pago de demostración. Pasa el restaurante y la mesa a la pantalla de selección de método.
 import { PagarMesaPage } from "../../../../../../../features/comensal/pages/PagarMesaPage";
 
 type PageProps = {

@@ -1,5 +1,6 @@
 import styles from "../styles/InventarioPage.module.css";
 
+// La página reserva el espacio para listar y editar ingredientes.
 export function InventarioPage() {
   return (
     <main className={styles.page}>

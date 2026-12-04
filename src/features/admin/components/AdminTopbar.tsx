@@ -6,6 +6,7 @@ import { obtenerIdentidadAdmin } from "../../../server/auth/admin";
 /* ---------- Barra superior: restaurante, notificaciones y usuario ---------- */
 
 export async function AdminTopbar() {
+  // Los nombres salen de la sesión y del restaurante asociado. Las imágenes son de ejemplo.
   const { nombreAdministrador, nombreRestaurante } = await obtenerIdentidadAdmin();
 
   return (

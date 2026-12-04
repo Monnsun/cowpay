@@ -1,3 +1,4 @@
+// Ficha pública provisional. Muestra el slug de la URL mientras queda pendiente consultar la información del restaurante.
 import styles from "../styles/RestaurantePage.module.css";
 
 type PublicoRSlugPageProps = {

@@ -1,3 +1,4 @@
+// Pantalla reservada para los términos de servicio. El contenido publicado aquí es provisional.
 import styles from "../styles/LegalTerminosPage.module.css";
 
 export function LegalTerminosPage() {

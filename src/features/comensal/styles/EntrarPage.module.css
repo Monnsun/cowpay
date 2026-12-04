@@ -1,3 +1,4 @@
+/* Estilos compartidos por las pantallas de acceso. Incluye la presentación, los campos, los avisos y la adaptación a pantallas pequeñas. */
 .page {
   display: grid;
   grid-template-columns: minmax(0, 39fr) minmax(0, 61fr);
@@ -198,6 +199,7 @@
   outline-offset: -1px;
 }
 
+/* El marco pertenece al contenedor; :has aplica el error del campo también al marco. */
 .entradaConIcono:has(input[aria-invalid="true"]) {
   border-color: #b2342c;
   outline-color: #b2342c;
@@ -323,6 +325,7 @@
   transform-origin: center;
 }
 
+/* Conserva el aviso de carga sin el giro si el usuario reduce el movimiento. */
 @media (prefers-reduced-motion: reduce) {
   .cargando svg {
     animation-duration: 1.8s;

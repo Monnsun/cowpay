@@ -8,6 +8,7 @@ import { duracionSesionCowPay, limitarVencimientoSesion } from "./duracion-sesio
 
 type ModeloPersonal = "Mesero" | "Cocina" | "Cajero";
 
+// Reutiliza el flujo de acceso con tablas, rutas y cookies independientes para cada cargo.
 function configurarAccesoPersonal(modelo: ModeloPersonal, area: string, cargo: CargoPersonal) {
   return betterAuth({
     basePath: `/api/auth/${area}`,
@@ -37,6 +38,7 @@ function configurarAccesoPersonal(modelo: ModeloPersonal, area: string, cargo: C
     },
     verification: { modelName: `Verificacion${modelo}` },
     emailAndPassword: { enabled: true, autoSignIn: false },
+    // Las cuentas y sus cambios se gestionan desde el panel de Admin.
     disabledPaths: ["/sign-up/email", "/update-user"],
     plugins: [nextCookies()],
   });

@@ -32,6 +32,7 @@ const erroresAdmin = new Map([
   ["error", "No se pudo guardar el cambio. Intenta de nuevo."],
 ]);
 
+// La ficha puede listar las cuentas en modo de consulta mientras falten las columnas de gestión de Admin.
 export function AdministradoresRestaurante({
   cuentas,
   gestionDisponible,

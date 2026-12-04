@@ -173,6 +173,7 @@
   white-space: nowrap;
 }
 
+/* Cada columna del gráfico representa un día. La altura de la barra llega como porcentaje desde la vista. */
 .chart {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
@@ -277,6 +278,7 @@
   font-size: 10px;
 }
 
+/* La actividad reciente se desplaza dentro de la tarjeta si la tabla supera su ancho. */
 .tableWrap {
   overflow-x: auto;
   margin-top: 14px;

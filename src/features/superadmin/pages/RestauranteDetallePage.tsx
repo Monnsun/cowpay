@@ -22,6 +22,7 @@ const confirmacionesRestaurante = new Map([
   ["reactivado", "Restaurante reactivado."],
 ]);
 
+// La ficha recibe los datos de Prisma y las acciones que la ruta vincula al restaurante.
 export function RestauranteDetallePage({
   restaurante,
   administradores,

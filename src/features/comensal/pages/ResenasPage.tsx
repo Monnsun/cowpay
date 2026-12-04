@@ -1,3 +1,4 @@
+// Estado vacío de las reseñas de la cuenta. La pantalla todavía no carga reseñas de visitas.
 import { MessageSquareText } from "lucide-react";
 import styles from "../styles/InicioComensalPage.module.css";
 

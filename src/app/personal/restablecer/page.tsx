@@ -3,6 +3,7 @@ import { cargosPersonal, esCargoPersonal } from "../../../features/personal/carg
 import { completarRestablecimientoPersonal } from "../../../server/auth/recuperacion-personal-actions";
 import styles from "../../../features/mesero/styles/RecuperarPage.module.css";
 
+// Evita exponer la URL con el token a sitios externos mediante el encabezado Referer.
 export const metadata = { robots: { index: false, follow: false }, referrer: "no-referrer" };
 
 export default async function Page({
@@ -11,6 +12,7 @@ export default async function Page({
   searchParams: Promise<{ token?: string; estado?: string; cargo?: string }>;
 }) {
   const { token, estado, cargo } = await searchParams;
+  // La pantalla revisa el formato. La acción confirma vigencia y uso del enlace en la base.
   const valido = typeof token === "string" && /^[A-Za-z0-9_-]{43}$/.test(token);
   const ruta = esCargoPersonal(cargo) ? `${cargosPersonal[cargo].ruta}/login` : "/login";
 

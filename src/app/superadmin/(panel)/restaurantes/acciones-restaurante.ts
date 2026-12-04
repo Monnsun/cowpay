@@ -16,6 +16,7 @@ function leerRestaurante(datos: FormData) {
   return datosLimpios.nombre && datosLimpios.nit ? datosLimpios : null;
 }
 
+// Tras guardar con Prisma, se actualizan el listado y la ficha y se devuelve el resultado por la URL.
 function volverAFicha(id: string, resultado: string) {
   const ficha = `${listado}/${id}`;
   revalidatePath(listado);
@@ -44,6 +45,7 @@ export async function editarRestaurante(id: string, datos: FormData) {
   volverAFicha(id, "guardado");
 }
 
+// La baja cambia el estado del registro para conservar el restaurante en el catálogo.
 export async function cambiarEstadoRestaurante(id: string, datos: FormData) {
   await requerirSesionSuperadmin();
   const estado = datos.get("estado");

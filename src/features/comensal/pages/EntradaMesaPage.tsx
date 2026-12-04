@@ -1,3 +1,4 @@
+// Pantalla provisional de bienvenida al escanear el QR. Muestra slug y código; la sesión de mesa sigue pendiente.
 import styles from "../styles/EntradaMesaPage.module.css";
 
 type ComensalRSlugMesaCodePageProps = {

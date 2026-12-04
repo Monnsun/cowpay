@@ -1,3 +1,4 @@
+// Ruta de seguimiento del pedido. El restaurante y el código de mesa vienen de los segmentos de la URL.
 import { EstadoPedidoMesaPage } from "../../../../../../../features/comensal/pages/EstadoPedidoMesaPage";
 
 type PageProps = {

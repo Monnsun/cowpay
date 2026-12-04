@@ -1,3 +1,4 @@
+/* Organiza los pasos de la portada en tres columnas y los apila cuando el ancho disponible se reduce. */
 .pasos {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

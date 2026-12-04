@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useState, type SubmitEvent } from "react";
 import styles from "./FormularioInicioSesion.module.css";
 
+// Los dos paneles comparten el formulario y envían las credenciales a rutas de acceso distintas.
 const clientes = {
   admin: createAuthClient({ basePath: "/api/auth/admin" }),
   superadmin: createAuthClient({ basePath: "/api/auth/superadmin" }),

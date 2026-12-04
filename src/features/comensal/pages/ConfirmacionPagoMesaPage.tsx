@@ -1,3 +1,4 @@
+// Pantalla provisional del resultado de pago de demostración. El restaurante y la mesa vienen de la URL.
 import styles from "../styles/ConfirmacionPagoMesaPage.module.css";
 
 type ComensalRSlugMesaCodeConfirmacionPageProps = {

@@ -51,6 +51,7 @@ export function RecuperarPage() {
         setError("No pudimos procesar la solicitud. Inténtalo de nuevo.");
         return;
       }
+      // El mensaje de confirmación es el mismo exista o no la cuenta, para preservar la privacidad.
       setSolicitado(true);
     } catch {
       setError("No pudimos conectar con el servidor. Inténtalo de nuevo.");
@@ -89,6 +90,7 @@ export function RestablecerPage({ token }: { token?: string }) {
   const [actualizado, setActualizado] = useState(false);
   const [error, setError] = useState("");
 
+  // La interfaz compara la confirmación y Better Auth valida el token al guardar la contraseña.
   async function guardarClave(evento: SubmitEvent<HTMLFormElement>) {
     evento.preventDefault();
     const datos = new FormData(evento.currentTarget);

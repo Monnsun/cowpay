@@ -11,6 +11,7 @@ export function MeseroNav() {
   const pathname = usePathname();
   const [menuAbierto, setMenuAbierto] = useState(false);
   const cerrarMenu = () => setMenuAbierto(false);
+  // Los atajos a detalle, pedido y cuenta usan la mesa 4 para mostrar el flujo.
   const links = [
     ["inicio", "/mesero", "Inicio"],
     ["mesas", "/mesero/mesas", "Mesas"],
@@ -65,6 +66,7 @@ export function MeseroNav() {
         ))}
         <div className={styles.nombreRestaurante}>
           <h2>Arepique<br /><span>Mesero</span></h2>
+          {/* La acción del servidor cierra la sesión del mesero. */}
           <form action={cerrarSesionMesero}>
             <button type="submit" className={styles.cerrarSesion}>Cerrar sesión</button>
           </form>

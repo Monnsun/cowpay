@@ -4,6 +4,7 @@ import { prisma } from "../../../server/db/prisma";
 
 export default async function Page() {
   const { user } = await requerirSesionAdmin();
+  // Solo se cuentan las solicitudes del restaurante sin enlace vigente, que todavía requieren atención.
   const [identidad, solicitudesPendientes] = await Promise.all([
     obtenerIdentidadAdmin(),
     prisma.solicitudClavePersonal.count({

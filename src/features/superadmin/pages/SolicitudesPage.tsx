@@ -1,5 +1,6 @@
 import styles from "../styles/SolicitudesPage.module.css";
 
+// Vista provisional del listado de solicitudes de restaurantes.
 export function SolicitudesPage() {
   return (
     <main className={styles.page}>

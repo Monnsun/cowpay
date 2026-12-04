@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+// Next.js muestra esta página al no encontrar la ruta o si una página llama a notFound().
 export default function NotFound() {
   return (
     <main>

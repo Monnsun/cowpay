@@ -43,6 +43,7 @@
   background: #fff;
 }
 
+/* La nómina y la actividad se apilan cuando falta espacio, con desplazamiento horizontal propio en la tabla. */
 .columnas {
   display: grid;
   grid-template-columns: minmax(0, 8fr) minmax(0, 5fr);
@@ -159,6 +160,7 @@
   text-align: start;
   box-shadow: 0 18px 48px rgb(24 30 46 / 22%);
 }
+/* La cuadrícula se activa solo cuando el diálogo nativo está abierto. */
 .dialogo[open] { display: grid; gap: 14px; }
 .dialogo::backdrop { background: rgb(22 30 48 / 52%); }
 .encabezadoClave { display: grid; gap: 4px; }

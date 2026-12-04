@@ -1,3 +1,4 @@
+// Pantalla provisional del consumo y el total. Por ahora solo presenta los identificadores de restaurante y mesa.
 import styles from "../styles/CuentaMesaPage.module.css";
 
 type ComensalRSlugMesaCodeCuentaPageProps = {

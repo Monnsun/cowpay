@@ -1,3 +1,4 @@
+// Pantalla provisional de planes. La comparación estática vive por ahora en la portada.
 import styles from "../styles/PlanesPage.module.css";
 
 export function PlanesPage() {

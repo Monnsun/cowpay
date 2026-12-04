@@ -1,5 +1,6 @@
 "use client";
 
+// Encabezado público. Enlaza las secciones informativas y ofrece acceso al registro y al inicio de sesión.
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -25,6 +26,7 @@ export function NavPublico() {
     const layout = elemento?.parentElement;
     if (!elemento || !layout) return;
 
+    // La portada usa esta altura real aunque los enlaces del encabezado pasen a otra fila.
     const medirAltura = () => {
       layout.style.setProperty(
         "--alto-encabezado-real",

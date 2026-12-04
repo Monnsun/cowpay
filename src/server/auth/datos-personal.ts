@@ -1,9 +1,11 @@
 import { LIMITE_FOTO_PERSONAL_KB } from "../../features/admin/foto-personal";
 
+// undefined conserva la foto existente y false indica un archivo inválido.
 export async function leerFotoPersonal(archivo: FormDataEntryValue | null) {
   if (archivo === null || (typeof archivo !== "string" && archivo.size === 0)) return undefined;
   if (typeof archivo === "string" || archivo.size > LIMITE_FOTO_PERSONAL_KB * 1024) return false;
   const bytes = Buffer.from(await archivo.arrayBuffer());
+  // Reconoce el formato por los primeros bytes del archivo, que no dependen del nombre ni del MIME enviado.
   const png = bytes.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]));
   const jpeg = bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
   const webp = bytes.toString("ascii", 0, 4) === "RIFF" && bytes.toString("ascii", 8, 12) === "WEBP";

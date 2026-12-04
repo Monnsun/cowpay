@@ -1,3 +1,4 @@
+// Pantalla provisional para la presentación a restaurantes. La portada ya incluye una sección informativa equivalente.
 import styles from "../../../features/publico/styles/ParaRestaurantesPage.module.css";
 
 export default function Page() {

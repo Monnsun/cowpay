@@ -53,6 +53,7 @@ export function EntrarPage() {
         return;
       }
 
+      // Carga el panel para que su layout compruebe la sesión recién creada.
       window.location.assign("/mesero");
     } catch {
       setMensaje("No pudimos conectar con el servidor. Intenta de nuevo.");

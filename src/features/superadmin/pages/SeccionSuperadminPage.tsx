@@ -3,6 +3,7 @@ type SeccionSuperadminPageProps = {
   descripcion: string;
 };
 
+// Vista común para secciones del panel que por ahora solo explican su alcance.
 export function SeccionSuperadminPage({
   titulo,
   descripcion,

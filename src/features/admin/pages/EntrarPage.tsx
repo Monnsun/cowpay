@@ -2,6 +2,7 @@ import Image from "next/image";
 import { FormularioInicioSesion } from "../../../components/ui/FormularioInicioSesion";
 import styles from "../styles/EntrarPage.module.css";
 
+// El formulario compartido usa el acceso de administrador en /api/auth/admin.
 export function EntrarPage() {
   return (
     <main className={styles.pagina}>

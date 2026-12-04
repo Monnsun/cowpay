@@ -1,5 +1,6 @@
 const dosHoras = 2 * 60 * 60;
 
+// La actividad del usuario no extiende las dos horas de la sesión.
 export const duracionSesionCowPay = {
   expiresIn: dosHoras,
   disableSessionRefresh: true,

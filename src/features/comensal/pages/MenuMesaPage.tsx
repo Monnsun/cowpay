@@ -1,3 +1,4 @@
+// Pantalla provisional del menú de mesa. Muestra la URL de origen mediante el slug y el código; el catálogo por categorías sigue pendiente.
 import styles from "../styles/MenuMesaPage.module.css";
 
 type ComensalRSlugMesaCodeMenuPageProps = {

@@ -1,3 +1,4 @@
+// Ruta de reseña simulada tras el consumo. Conserva el restaurante y la mesa en la URL.
 import { ResenaMesaPage } from "../../../../../../../features/comensal/pages/ResenaMesaPage";
 
 type PageProps = {

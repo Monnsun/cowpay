@@ -1,3 +1,4 @@
+// Destino del QR de mesa. Next.js entrega en params el slug del restaurante y el código de la mesa.
 import { EntradaMesaPage } from "../../../../../../features/comensal/pages/EntradaMesaPage";
 
 type PageProps = {

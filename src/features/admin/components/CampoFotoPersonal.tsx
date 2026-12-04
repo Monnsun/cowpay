@@ -17,13 +17,16 @@ export function CampoFotoPersonal({ tieneFoto = false }: { tieneFoto?: boolean }
     const archivo = input.files?.[0];
     setError(false);
     setMensaje(archivo ? preparandoFoto : "");
+    // La validación del navegador bloquea el envío mientras se prepara la imagen.
     input.setCustomValidity(archivo ? preparandoFoto : "");
     if (!archivo) return;
 
     try {
       const foto = await prepararFotoPersonal(archivo);
+      // Si se eligió otro archivo durante la preparación, se descarta el resultado anterior.
       if (input.files?.[0] !== archivo) return;
 
+      // El selector conserva la versión optimizada para que viaje en el FormData.
       if (foto !== archivo) {
         const datos = new DataTransfer();
         datos.items.add(foto);

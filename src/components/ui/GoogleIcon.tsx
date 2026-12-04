@@ -1,3 +1,4 @@
+// El botón aporta el texto accesible. El logotipo se dibuja aparte y se oculta al lector de pantalla.
 export function GoogleIcon() {
   return (
     <svg

@@ -1,3 +1,4 @@
+// Ruta del reparto de una cuenta. Pasa los identificadores de restaurante y mesa a su pantalla.
 import { DividirCuentaMesaPage } from "../../../../../../../features/comensal/pages/DividirCuentaMesaPage";
 
 type PageProps = {

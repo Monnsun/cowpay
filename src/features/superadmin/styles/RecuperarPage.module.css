@@ -1,3 +1,4 @@
+/* La recuperación usa foto y formulario en escritorio. En móvil solo se muestra el formulario. */
 .pagina {
   display: grid;
   grid-template-columns: 1fr 1fr;

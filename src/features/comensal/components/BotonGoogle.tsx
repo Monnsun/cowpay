@@ -1,5 +1,6 @@
 "use client";
 
+// Botón compartido para entrar, registrarse o vincular Google. El servidor indica si el proveedor está configurado.
 import { LoaderCircle } from "lucide-react";
 import { useState } from "react";
 import { GoogleIcon } from "../../../components/ui/GoogleIcon";
@@ -49,6 +50,7 @@ export function BotonGoogle({ habilitado, modo = "entrar", errorGoogle, classNam
     setMensaje("");
     setEnviando(true);
 
+    // Cada flujo vuelve a su propia pantalla si Google rechaza el acceso o el usuario lo cancela.
     const rutaError = { entrar: "/login", registrar: "/registro", vincular: "/comensal/ajustes" }[modo];
     const opciones = {
       provider: "google" as const,
@@ -58,6 +60,7 @@ export function BotonGoogle({ habilitado, modo = "entrar", errorGoogle, classNam
     };
     const peticion = { signal: AbortSignal.timeout(25_000) };
 
+    // Better Auth devuelve la URL de Google con disableRedirect; navegamos cuando la respuesta trae una URL válida.
     try {
       const { data, error } = modo === "vincular"
         ? await authComensalClient.linkSocial(opciones, peticion)

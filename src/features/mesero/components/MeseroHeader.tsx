@@ -4,6 +4,7 @@ import styles from "../styles/MeseroHeader.module.css";
 
 let ruta_del_logo_de_cowpay = "/media/compartido/logo-cowpay-removebg.png";
 
+// Contenedor del logo y la navegación que comparte todo el panel del mesero.
 export function MeseroHeader() {
   return (
     <header className={styles.header}>

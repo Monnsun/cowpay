@@ -1,5 +1,6 @@
 "use client";
 
+// Navegación de la cuenta privada. Recibe el nombre real, muestra el buscador solo en el inicio y ofrece avisos y amigos de muestra.
 import { Bell, ChevronDown, Compass, Heart, House, ReceiptText, UserRound } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -17,6 +18,7 @@ const enlaces = [
 
 export function NavCuentaComensal({ nombre }: { nombre: string }) {
   const ruta = usePathname();
+  // Las dos primeras palabras del nombre aportan las iniciales del perfil.
   const partes = nombre.trim().split(/\s+/);
   const iniciales = partes.slice(0, 2).map((parte) => parte[0]).join("").toUpperCase();
 

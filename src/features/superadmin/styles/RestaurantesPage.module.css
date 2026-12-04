@@ -1,3 +1,4 @@
+/* El listado, el alta y la ficha comparten estilos de tarjetas, campos y mensajes. */
 .page {
   --naranja: #9a3412;
   --naranja-oscuro: #7c2d12;
@@ -217,6 +218,7 @@
   font-weight: 600;
 }
 
+/* El desplazamiento queda en la tabla para que sus columnas no ensanchen la página. */
 .tablaDesplazable {
   overflow-x: auto;
 }

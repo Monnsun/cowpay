@@ -10,6 +10,7 @@ const claseEstado = {
   Pendiente: styles.pendiente,
 };
 
+// El nombre y las solicitudes llegan del servidor. Las métricas, alertas y órdenes usan datos de ejemplo.
 export function InicioAdminPage({
   nombreAdministrador,
   nombreRestaurante,
