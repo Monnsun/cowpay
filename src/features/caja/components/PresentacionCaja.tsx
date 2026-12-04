@@ -6,6 +6,7 @@ import styles from "../styles/EntrarPage.module.css";
 export function PresentacionCaja() {
   return (
     <section className={styles.presentacion}>
+      {/* Logo en versión clara para que se vea sobre la foto */}
       <Image
         src="/media/caja/logo.png"
         alt="Cowpay"
@@ -16,12 +17,14 @@ export function PresentacionCaja() {
       />
 
       <div className={styles.mensaje}>
+        {/* Título con la segunda línea resaltada en el color del área */}
         <h1>
           Cobra cada mesa
           <br />
           <span className={styles.acento}>sin enredos.</span>
         </h1>
         <p>CowPay conecta la caja con las mesas y los meseros.</p>
+        {/* Lo que puede hacer caja con CowPay */}
         <ul className={styles.beneficios}>
           <li>
             <span className={styles.iconoBeneficio}>

@@ -4,8 +4,11 @@ import { cache } from "react";
 import { prisma } from "../db/prisma";
 import { accesosPersonal } from "./personal";
 
+// Configuración de Better Auth para las cuentas de caja (definida en personal.ts).
 export const authCaja = accesosPersonal.caja.auth;
 
+// Revisa la sesión de caja en el servidor. Si no hay sesión o la cuenta está
+// desactivada, manda al login. cache() evita repetir la consulta en la misma página.
 export const requerirSesionCaja = cache(async () => {
   const session = await authCaja.api.getSession({ headers: await headers() });
 

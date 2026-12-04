@@ -1,5 +1,7 @@
 import styles from "../styles/HistorialPage.module.css";
 
+// Pantalla en construcción: aquí irá pedidos preparados.
+// Por ahora muestra el título y quién es el responsable.
 export function HistorialPage() {
   return (
     <main className={styles.page}>

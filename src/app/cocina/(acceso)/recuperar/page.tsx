@@ -1,5 +1,7 @@
 import { RecuperarPage } from "../../../../features/cocina/pages/RecuperarPage";
 
+// /cocina/recuperar: lee de la URL si la solicitud ya se envió (?enviada=1)
+// o si hubo un error (?error=...) y se lo pasa a la página.
 export default async function Page({
   searchParams,
 }: {

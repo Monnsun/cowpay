@@ -4,6 +4,8 @@ type CajaCajaCuentasIdPageProps = {
   id: string;
 };
 
+// Pantalla en construcción: aquí irá detalle, división y registro de cobro simulado.
+// Por ahora muestra el título y quién es el responsable.
 export function CuentaDetallePage({ id }: CajaCajaCuentasIdPageProps) {
   return (
     <main className={styles.page}>

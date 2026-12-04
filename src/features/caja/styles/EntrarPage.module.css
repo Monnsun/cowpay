@@ -1,3 +1,4 @@
+/* Dos columnas: foto a la izquierda y formulario a la derecha */
 .page {
   display: grid;
   grid-template-columns: 42% 58%;
@@ -24,6 +25,7 @@
   color: white;
 }
 
+/* Logo claro sobre la foto */
 .logo {
   display: block;
   width: 190px;
@@ -31,12 +33,14 @@
   filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.45));
 }
 
+/* Texto del panel: margin auto lo empuja hacia abajo */
 .mensaje {
   max-width: 460px;
   margin: auto 0 0;
   padding-top: 48px;
 }
 
+/* Título grande en grosor 900 */
 .mensaje h1 {
   margin: 0;
   font-size: clamp(2rem, 3.4vw, 3rem);
@@ -57,6 +61,7 @@
   color: rgba(255, 255, 255, 0.82);
 }
 
+/* Lista de beneficios con el ícono en un cuadrito */
 .beneficios {
   display: grid;
   gap: 18px;
@@ -71,6 +76,7 @@
   gap: 12px;
 }
 
+/* Cuadrito blanco donde va el ícono */
 .iconoBeneficio {
   display: flex;
   align-items: center;
@@ -83,6 +89,7 @@
   color: #1d4ed8;
 }
 
+/* Trazo más grueso para los íconos */
 .iconoBeneficio svg {
   stroke-width: 2.6;
 }
@@ -107,6 +114,7 @@
   padding: 48px;
 }
 
+/* Ancho máximo del formulario */
 .contenido {
   width: 100%;
   max-width: 420px;
@@ -128,6 +136,7 @@
   text-transform: uppercase;
 }
 
+/* Título del formulario */
 .contenido h2 {
   margin: 0;
   color: #0f172a;
@@ -142,12 +151,14 @@
   color: #1d4ed8;
 }
 
+/* Texto debajo del título */
 .subtitulo {
   margin: 8px 0 0;
   color: #6b7280;
   line-height: 1.5;
 }
 
+/* Formulario con sus campos en columna */
 .formulario {
   display: flex;
   flex-direction: column;
@@ -155,6 +166,7 @@
   margin-top: 28px;
 }
 
+/* Etiqueta + campo de texto */
 .campo {
   display: flex;
   flex-direction: column;
@@ -188,6 +200,7 @@
   color: #1e40af;
 }
 
+/* Caja del campo con el ícono a la izquierda */
 .entradaConIcono {
   composes: campo from "../../personal/CampoConIcono.module.css";
   display: flex;
@@ -211,6 +224,7 @@
   font: inherit;
 }
 
+/* Al escribir, el borde toma el color del área */
 .entradaConIcono:focus-within {
   border-color: #1d4ed8;
   box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
@@ -238,6 +252,7 @@
   color: #1e40af;
 }
 
+/* Casilla "Recordarme" */
 .recordar {
   display: flex;
   align-items: center;
@@ -249,6 +264,7 @@
   accent-color: #1d4ed8;
 }
 
+/* Botón principal "Iniciar sesión" */
 .botonEntrar {
   display: flex;
   align-items: center;
@@ -285,10 +301,12 @@
   font-size: 14px;
 }
 
+/* Sin mensaje, la caja de error no ocupa espacio */
 .error:empty {
   display: none;
 }
 
+/* Recuadro azul con información */
 .aviso {
   display: flex;
   align-items: flex-start;

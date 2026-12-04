@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { ChevronDown, LogOut, Wallet } from "lucide-react";
+import { ChevronDown, LogOut } from "lucide-react";
 import { CajaNav } from "./CajaNav";
 import { cerrarSesionCaja } from "../../../server/auth/caja-actions";
 import styles from "../styles/CajaHeader.module.css";
 
+// Datos que el layout del panel le pasa al header.
 type CajaHeaderProps = {
   nombreCajero: string;
   nombreRestaurante: string;
@@ -19,6 +20,7 @@ function sacarIniciales(nombre: string) {
     .join("");
 }
 
+// Barra superior del panel de caja: restaurante, menú, perfil y cerrar sesión.
 export function CajaHeader({
   nombreCajero,
   nombreRestaurante,
@@ -31,10 +33,12 @@ export function CajaHeader({
         </span>
       </div>
 
+      {/* Enlaces a las secciones de caja */}
       <CajaNav />
 
       <div className={styles.estado}>
         <span className={styles.conectado}>Conectado</span>
+        {/* Enlace al perfil con las iniciales del usuario */}
         <Link href="/caja/perfil" className={styles.usuario}>
           <span className={styles.iniciales}>
             {sacarIniciales(nombreCajero)}
@@ -42,6 +46,7 @@ export function CajaHeader({
           {nombreCajero}
           <ChevronDown size={14} aria-hidden="true" />
         </Link>
+        {/* El formulario llama a la acción del servidor que cierra la sesión */}
         <form action={cerrarSesionCaja}>
           <button type="submit" className={styles.salir}>
             <LogOut size={16} aria-hidden="true" />

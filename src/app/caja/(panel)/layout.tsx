@@ -8,9 +8,11 @@ import {
 
 type LayoutProps = { children: ReactNode };
 
+// Layout del panel de caja: protege todas sus páginas y pone el header arriba.
 export default async function Layout({ children }: LayoutProps) {
   // Sin sesión de caja, requerirSesionCaja redirige a /caja/login.
   const { user } = await requerirSesionCaja();
+  // Nombre del restaurante de la cuenta, para mostrarlo en el header.
   const restaurante = await consultarRestauranteCaja(user.restauranteId);
 
   return (

@@ -5,12 +5,15 @@ import { ArrowRight, TriangleAlert } from "lucide-react";
 import type { SubmitEvent } from "react";
 import styles from "../styles/AbrirCajaPage.module.css";
 
+// Nombre del cajero que tiene la sesión abierta.
 type AbrirCajaPageProps = {
   nombreCajero: string;
 };
 
+// Opciones del selector de turno.
 const turnos = ["Mañana", "Tarde", "Noche"];
 
+// Pantalla para abrir la caja: base inicial en efectivo y turno.
 export function AbrirCajaPage({ nombreCajero }: AbrirCajaPageProps) {
   const router = useRouter();
 
@@ -29,6 +32,7 @@ export function AbrirCajaPage({ nombreCajero }: AbrirCajaPageProps) {
         </header>
 
         <form className={styles.formulario} onSubmit={abrirCaja}>
+          {/* Base inicial: pasos de 1.000 pesos */}
           <div className={styles.campo}>
             <label htmlFor="base">Base inicial en efectivo</label>
             <div className={styles.entradaPesos}>
@@ -56,6 +60,7 @@ export function AbrirCajaPage({ nombreCajero }: AbrirCajaPageProps) {
             </select>
           </div>
 
+          {/* La base se compara con el cierre al final del turno */}
           <p className={styles.aviso}>
             <TriangleAlert size={16} aria-hidden="true" />
             Verifica el efectivo físico antes de continuar. Esta base se compara
@@ -68,6 +73,7 @@ export function AbrirCajaPage({ nombreCajero }: AbrirCajaPageProps) {
           </button>
         </form>
 
+        {/* Quién está abriendo la caja */}
         <p className={styles.cajero}>Cajero: {nombreCajero}</p>
       </section>
     </main>

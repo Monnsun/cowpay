@@ -1,8 +1,10 @@
+/* Menú de secciones */
 .nav {
   display: flex;
   gap: 28px;
 }
 
+/* Estilo común de todos los enlaces del menú */
 .enlace,
 .activo {
   padding: 6px 0;
@@ -10,6 +12,7 @@
   text-decoration: none;
 }
 
+/* Enlace normal del menú */
 .enlace {
   color: #6b7280;
 }
@@ -18,11 +21,13 @@
   color: #111827;
 }
 
+/* Enlace de la página actual */
 .activo {
   color: #c2410c;
   font-weight: 700;
 }
 
+/* Pantallas pequeñas (celular) */
 @media (max-width: 768px) {
   .nav {
     order: 3;

@@ -5,7 +5,6 @@ import {
   CircleAlert,
   Eye,
   EyeOff,
-  Flame,
   Info,
   LockKeyhole,
   Mail,
@@ -18,14 +17,19 @@ import styles from "../styles/EntrarPage.module.css";
 // Cliente de Better Auth para las cuentas de cocina.
 const auth = createAuthClient({ basePath: "/api/auth/cocina" });
 
+// Inicio de sesión de cocina: foto a la izquierda y formulario a la derecha.
 export function EntrarPage() {
+  // mensaje: error que ve el usuario. enviando: desactiva el botón mientras espera.
+  // verContrasena: controla el ojo para mostrar u ocultar la contraseña.
   const [mensaje, setMensaje] = useState("");
   const [enviando, setEnviando] = useState(false);
   const [verContrasena, setVerContrasena] = useState(false);
 
+  // Envía el correo y la contraseña a Better Auth.
   async function iniciarSesion(evento: SubmitEvent<HTMLFormElement>) {
     evento.preventDefault();
 
+    // Lee los campos del formulario por su atributo name.
     const datos = new FormData(evento.currentTarget);
     const email = String(datos.get("correo") ?? "").trim();
     const password = String(datos.get("password") ?? "");
@@ -35,6 +39,7 @@ export function EntrarPage() {
     setEnviando(true);
 
     try {
+      // rememberMe viene de la casilla "Recordarme": mantiene la sesión abierta más tiempo.
       const { error } = await auth.signIn.email({
         email,
         password,
@@ -42,6 +47,7 @@ export function EntrarPage() {
       });
 
       if (error) {
+        // 401 = la cuenta no existe o la contraseña no coincide.
         if (error.status === 401) {
           setMensaje("Correo o contraseña incorrectos. Intenta de nuevo.");
         } else if (error.status === 429) {
@@ -53,6 +59,7 @@ export function EntrarPage() {
         return;
       }
 
+      // Inicio correcto: carga el panel para que el servidor lea la sesión nueva.
       window.location.assign("/cocina");
     } catch {
       setMensaje("No pudimos conectar con el servidor. Intenta de nuevo.");
@@ -63,6 +70,7 @@ export function EntrarPage() {
 
   return (
     <main className={styles.page}>
+      {/* Panel izquierdo con la foto (componente aparte) */}
       <PresentacionCocina />
 
       <section className={styles.acceso}>
@@ -127,6 +135,7 @@ export function EntrarPage() {
               </div>
             </div>
 
+            {/* "Recordarme" a la izquierda y el enlace de recuperar a la derecha */}
             <div className={styles.opciones}>
               <label className={styles.recordar}>
                 <input type="checkbox" name="mantenerSesion" defaultChecked />
@@ -137,6 +146,7 @@ export function EntrarPage() {
               </Link>
             </div>
 
+            {/* Mensaje de error. role="alert" hace que el lector de pantalla lo lea */}
             <div role="alert" className={styles.error}>
               {mensaje && (
                 <>
@@ -146,6 +156,7 @@ export function EntrarPage() {
               )}
             </div>
 
+            {/* Botón principal: se desactiva mientras inicia sesión para no enviar dos veces */}
             <button
               type="submit"
               className={styles.botonEntrar}
@@ -155,6 +166,7 @@ export function EntrarPage() {
             </button>
           </form>
 
+          {/* Recordatorio de cómo recuperar la clave */}
           <p className={styles.aviso}>
             <Info size={16} aria-hidden="true" />
             Si olvidaste tu clave, pídele el cambio al administrador del

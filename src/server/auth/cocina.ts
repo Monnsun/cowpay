@@ -4,8 +4,11 @@ import { cache } from "react";
 import { prisma } from "../db/prisma";
 import { accesosPersonal } from "./personal";
 
+// Configuración de Better Auth para las cuentas de cocina (definida en personal.ts).
 export const authCocina = accesosPersonal.cocina.auth;
 
+// Revisa la sesión de cocina en el servidor. Si no hay sesión o la cuenta está
+// desactivada, manda al login. cache() evita repetir la consulta en la misma página.
 export const requerirSesionCocina = cache(async () => {
   const session = await authCocina.api.getSession({ headers: await headers() });
 

@@ -1,3 +1,4 @@
+/* Barra superior del panel */
 .header {
   display: flex;
   align-items: center;
@@ -7,12 +8,14 @@
   border-bottom: 1px solid #e5e7eb;
 }
 
+/* Inicial y nombre del restaurante */
 .restaurante {
   display: flex;
   align-items: center;
   gap: 10px;
 }
 
+/* Cuadrito con la primera letra del restaurante */
 .inicial {
   display: flex;
   align-items: center;
@@ -30,6 +33,7 @@
   font-weight: 700;
 }
 
+/* Texto pequeño con el área */
 .area {
   display: flex;
   align-items: center;
@@ -39,6 +43,7 @@
   color: #c2410c;
 }
 
+/* Lado derecho: conectado, hora, perfil y salir */
 .estado {
   display: flex;
   align-items: center;
@@ -46,6 +51,7 @@
   margin-left: auto;
 }
 
+/* Etiqueta verde "Conectado" */
 .conectado {
   padding: 4px 12px;
   border-radius: 999px;
@@ -55,6 +61,7 @@
   font-weight: 700;
 }
 
+/* Hora y nombre del turno */
 .hora p {
   margin: 0;
   text-align: center;
@@ -69,6 +76,7 @@
   color: #6b7280;
 }
 
+/* Enlace al perfil con las iniciales */
 .usuario {
   display: flex;
   align-items: center;
@@ -82,6 +90,7 @@
   white-space: nowrap;
 }
 
+/* Círculo con las iniciales del usuario */
 .iniciales {
   display: flex;
   align-items: center;
@@ -115,6 +124,7 @@
   color: #b91c1c;
 }
 
+/* Pantallas pequeñas (celular) */
 @media (max-width: 768px) {
   .header {
     flex-wrap: wrap;

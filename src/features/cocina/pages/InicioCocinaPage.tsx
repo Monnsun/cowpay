@@ -12,6 +12,7 @@ import {
 } from "../datosEjemplo";
 import styles from "../styles/InicioCocinaPage.module.css";
 
+// Las tres columnas del tablero y el mensaje de cada una cuando está vacía.
 const columnas: {
   estado: EstadoPedido;
   titulo: string;
@@ -53,11 +54,14 @@ const siguienteEstado: Record<EstadoPedido, EstadoPedido | null> = {
   listo: null,
 };
 
+// Tablero de pedidos de cocina (pantalla principal).
 export function InicioCocinaPage() {
   // Demostración: los cambios viven en esta pantalla y no se guardan.
   const [pedidos, setPedidos] = useState(pedidosEjemplo);
   const [entregados, setEntregados] = useState(0);
 
+  // Pasa el pedido a la siguiente columna. Si ya estaba listo, se entrega:
+  // sale del tablero y suma uno a los atendidos.
   function avanzarPedido(id: number) {
     const pedido = pedidos.find((p) => p.id === id);
     if (!pedido) return;
@@ -75,6 +79,7 @@ export function InicioCocinaPage() {
     );
   }
 
+  // Contadores: pedidos sin entregar y los que pasaron el tiempo límite.
   const activos = pedidos.filter((p) => p.estado !== "listo");
   const pasados = activos.filter((p) => p.minutos >= MINUTOS_LIMITE);
 
@@ -82,6 +87,7 @@ export function InicioCocinaPage() {
     <main className={styles.page}>
       <h1 className={styles.oculto}>Tablero de pedidos</h1>
 
+      {/* Resumen del turno */}
       <section className={styles.resumen} aria-label="Resumen del turno">
         <dl className={styles.contadores}>
           <div>
@@ -104,12 +110,14 @@ export function InicioCocinaPage() {
           </div>
         </dl>
 
+        {/* Atajo para marcar platos agotados en el menú */}
         <Link href="/cocina/menu" className={styles.agotados}>
           <Ban size={16} aria-hidden="true" />
           Marcar agotados
         </Link>
       </section>
 
+      {/* Una columna por cada estado del pedido */}
       <div className={styles.tablero}>
         {columnas.map((columna) => {
           const enColumna = pedidos.filter((p) => p.estado === columna.estado);
@@ -122,6 +130,7 @@ export function InicioCocinaPage() {
                 <span className={styles.cantidad}>{enColumna.length}</span>
               </h2>
 
+              {/* Columna vacía: muestra un mensaje; si no, las tarjetas */}
               {enColumna.length === 0 ? (
                 <div className={styles.vacio}>
                   <span className={styles.iconoVacio}>
@@ -144,6 +153,7 @@ export function InicioCocinaPage() {
         })}
       </div>
 
+      {/* Aviso de que los pedidos son de demostración */}
       <p className={styles.nota}>
         <Info size={16} aria-hidden="true" />
         Pedidos de demostración: los cambios de estado se reinician al recargar

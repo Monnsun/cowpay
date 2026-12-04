@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import styles from "../styles/CajaNav.module.css";
 
+// Secciones del panel de caja.
 const enlaces = [
   { href: "/caja/abrir", texto: "Abrir caja" },
   { href: "/caja/cuentas", texto: "Cuentas" },
@@ -11,12 +12,14 @@ const enlaces = [
   { href: "/caja/turno", texto: "Turno" },
 ];
 
+// Menú del header. Resalta el enlace de la página en la que está el usuario.
 export function CajaNav() {
   const rutaActual = usePathname();
 
   return (
     <nav className={styles.nav} aria-label="Navegación de caja">
       {enlaces.map((enlace) => {
+        // El enlace está activo si su ruta es la de la página actual.
         const activo = rutaActual === enlace.href;
         return (
           <Link
