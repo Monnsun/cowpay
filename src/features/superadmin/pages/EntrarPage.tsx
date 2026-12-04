@@ -2,7 +2,6 @@
 
 import { createAuthClient } from "better-auth/react";
 import { Eye, EyeOff } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { useState, type SubmitEvent } from "react";
 import styles from "../styles/EntrarPage.module.css";
@@ -96,14 +95,6 @@ export function EntrarPage() {
 
       <section className={styles.lado}>
         <div className={styles.tarjeta}>
-          <Image
-            src="/media/compartido/logo-cowpay-removebg.png"
-            alt="CowPay"
-            width={120}
-            height={33}
-            className={styles.logo}
-          />
-
           <h1 className={styles.titulo}>Iniciar sesión</h1>
           <p className={styles.subtitulo}>
             Accede a la administración de CowPay
@@ -128,11 +119,7 @@ export function EntrarPage() {
               valorEjemplo="********"
             />
 
-            <button
-              type="submit"
-              className={styles.boton}
-              disabled={enviando}
-            >
+            <button type="submit" className={styles.boton} disabled={enviando}>
               {enviando ? "Iniciando sesión..." : "Iniciar sesión"}
             </button>
 

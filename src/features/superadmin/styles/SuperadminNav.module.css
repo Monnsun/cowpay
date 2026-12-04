@@ -56,12 +56,14 @@
 }
 
 .avatar {
+  display: grid;
   flex: 0 0 34px;
+  place-items: center;
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  object-fit: cover;
-  object-position: center;
+  background: #e5e7eb;
+  color: #6b7280;
 }
 
 .userText {
