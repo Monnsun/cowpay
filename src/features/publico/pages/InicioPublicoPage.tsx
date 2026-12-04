@@ -19,7 +19,6 @@ export function InicioPublicoPage() {
 
   return (
     <main className={styles.inicio}>
-   
       <section className={styles.hero}>
         <div className={styles.textoHero}>
           <h1>
@@ -185,7 +184,6 @@ export function InicioPublicoPage() {
         </div>
       </section>
 
-
       <section id="para-restaurantes" className={styles.pararestaurantes}>
         <div className={styles.prestaurantes}>
           <h4>PARA RESTAURANTES</h4>
@@ -229,7 +227,11 @@ export function InicioPublicoPage() {
         </div>
       </section>
 
-      <section id="planes" className={styles.planes} aria-labelledby="titulo-planes">
+      <section
+        id="planes"
+        className={styles.planes}
+        aria-labelledby="titulo-planes"
+      >
         <h2 id="titulo-planes">Planes para restaurantes</h2>
 
         <div className={styles.grillaPlanes}>
@@ -301,7 +303,9 @@ export function InicioPublicoPage() {
               </div>
             </dl>
             <ul>
-              <li>Conexión con tu sistema de caja, reportes y permisos a la medida</li>
+              <li>
+                Conexión con tu sistema de caja, reportes y permisos a la medida
+              </li>
               <li>Lugar destacado en el directorio</li>
               <li>Soporte dedicado 24/7</li>
               <li>Capacitación presencial</li>
@@ -340,10 +344,6 @@ export function InicioPublicoPage() {
       <section id="restaurantes" className={styles.destacados}>
         <span className={styles.etiquetaDirectorio}>DIRECTORIO</span>
         <h2>Restaurantes destacados</h2>
-        <a href="/restaurantes" className={styles.verTodos}>
-          Ver los 120 →
-        </a>
-
         <div className={styles.grillaDestacados}>
           <div className={styles.tarjeta}>
             <img src="/media/publico/frisby.png" alt="Frisby" />
@@ -375,7 +375,6 @@ export function InicioPublicoPage() {
         </div>
       </section>
 
-      
       <section className={styles.testimonios}>
         <span className={styles.etiquetaTestimonios}>TESTIMONIOS</span>
         <h2>Lo que dicen de CowPay</h2>
@@ -384,7 +383,7 @@ export function InicioPublicoPage() {
           <div className={styles.testimonio}>
             <p className={styles.estrellas}>★★★★★</p>
             <p className={styles.frase}>
-            Fuimos seis y cada quien pagó lo suyo en menos de dos minutos.
+              Fuimos seis y cada quien pagó lo suyo en menos de dos minutos.
               Antes eso era una discusión de veinte.
             </p>
             <div className={styles.autor}>
@@ -428,7 +427,6 @@ export function InicioPublicoPage() {
         </div>
       </section>
 
-      
       <section id="preguntas-frecuentes" className={styles.preguntasfrecuentes}>
         <section className={styles.titulofre}>
           <h2>PREGUNTAS FRECUENTES</h2>

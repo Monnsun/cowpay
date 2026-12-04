@@ -17,6 +17,7 @@ function PantallaRecuperacion({ titulo, children }: { titulo: string; children: 
           <Image
             src="/media/compartido/logo-cowpay-removebg.png"
             alt="CowPay"
+            loading="eager"
             width={120}
             height={33}
             className={styles.logo}

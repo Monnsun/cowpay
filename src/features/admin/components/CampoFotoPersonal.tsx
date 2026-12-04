@@ -1,0 +1,79 @@
+"use client";
+
+import { useId, useRef, useState, type ChangeEvent } from "react";
+import { FORMATO_FOTO_PERSONAL, LIMITE_FOTO_PERSONAL_KB, prepararFotoPersonal } from "../foto-personal";
+import styles from "../styles/PersonalPage.module.css";
+
+const preparandoFoto = "Preparando la foto…";
+
+export function CampoFotoPersonal({ tieneFoto = false }: { tieneFoto?: boolean }) {
+  const id = useId();
+  const entrada = useRef<HTMLInputElement>(null);
+  const [mensaje, setMensaje] = useState("");
+  const [error, setError] = useState(false);
+
+  async function elegirFoto(evento: ChangeEvent<HTMLInputElement>) {
+    const input = evento.currentTarget;
+    const archivo = input.files?.[0];
+    setError(false);
+    setMensaje(archivo ? preparandoFoto : "");
+    input.setCustomValidity(archivo ? preparandoFoto : "");
+    if (!archivo) return;
+
+    try {
+      const foto = await prepararFotoPersonal(archivo);
+      if (input.files?.[0] !== archivo) return;
+
+      if (foto !== archivo) {
+        const datos = new DataTransfer();
+        datos.items.add(foto);
+        input.files = datos.files;
+      }
+
+      input.setCustomValidity("");
+      setMensaje(foto === archivo ? "" : "Foto optimizada y lista para guardar.");
+    } catch {
+      if (input.files?.[0] !== archivo) return;
+      const aviso = "No se pudo preparar la foto. Elige otro archivo JPG, PNG o WebP.";
+      input.setCustomValidity(aviso);
+      setError(true);
+      setMensaje(aviso);
+    }
+  }
+
+  function quitarSeleccion() {
+    const input = entrada.current;
+    if (!input) return;
+    input.value = "";
+    input.setCustomValidity("");
+    setError(false);
+    setMensaje("");
+    input.focus();
+  }
+
+  return (
+    <div className={styles.campoFoto}>
+      <label>Foto (opcional)
+        <input
+          ref={entrada}
+          name="foto"
+          type="file"
+          accept={FORMATO_FOTO_PERSONAL}
+          onChange={elegirFoto}
+          aria-invalid={error || undefined}
+          aria-describedby={`${id}-ayuda ${id}-mensaje`}
+        />
+        <small id={`${id}-ayuda`}>JPG, PNG o WebP. Las fotos grandes se reducen a {LIMITE_FOTO_PERSONAL_KB} KB o menos.</small>
+      </label>
+      <small id={`${id}-mensaje`} role={error ? "alert" : "status"} className={error ? styles.errorFoto : undefined} hidden={!mensaje}>
+        {mensaje}
+      </small>
+      {error && (
+        <button type="button" className={styles.quitarSeleccionFoto} onClick={quitarSeleccion}>Quitar selección</button>
+      )}
+      {tieneFoto && (
+        <label className={styles.quitarFoto}><input name="quitarFoto" type="checkbox" /> Quitar foto anterior</label>
+      )}
+    </div>
+  );
+}
