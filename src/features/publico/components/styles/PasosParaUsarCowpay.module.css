@@ -2,7 +2,7 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
-  max-width: 960px;
+  max-width: clamp(960px, 72vw, 1200px);
   margin: 0 auto;
   text-align: left;
   font-family: Arial, Helvetica, sans-serif ;

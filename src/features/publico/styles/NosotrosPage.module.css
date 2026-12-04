@@ -1,7 +1,231 @@
 .page {
-  padding: 24px;
+  color: #17221b;
 }
 
-.page h1 {
-  margin-top: 0;
+.presentacion,
+.historia {
+  width: calc(100% - 40px);
+  max-width: 1200px;
+  margin-inline: auto;
+}
+
+.presentacion {
+  margin-top: 36px;
+  padding: 40px;
+  border-left: 4px solid var(--color-verde-para-los-botones);
+  border-radius: 16px;
+  background: #f2f7f1;
+}
+
+.presentacion h1 {
+  max-width: 760px;
+  margin: 0 0 16px;
+  font-size: 42px;
+  line-height: 1.15;
+}
+
+.presentacion p,
+.texto p {
+  color: var(--color-de-nav-publico);
+  line-height: 1.65;
+}
+
+.presentacion p {
+  max-width: 640px;
+  margin: 0;
+}
+
+.historia {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 40px;
+  margin-top: 48px;
+  margin-bottom: 64px;
+}
+
+.texto h2 {
+  margin: 0 0 16px;
+  font-size: 28px;
+}
+
+.texto p {
+  margin: 0 0 16px;
+}
+
+.texto p:last-child {
+  margin-bottom: 0;
+}
+
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+.galeria img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.galeria .fotoPrincipal {
+  grid-column: 1 / -1;
+  aspect-ratio: 16 / 9;
+}
+
+.equipo,
+.principios {
+  padding: 48px 20px;
+  background: var(--color-de-fondo-para-contenido-publico);
+  text-align: center;
+}
+
+.principios {
+  padding-top: 24px;
+}
+
+.equipo h2,
+.principios h2,
+.sena h2 {
+  margin: 0 0 12px;
+  font-size: 28px;
+}
+
+.equipo > p {
+  max-width: 570px;
+  margin: 0 auto;
+  color: var(--color-de-nav-publico);
+  line-height: 1.6;
+}
+
+.tarjetasEquipo,
+.tarjetasPrincipios {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 1200px;
+  margin: 24px auto 0;
+}
+
+.persona,
+.principio {
+  padding: 20px;
+  border: 1px solid #e1e4e8;
+  border-radius: 14px;
+  background: #fff;
+  text-align: left;
+}
+
+.iniciales {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 12px;
+  border-radius: 50%;
+  background: #eef1ee;
+  font-weight: 700;
+}
+
+.persona h3,
+.principio h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.persona strong {
+  color: var(--color-verde-para-los-botones);
+  font-size: 14px;
+}
+
+.persona p,
+.principio p {
+  margin: 8px 0 0;
+  color: var(--color-de-nav-publico);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.principio h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.principio h3 span {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: #eaf5e9;
+  color: #21532b;
+}
+
+.sena {
+  padding: 48px max(20px, calc((100% - 1200px) / 2));
+  background: #21532b;
+  color: #fff;
+}
+
+.sena p {
+  max-width: 640px;
+  margin: 0;
+  color: #dcebdc;
+  line-height: 1.6;
+}
+
+@media (max-width: 760px) {
+  .presentacion,
+  .historia {
+    width: calc(100% - 32px);
+  }
+
+  .presentacion {
+    margin-top: 24px;
+    padding: 24px;
+  }
+
+  .presentacion h1 {
+    font-size: 30px;
+  }
+
+  .historia {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-top: 32px;
+    margin-bottom: 40px;
+  }
+
+  .texto h2 {
+    font-size: 24px;
+  }
+
+  .equipo,
+  .principios,
+  .sena {
+    padding: 36px 16px;
+  }
+
+  .principios {
+    padding-top: 16px;
+  }
+
+  .tarjetasEquipo,
+  .tarjetasPrincipios {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .tarjetasEquipo,
+  .tarjetasPrincipios {
+    grid-template-columns: 1fr;
+  }
 }

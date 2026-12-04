@@ -1,4 +1,5 @@
 .layout {
+  --alto-encabezado-publico: 69px;
   min-height: 100svh;
   display: flex;
   flex-direction: column;
@@ -23,7 +24,7 @@
   display: flex;
   align-items: center;
   gap: clamp(24px, 3.5vw, 64px);
-  min-height: 68px;
+  min-height: calc(var(--alto-encabezado-publico) - 1px);
 }
 
 .marca {
@@ -50,7 +51,7 @@
 .accesos {
   display: flex;
   align-items: center;
-  gap: clamp(14px, 1.7vw, 30px);
+  gap: clamp(14px, 1.7vw, 22px);
   font-size: 0.875rem;
 }
 
@@ -87,10 +88,6 @@
 
 .accesos .boton:hover {
   background: #1b5e20;
-}
-
-.botonMenu {
-  display: none;
 }
 
 .footer {
@@ -187,35 +184,22 @@
   outline-color: #8ed779;
 }
 
-@media (max-width: 1020px) {
-  .barra {
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0;
-    min-height: 60px;
-    padding-block: 8px;
+@media (max-width: 1220px) {
+  .layout {
+    --alto-encabezado-publico: 97px;
   }
 
-  .botonMenu {
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    border: 1px solid #dedee1;
-    border-radius: 8px;
-    background: #fff;
-    color: #222;
-    cursor: pointer;
+  .barra {
+    gap: 20px;
+    padding-block: 8px;
   }
 
   .menu {
-    flex: 0 0 100%;
-    display: none;
-    padding-block: 8px;
-  }
-
-  .menu[data-abierto="true"] {
-    display: block;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: 6px;
+    min-width: 0;
   }
 
   .nav,
@@ -224,20 +208,51 @@
     gap: 0 16px;
   }
 
-  .nav {
-    display: grid;
-    border-top: 1px solid #efefef;
+  .nav a,
+  .accesos a {
+    display: flex;
+    align-items: center;
+    min-height: 34px;
   }
 
   .accesos {
+    justify-content: flex-end;
+  }
+
+  .accesos .boton {
+    padding-block: 8px;
+  }
+}
+
+@media (max-width: 520px) {
+  .layout {
+    --alto-encabezado-publico: 160px;
+  }
+
+  .barra {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding-block: 12px;
+  }
+
+  .marca {
+    align-self: flex-start;
+  }
+
+  .nav,
+  .accesos {
+    gap: 4px 14px;
+  }
+
+  .accesos {
+    justify-content: flex-start;
     padding-top: 8px;
     border-top: 1px solid #efefef;
   }
 
   .menu a {
-    display: flex;
-    align-items: center;
-    min-height: 44px;
+    min-height: 40px;
   }
 }
 

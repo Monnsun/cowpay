@@ -1,11 +1,24 @@
-import { ArrowRight, Search } from "lucide-react";
+"use client";
+
+import { ArrowRight, ChevronDown, Search } from "lucide-react";
+import type { MouseEvent } from "react";
 import styles from "../styles/InicioPublicoPage.module.css";
 import PasosParaUsarCowpay from "../components/PasosParaUsarCowpay";
 import stylesPasos from "../components/styles/PasosParaUsarCowpay.module.css";
 
 export function InicioPublicoPage() {
+  function verMas(evento: MouseEvent<HTMLButtonElement>) {
+    const boton = evento.currentTarget;
+    const texto = boton.previousElementSibling;
+    if (!(texto instanceof HTMLElement)) return;
+
+    texto.hidden = !texto.hidden;
+    boton.textContent = texto.hidden ? "Ver más" : "Ver menos";
+    boton.setAttribute("aria-expanded", String(!texto.hidden));
+  }
+
   return (
-    <main>
+    <main className={styles.inicio}>
    
       <section className={styles.hero}>
         <div className={styles.textoHero}>
@@ -48,17 +61,45 @@ export function InicioPublicoPage() {
           </div>
         </div>
 
-        <div className={styles.heroImage}>
-          <img
-            src="/media/publico/inicio1.png"
-            alt="Dos personas pagando con CowPay desde el celular"
-            className={styles.imagen}
-          />
+        <div className={styles.galeriaHero}>
+          <div className={styles.fotoHero}>
+            <img
+              src="/media/publico/inicio1.png"
+              alt="Amigos usando el celular en una mesa de restaurante"
+              className={styles.imagen}
+            />
+          </div>
+
+          <div className={styles.fotoHero}>
+            <img
+              src="/media/publico/nosotros-fila-restaurante.png"
+              alt="Personas haciendo fila frente a un restaurante"
+              className={styles.imagen}
+              loading="lazy"
+            />
+          </div>
+
+          <div className={styles.fotoHero}>
+            <img
+              src="/media/publico/nosotros-menu-digital.png"
+              alt="Un comensal consulta el menú en una tableta"
+              className={styles.imagen}
+              loading="lazy"
+            />
+          </div>
+
+          <div className={styles.fotoHero}>
+            <img
+              src="/media/publico/nosotros-pago-mesa.png"
+              alt="Una comensal usa su celular junto al código QR de la mesa"
+              className={styles.imagen}
+              loading="lazy"
+            />
+          </div>
         </div>
       </section>
 
-      
-      <section className={styles.comoFunciona}>
+      <section id="como-funciona" className={styles.comoFunciona}>
         <span className={styles.etiqueta}>CÓMO FUNCIONA</span>
         <h2>Tres pasos y ya estás comiendo</h2>
         <p className={styles.subtitulo}>
@@ -85,7 +126,7 @@ export function InicioPublicoPage() {
         </div>
       </section>
 
-      <section className={styles.paracomensales}>
+      <section id="para-comensales" className={styles.paracomensales}>
         <span className={styles.para}>PARA COMENSALES</span>
         <h2>Lo que puedes hacer con tu cuenta</h2>
         <p>
@@ -145,7 +186,7 @@ export function InicioPublicoPage() {
       </section>
 
 
-      <section className={styles.pararestaurantes}>
+      <section id="para-restaurantes" className={styles.pararestaurantes}>
         <div className={styles.prestaurantes}>
           <h4>PARA RESTAURANTES</h4>
         </div>
@@ -166,7 +207,7 @@ export function InicioPublicoPage() {
         </div>
 
         <div className={styles.verplanes}>
-          <a href="/planes" className={styles.boton}>
+          <a href="#planes" className={styles.boton}>
             <ArrowRight size={16} />
             Ver planes
           </a>
@@ -188,8 +229,115 @@ export function InicioPublicoPage() {
         </div>
       </section>
 
-     
-      <section className={styles.destacados}>
+      <section id="planes" className={styles.planes} aria-labelledby="titulo-planes">
+        <h2 id="titulo-planes">Planes para restaurantes</h2>
+
+        <div className={styles.grillaPlanes}>
+          <div className={styles.plan}>
+            <h3>Básico</h3>
+            <p>Para empezar con una sede.</p>
+            <dl className={styles.capacidadPlan}>
+              <div>
+                <dt>Mesas con QR</dt>
+                <dd>Hasta 15</dd>
+              </div>
+              <div>
+                <dt>Sedes</dt>
+                <dd>1</dd>
+              </div>
+              <div>
+                <dt>Usuarios del panel</dt>
+                <dd>2</dd>
+              </div>
+            </dl>
+            <ul>
+              <li>Reportes básicos de ventas</li>
+              <li>Presencia en el directorio</li>
+              <li>Soporte por correo</li>
+              <li>Guías en video para tu equipo</li>
+            </ul>
+          </div>
+
+          <div className={styles.planPro}>
+            <h3>Pro</h3>
+            <p>Para equipos en crecimiento.</p>
+            <dl className={styles.capacidadPlan}>
+              <div>
+                <dt>Mesas con QR</dt>
+                <dd>Ilimitadas</dd>
+              </div>
+              <div>
+                <dt>Sedes</dt>
+                <dd>1</dd>
+              </div>
+              <div>
+                <dt>Usuarios del panel</dt>
+                <dd>10</dd>
+              </div>
+            </dl>
+            <ul>
+              <li>Reportes avanzados y permisos por rol</li>
+              <li>Lugar destacado en el directorio</li>
+              <li>Soporte por correo y chat</li>
+              <li>Una sesión de capacitación en vivo</li>
+            </ul>
+          </div>
+
+          <div className={styles.plan}>
+            <h3>Empresarial</h3>
+            <p>Para gestionar varias sedes.</p>
+            <dl className={styles.capacidadPlan}>
+              <div>
+                <dt>Mesas con QR</dt>
+                <dd>Ilimitadas</dd>
+              </div>
+              <div>
+                <dt>Sedes</dt>
+                <dd>Ilimitadas</dd>
+              </div>
+              <div>
+                <dt>Usuarios del panel</dt>
+                <dd>Ilimitados</dd>
+              </div>
+            </dl>
+            <ul>
+              <li>Conexión con tu sistema de caja, reportes y permisos a la medida</li>
+              <li>Lugar destacado en el directorio</li>
+              <li>Soporte dedicado 24/7</li>
+              <li>Capacitación presencial</li>
+            </ul>
+          </div>
+        </div>
+
+        <p className={styles.incluidoPlanes}>
+          <strong>Incluido en todos los planes</strong>
+          Menú digital editable, pedidos a cocina, división de cuenta, pagos con
+          tarjeta, Nequi y PSE, y reseñas verificadas.
+        </p>
+
+        <div className={styles.masplanes} hidden>
+          <p>
+            <strong>Locales y equipo.</strong> Cada sede es un local del
+            restaurante. Los usuarios del panel son las personas de tu equipo
+            que pueden gestionarlo desde CowPay.
+          </p>
+          <p>
+            <strong>Sistema de caja.</strong> El plan Empresarial contempla
+            conectar CowPay con la caja que ya usa tu restaurante.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          className={styles.vermas}
+          onClick={verMas}
+          aria-expanded="false"
+        >
+          Ver más
+        </button>
+      </section>
+
+      <section id="restaurantes" className={styles.destacados}>
         <span className={styles.etiquetaDirectorio}>DIRECTORIO</span>
         <h2>Restaurantes destacados</h2>
         <a href="/restaurantes" className={styles.verTodos}>
@@ -200,7 +348,7 @@ export function InicioPublicoPage() {
           <div className={styles.tarjeta}>
             <img src="/media/publico/frisby.png" alt="Frisby" />
             <h3>Frisby</h3>
-            <p>Colombiana · Cra 3 #1233, Ibagué, Tolima</p>
+            <p>Colombiana · Cra 3, Ibagué, Tolima</p>
             <p>★ 4,4 (1.162 reseñas)</p>
           </div>
 
@@ -236,8 +384,8 @@ export function InicioPublicoPage() {
           <div className={styles.testimonio}>
             <p className={styles.estrellas}>★★★★★</p>
             <p className={styles.frase}>
-              «Fuimos seis y cada quien pagó lo suyo en menos de dos minutos.
-              Antes eso era una discusión de veinte.»
+            Fuimos seis y cada quien pagó lo suyo en menos de dos minutos.
+              Antes eso era una discusión de veinte.
             </p>
             <div className={styles.autor}>
               <div className={styles.avatar}>L</div>
@@ -281,44 +429,56 @@ export function InicioPublicoPage() {
       </section>
 
       
-      <section className={styles.preguntasfrecuentes}>
+      <section id="preguntas-frecuentes" className={styles.preguntasfrecuentes}>
         <section className={styles.titulofre}>
           <h2>PREGUNTAS FRECUENTES</h2>
           <p>Lo que más nos preguntan</p>
         </section>
 
-        <div className={styles.descargar}>
-          <h4>¿Necesito descargar una aplicación?</h4>
+        <details className={styles.pregunta} name="preguntas-portada">
+          <summary>
+            ¿Necesito descargar una aplicación?
+            <ChevronDown size={18} aria-hidden="true" />
+          </summary>
           <p>
             No. El QR de la mesa abre CowPay en el navegador de tu celular.
             Funciona igual en Android y en iPhone.
           </p>
-        </div>
+        </details>
 
-        <div className={styles.crear}>
-          <h4>¿Tengo que crear cuenta para pedir?</h4>
+        <details className={styles.pregunta} name="preguntas-portada">
+          <summary>
+            ¿Tengo que crear cuenta para pedir?
+            <ChevronDown size={18} aria-hidden="true" />
+          </summary>
           <p>
             No. Puedes pagar como invitado. Crear cuenta te da historial,
             métodos de pago guardados y acceso a promociones y demás funciones.
           </p>
-        </div>
+        </details>
 
-        <div className={styles.divide}>
-          <h4>¿Cómo se divide la cuenta?</h4>
+        <details className={styles.pregunta} name="preguntas-portada">
+          <summary>
+            ¿Cómo se divide la cuenta?
+            <ChevronDown size={18} aria-hidden="true" />
+          </summary>
           <p>
             Equitativamente, por ítems, individual o que uno pague todo. Se
             calcula automático.
           </p>
-        </div>
+        </details>
 
-        <div className={styles.seguro}>
-          <h4>¿Es seguro pagar por ahí?</h4>
+        <details className={styles.pregunta} name="preguntas-portada">
+          <summary>
+            ¿Es seguro pagar por ahí?
+            <ChevronDown size={18} aria-hidden="true" />
+          </summary>
           <p>
             Sí. Encriptamos tus datos, usamos procesadores certificados
             (Stripe/Adyen), protegemos contra fraude y cumplimos regulaciones de
             la DIAN y Superfinanciera.
           </p>
-        </div>
+        </details>
 
         <a href="/preguntas-frecuentes">Ver todas las preguntas</a>
       </section>

@@ -1,39 +1,51 @@
 "use client";
 
-import { Menu, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useRef, useState } from "react";
+import { useLayoutEffect, useRef } from "react";
 import styles from "../styles/PublicoLayout.module.css";
 
 const enlaces = [
-  { href: "/", texto: "Inicio" },
-  { href: "/restaurantes", texto: "Restaurantes" },
-  { href: "/como-funciona", texto: "Cómo funciona" },
-  { href: "/planes", texto: "Planes" },
-  { href: "/para-restaurantes", texto: "Para restaurantes" },
+  { href: "/#inicio", texto: "Inicio" },
   { href: "/nosotros", texto: "Quiénes somos" },
+  { href: "/#como-funciona", texto: "Cómo funciona" },
+  { href: "/#para-comensales", texto: "Para comensales" },
+  { href: "/#para-restaurantes", texto: "Para restaurantes" },
+  { href: "/#planes", texto: "Planes" },
+  { href: "/#restaurantes", texto: "Restaurantes" },
 ];
 
 export function NavPublico() {
   const ruta = usePathname();
-  const [abierto, setAbierto] = useState(false);
-  const botonMenu = useRef<HTMLButtonElement>(null);
-  const cerrarMenu = () => setAbierto(false);
+  const encabezado = useRef<HTMLElement>(null);
+
+  useLayoutEffect(() => {
+    const elemento = encabezado.current;
+    const layout = elemento?.parentElement;
+    if (!elemento || !layout) return;
+
+    const medirAltura = () => {
+      layout.style.setProperty(
+        "--alto-encabezado-real",
+        `${elemento.getBoundingClientRect().height}px`,
+      );
+    };
+
+    medirAltura();
+    const observador = new ResizeObserver(medirAltura);
+    observador.observe(elemento);
+
+    return () => {
+      observador.disconnect();
+      layout.style.removeProperty("--alto-encabezado-real");
+    };
+  }, []);
 
   return (
-    <header
-      className={styles.header}
-      onKeyDown={(evento) => {
-        if (evento.key === "Escape" && abierto && botonMenu.current?.offsetWidth) {
-          cerrarMenu();
-          botonMenu.current.focus();
-        }
-      }}
-    >
+    <header id="inicio" ref={encabezado} className={styles.header}>
       <div className={styles.barra}>
-        <Link href="/" className={styles.marca} onClick={cerrarMenu}>
+        <a href="/#inicio" className={styles.marca}>
           <Image
             src="/media/publico/logo.png"
             alt="CowPay, inicio"
@@ -41,43 +53,28 @@ export function NavPublico() {
             height={32}
             className={styles.logo}
           />
-        </Link>
+        </a>
 
-        <button
-          ref={botonMenu}
-          type="button"
-          className={styles.botonMenu}
-          aria-label={abierto ? "Cerrar menú" : "Abrir menú"}
-          aria-expanded={abierto}
-          aria-controls="menu-publico"
-          onClick={() => setAbierto(!abierto)}
-        >
-          {abierto ? (
-            <X size={22} aria-hidden="true" />
-          ) : (
-            <Menu size={22} aria-hidden="true" />
-          )}
-        </button>
-
-        <div id="menu-publico" className={styles.menu} data-abierto={abierto}>
+        <div className={styles.menu}>
           <nav className={styles.nav} aria-label="Navegación pública">
             {enlaces.map(({ href, texto }) => (
-              <Link
+              <a
                 key={href}
                 href={href}
-                aria-current={ruta === href ? "page" : undefined}
-                onClick={cerrarMenu}
+                aria-current={
+                  ruta === href || (ruta === "/" && href === "/#inicio")
+                    ? "page"
+                    : undefined
+                }
               >
                 {texto}
-              </Link>
+              </a>
             ))}
           </nav>
 
           <div className={styles.accesos}>
-            <Link href="/login" onClick={cerrarMenu}>
-              Iniciar sesión
-            </Link>
-            <Link href="/registro" className={styles.boton} onClick={cerrarMenu}>
+            <Link href="/login">Iniciar sesión</Link>
+            <Link href="/registro" className={styles.boton}>
               Crear cuenta gratis
             </Link>
           </div>

@@ -7,10 +7,11 @@ const grupos = [
   {
     titulo: "Producto",
     enlaces: [
-      { href: "/como-funciona", texto: "Cómo funciona" },
-      { href: "/restaurantes", texto: "Restaurantes" },
-      { href: "/planes", texto: "Planes y precios" },
-      { href: "/para-restaurantes", texto: "Para restaurantes" },
+      { href: "/#como-funciona", texto: "Cómo funciona" },
+      { href: "/#para-comensales", texto: "Para comensales" },
+      { href: "/#para-restaurantes", texto: "Para restaurantes" },
+      { href: "/#planes", texto: "Planes" },
+      { href: "/#restaurantes", texto: "Restaurantes" },
     ],
   },
   {
@@ -18,7 +19,7 @@ const grupos = [
     enlaces: [
       { href: "/nosotros", texto: "Quiénes somos" },
       { href: "/contacto", texto: "Contacto" },
-      { href: "/preguntas-frecuentes", texto: "Preguntas frecuentes" },
+      { href: "/#preguntas-frecuentes", texto: "Preguntas frecuentes" },
     ],
   },
   {
@@ -37,7 +38,7 @@ export function FooterPublico() {
       <div className={styles.footerInterior}>
         <div className={styles.footerGrilla}>
           <div className={styles.footerMarca}>
-            <Link href="/" className={styles.marca}>
+            <a href="/#inicio" className={styles.marca}>
               <Image
                 src="/media/publico/logo.png"
                 alt="CowPay, inicio"
@@ -45,7 +46,7 @@ export function FooterPublico() {
                 height={44}
                 className={styles.logo}
               />
-            </Link>
+            </a>
             <p>
               La forma más fácil de pedir, dividir la cuenta y pagar en un
               restaurante. Sin filas y sin esperar al mesero.
@@ -65,7 +66,11 @@ export function FooterPublico() {
               <ul>
                 {enlaces.map(({ href, texto }) => (
                   <li key={href}>
-                    <Link href={href}>{texto}</Link>
+                    {href.startsWith("/#") ? (
+                      <a href={href}>{texto}</a>
+                    ) : (
+                      <Link href={href}>{texto}</Link>
+                    )}
                   </li>
                 ))}
               </ul>
