@@ -1,5 +1,7 @@
 import styles from "../styles/InicioCajaPage.module.css";
 
+// Pantalla en construcción: aquí irá resumen de caja.
+// Por ahora muestra el título y quién es el responsable.
 export function InicioCajaPage() {
   return (
     <main className={styles.page}>

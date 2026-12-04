@@ -1,5 +1,7 @@
 import styles from "../styles/MenuPage.module.css";
 
+// Pantalla en construcción: aquí irá consulta de platos.
+// Por ahora muestra el título y quién es el responsable.
 export function MenuPage() {
   return (
     <main className={styles.page}>

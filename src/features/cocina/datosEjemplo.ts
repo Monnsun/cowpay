@@ -1,13 +1,16 @@
 // Datos fijos de demostración. Más adelante vendrán del backend.
 
+// Columnas por las que pasa un pedido en el tablero.
 export type EstadoPedido = "recibido" | "preparacion" | "listo";
 
+// Un plato dentro del pedido; la nota es opcional.
 export type PlatoPedido = {
   cantidad: number;
   nombre: string;
   nota?: string;
 };
 
+// Pedido tal como lo muestra el tablero. minutos = tiempo desde que llegó.
 export type PedidoCocina = {
   id: number;
   mesa: number;
@@ -18,6 +21,7 @@ export type PedidoCocina = {
   observacion?: string;
 };
 
+// Turno que se muestra en el header.
 export const turnoEjemplo = {
   hora: "8:42 p.m.",
   nombre: "Turno noche",
@@ -32,6 +36,7 @@ export const resumenTurnoEjemplo = {
 // Después de estos minutos, el pedido se marca como pasado de tiempo.
 export const MINUTOS_LIMITE = 15;
 
+// Cinco pedidos de ejemplo repartidos en las tres columnas.
 export const pedidosEjemplo: PedidoCocina[] = [
   {
     id: 249,

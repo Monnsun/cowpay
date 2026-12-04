@@ -2,6 +2,7 @@ import { Check, Clock } from "lucide-react";
 import { MINUTOS_LIMITE, type PedidoCocina } from "../datosEjemplo";
 import styles from "../styles/TarjetaPedido.module.css";
 
+// El pedido a mostrar y la función que lo pasa a la siguiente columna.
 type TarjetaPedidoProps = {
   pedido: PedidoCocina;
   onAvanzar: (id: number) => void;
@@ -21,7 +22,9 @@ function claseTiempo(minutos: number) {
   return styles.tiempoNormal;
 }
 
+// Tarjeta de un pedido en el tablero de cocina.
 export function TarjetaPedido({ pedido, onAvanzar }: TarjetaPedidoProps) {
+  // Minutos siempre con dos cifras: 4 -> "04".
   const minutosTexto = String(pedido.minutos).padStart(2, "0");
 
   return (
@@ -39,6 +42,7 @@ export function TarjetaPedido({ pedido, onAvanzar }: TarjetaPedidoProps) {
         </span>
       </header>
 
+      {/* Platos con su cantidad y su nota */}
       <ul className={styles.platos}>
         {pedido.platos.map((plato) => (
           <li key={plato.nombre}>
@@ -51,10 +55,12 @@ export function TarjetaPedido({ pedido, onAvanzar }: TarjetaPedidoProps) {
         ))}
       </ul>
 
+      {/* Observación de la mesa, solo si existe */}
       {pedido.observacion && (
         <p className={styles.observacion}>{pedido.observacion}</p>
       )}
 
+      {/* Aviso cuando el pedido ya está listo */}
       {pedido.estado === "listo" && (
         <p className={styles.entregado}>
           <Check size={14} aria-hidden="true" />
@@ -62,6 +68,7 @@ export function TarjetaPedido({ pedido, onAvanzar }: TarjetaPedidoProps) {
         </p>
       )}
 
+      {/* Botón que mueve el pedido a la siguiente columna */}
       <button
         type="button"
         className={

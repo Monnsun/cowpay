@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import styles from "../styles/CocinaNav.module.css";
 
+// Secciones del panel de cocina.
 const enlaces = [
   { href: "/cocina", texto: "Pedidos" },
   { href: "/cocina/historial", texto: "Historial" },
@@ -11,12 +12,14 @@ const enlaces = [
   { href: "/cocina/turno", texto: "Turno" },
 ];
 
+// Menú del header. Resalta el enlace de la página en la que está el usuario.
 export function CocinaNav() {
   const rutaActual = usePathname();
 
   return (
     <nav className={styles.nav} aria-label="Navegación de cocina">
       {enlaces.map((enlace) => {
+        // El enlace está activo si su ruta es la de la página actual.
         const activo = rutaActual === enlace.href;
         return (
           <Link

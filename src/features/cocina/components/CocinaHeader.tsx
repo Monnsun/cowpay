@@ -1,10 +1,11 @@
 import Link from "next/link";
-import { ChevronDown, Flame, LogOut } from "lucide-react";
+import { ChevronDown, LogOut } from "lucide-react";
 import { CocinaNav } from "./CocinaNav";
 import { turnoEjemplo } from "../datosEjemplo";
 import { cerrarSesionCocina } from "../../../server/auth/cocina-actions";
 import styles from "../styles/CocinaHeader.module.css";
 
+// Datos que el layout del panel le pasa al header.
 type CocinaHeaderProps = {
   nombreCocina: string;
   nombreRestaurante: string;
@@ -20,6 +21,7 @@ function sacarIniciales(nombre: string) {
     .join("");
 }
 
+// Barra superior del panel de cocina: restaurante, menú, perfil y cerrar sesión.
 export function CocinaHeader({
   nombreCocina,
   nombreRestaurante,
@@ -35,6 +37,7 @@ export function CocinaHeader({
         </div>
       </div>
 
+      {/* Enlaces a las secciones de cocina */}
       <CocinaNav />
 
       <div className={styles.estado}>
@@ -43,6 +46,7 @@ export function CocinaHeader({
           <p>{turnoEjemplo.hora}</p>
           <p>{turnoEjemplo.nombre}</p>
         </div>
+        {/* Enlace al perfil con las iniciales del usuario */}
         <Link href="/cocina/perfil" className={styles.usuario}>
           <span className={styles.iniciales}>
             {sacarIniciales(nombreCocina)}
@@ -50,6 +54,7 @@ export function CocinaHeader({
           {nombreCocina}
           <ChevronDown size={14} aria-hidden="true" />
         </Link>
+        {/* El formulario llama a la acción del servidor que cierra la sesión */}
         <form action={cerrarSesionCocina}>
           <button type="submit" className={styles.salir}>
             <LogOut size={16} aria-hidden="true" />

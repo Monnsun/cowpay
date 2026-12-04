@@ -8,9 +8,11 @@ import {
 
 type LayoutProps = { children: ReactNode };
 
+// Layout del panel de cocina: protege todas sus páginas y pone el header arriba.
 export default async function Layout({ children }: LayoutProps) {
   // Sin sesión de cocina, requerirSesionCocina redirige a /cocina/login.
   const { user } = await requerirSesionCocina();
+  // Nombre del restaurante de la cuenta, para mostrarlo en el header.
   const restaurante = await consultarRestauranteCocina(user.restauranteId);
 
   return (

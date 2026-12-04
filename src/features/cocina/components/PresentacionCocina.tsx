@@ -6,6 +6,7 @@ import styles from "../styles/EntrarPage.module.css";
 export function PresentacionCocina() {
   return (
     <section className={styles.presentacion}>
+      {/* Logo en versión clara para que se vea sobre la foto */}
       <Image
         src="/media/cocina/logo.png"
         alt="Cowpay"
@@ -16,12 +17,14 @@ export function PresentacionCocina() {
       />
 
       <div className={styles.mensaje}>
+        {/* Título con la segunda línea resaltada en el color del área */}
         <h1>
           Los pedidos llegan
           <br />
           <span className={styles.acento}>directo a tu cocina.</span>
         </h1>
         <p>CowPay conecta la cocina con las mesas y los meseros.</p>
+        {/* Lo que puede hacer cocina con CowPay */}
         <ul className={styles.beneficios}>
           <li>
             <span className={styles.iconoBeneficio}>

@@ -1,4 +1,4 @@
-import { CircleCheck, Flame, Mail } from "lucide-react";
+import { CircleCheck, Mail } from "lucide-react";
 import Link from "next/link";
 import { enviarSolicitudPersonal } from "../../../server/auth/recuperacion-personal-actions";
 import {
@@ -7,9 +7,12 @@ import {
 } from "../../personal/ControlesSolicitudClave";
 import styles from "../styles/RecuperarPage.module.css";
 
-// Usa la acción de Oscar: guarda la solicitud y avisa al administrador del restaurante.
+// Acción compartida del personal: guarda la solicitud y avisa al administrador.
+// bind() fija el cargo "COCINA" para que el formulario solo envíe el correo.
 const enviarSolicitudCocina = enviarSolicitudPersonal.bind(null, "COCINA");
 
+// Pantalla para pedir el cambio de contraseña de una cuenta de cocina.
+// enviada: true después de enviar. error: llega en la URL si algo falló.
 export function RecuperarPage({
   enviada,
   error,
@@ -24,6 +27,7 @@ export function RecuperarPage({
           Solicitar cambio de <span className={styles.acento}>contraseña</span>
         </h1>
 
+        {/* Después de enviar se muestra la confirmación; antes, el formulario */}
         {enviada ? (
           <p className={styles.confirmacion} role="status">
             <CircleCheck size={20} aria-hidden="true" />
@@ -55,12 +59,14 @@ export function RecuperarPage({
                 />
               </div>
 
+              {/* Mensaje de error y botón compartidos por todo el personal */}
               <ErrorSolicitudClave error={error} />
               <BotonSolicitudClave className={styles.boton} />
             </form>
           </>
         )}
 
+        {/* Enlace para volver al login */}
         <Link href="/cocina/login" className={styles.volver}>
           Volver al inicio de sesión
         </Link>
