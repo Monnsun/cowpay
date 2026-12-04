@@ -15,6 +15,7 @@ type FormularioAccesoProps = {
 };
 
 type ErrorCampo = { campo: string; mensaje: string };
+// El contexto es el espacio compartido donde CampoAcceso y la casilla de términos leen si hay un error para su id.
 const ContextoErrorCampo = createContext<ErrorCampo | null>(null);
 
 export function useErrorCampo(campo: string) {
@@ -55,6 +56,7 @@ export function FormularioAcceso({
   const [enviando, setEnviando] = useState(false);
   const [errorCampo, setErrorCampo] = useState<ErrorCampo | null>(null);
 
+  // Al mostrar un error del campo se borra el aviso general y se mueve el foco al campo que requiere atención.
   function marcarCampo(campo: HTMLInputElement, mensaje: string) {
     setErrorCampo({ campo: campo.id, mensaje });
     setMensaje("");
@@ -78,6 +80,7 @@ export function FormularioAcceso({
     // FormData reúne los valores usando el atributo name de cada campo.
     // Por ejemplo, el login luego lee datos.get("identificador").
     const datos = new FormData(formulario);
+    // Registro y restablecimiento comparan las dos contraseñas antes de enviarlas.
     if (
       confirmarClave &&
       datos.get("password") !== datos.get("confirmarClave")
@@ -116,6 +119,7 @@ export function FormularioAcceso({
       method="post"
       noValidate
       onChange={(evento) => {
+        // Al corregir el campo señalado se borra su error. Escribir en otro campo conserva el aviso original.
         if (evento.target instanceof HTMLInputElement && evento.target.id === errorCampo?.campo) {
           setErrorCampo(null);
         }

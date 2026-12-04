@@ -12,8 +12,10 @@ export default async function Layout({ children }: { children: ReactNode }) {
 
   return (
     <div className={styles.cuenta}>
+      {/* El buscador de la barra y el catálogo quedan dentro del mismo proveedor, por eso comparten el texto buscado. */}
       <BusquedaComensal>
         <NavCuentaComensal nombre={user.name} />
+        {/* children es la página activa de /comensal. Cambiar de página no desmonta este layout. */}
         {children}
       </BusquedaComensal>
     </div>

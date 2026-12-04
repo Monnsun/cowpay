@@ -22,6 +22,7 @@ const globalParaPrisma = globalThis as {
   prisma?: ReturnType<typeof crearClientePrisma>;
 };
 
+// ??= crea el cliente una vez si todavía no hay uno. Los servicios importan esta misma instancia.
 export const prisma = (globalParaPrisma.prisma ??= crearClientePrisma());
 
 if (process.env.NODE_ENV !== "production") {

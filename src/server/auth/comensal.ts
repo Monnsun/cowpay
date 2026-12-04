@@ -18,6 +18,7 @@ export const authComensal = betterAuth({
   // en PostgreSQL con el cliente Prisma de ../db/prisma.ts.
   database: prismaAdapter(prisma, {
     provider: "postgresql",
+    // Si la operación requiere varios cambios juntos, Prisma los puede guardar como un grupo.
     transaction: true,
   }),
   // Better Auth busca al usuario por correo o por username en Comensal.
@@ -37,11 +38,13 @@ export const authComensal = betterAuth({
     sendResetPassword: enviarCorreoRestablecimiento,
     revokeSessionsOnPasswordReset: true,
   },
+  // Si faltan las credenciales de Google, Better Auth inicializa el acceso sin ese proveedor.
   socialProviders: proveedorGoogleComensal ? { google: proveedorGoogleComensal } : {},
   onAPIError: { errorURL: "/login" },
   plugins: [username({ displayUsername: false }), nextCookies()],
 });
 
+// cache reutiliza la consulta si el layout y la página piden la sesión en el mismo render.
 export const requerirSesionComensal = cache(async () => {
   // headers() lee la petición actual, incluida la cookie. Better Auth usa sus
   // datos para encontrar la sesión y comprobar si sigue vigente.
