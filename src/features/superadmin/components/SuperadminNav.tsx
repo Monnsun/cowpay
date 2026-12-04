@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import {
   BarChart3,
@@ -12,6 +11,7 @@ import {
   LogOut,
   MessageSquareText,
   ScrollText,
+  UserRound,
   UsersRound,
 } from "lucide-react";
 import styles from "../styles/SuperadminNav.module.css";
@@ -60,13 +60,9 @@ export function SuperadminNav({ nombre, cerrarSesion }: SuperadminNavProps) {
 
       <div className={styles.footer}>
         <div className={styles.user}>
-          <Image
-            src="/media/superadmin/carlitos.jpeg"
-            alt=""
-            width={34}
-            height={34}
-            className={styles.avatar}
-          />
+          <span className={styles.avatar} aria-hidden="true">
+            <UserRound size={18} fill="currentColor" strokeWidth={1.5} />
+          </span>
           <span className={styles.userText}>
             <strong>{nombre}</strong>
             <small>Superadmin</small>
