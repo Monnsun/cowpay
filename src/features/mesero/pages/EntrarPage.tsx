@@ -1,7 +1,17 @@
 "use client";
 
 import { createAuthClient } from "better-auth/react";
-import { Bell, CheckCircle2, CircleAlert, ClipboardList, Eye, EyeOff, LockKeyhole, Mail } from "lucide-react";
+import {
+  Bell,
+  CheckCircle2,
+  CircleAlert,
+  ClipboardList,
+  Eye,
+  EyeOff,
+  Info,
+  LockKeyhole,
+  Mail,
+} from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useState, type SubmitEvent } from "react";
@@ -22,12 +32,17 @@ export function EntrarPage() {
     const datos = new FormData(evento.currentTarget);
     const email = String(datos.get("correo") ?? "").trim();
     const password = String(datos.get("password") ?? "");
+    const rememberMe = datos.get("mantenerSesion") === "on";
 
     setMensaje("");
     setEnviando(true);
 
     try {
-      const { error } = await auth.signIn.email({ email, password });
+      const { error } = await auth.signIn.email({
+        email,
+        password,
+        rememberMe,
+      });
 
       if (error) {
         setMensaje(
@@ -157,6 +172,20 @@ export function EntrarPage() {
               </div>
             </div>
 
+            <div className={styles.opciones}>
+              <label className={styles.recordar}>
+                <input
+                  type="checkbox"
+                  name="mantenerSesion"
+                  defaultChecked
+                />
+                Recordarme
+              </label>
+              <Link href="/mesero/recuperar" className={styles.recuperar}>
+                ¿Olvidaste tu contraseña?
+              </Link>
+            </div>
+
             <div role="alert" className={styles.error}>
               {mensaje && (
                 <>
@@ -173,9 +202,11 @@ export function EntrarPage() {
             </span>
           </form>
 
-          <footer className={styles.ayuda}>
-            <Link href="/mesero/recuperar">Solicitar cambio de contraseña</Link>
-          </footer>
+          <p className={styles.aviso}>
+            <Info size={16} aria-hidden="true" />
+            Si olvidaste tu clave, pídele el cambio al administrador del
+            restaurante. Por seguridad, mesero no puede restablecerla solo.
+          </p>
         </section>
       </div>
     </main>
