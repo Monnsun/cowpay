@@ -36,7 +36,19 @@ Cuando el código dice **servidor**, se refiere al programa que recibe lo que en
 
 En Next.js, los archivos de `app` renderizan en el servidor por defecto. Un componente con `"use client"` puede responder a clics, cambiar la visibilidad de una clave o procesar una foto en el navegador. Un formulario puede acabar en una acción `"use server"` que comprueba permisos, consulta Prisma y devuelve el resultado a la página. Los secretos de SMTP, autenticación y PostgreSQL se leen en el servidor.
 
-`package.json` define los comandos y las dependencias directas. `pnpm-lock.yaml` fija sus versiones resueltas y `pnpm-workspace.yaml` autoriza los scripts de instalación que usa el proyecto. `tsconfig.json` ajusta la comprobación de tipos. `prisma7.config.ts` indica a Prisma CLI dónde están el esquema y las migraciones, y qué URL usar.
+### Archivos que preparan el proyecto
+
+| Archivo | Qué puedes leer ahí |
+| --- | --- |
+| [package.json](../package.json) | `scripts` dice qué ejecutan `pnpm dev`, `pnpm build` y `pnpm start`. `dependencies` enumera lo que usa la app y `devDependencies` las herramientas para trabajar en el código. |
+| [pnpm-lock.yaml](../pnpm-lock.yaml) | pnpm escribe las versiones exactas de cada paquete, incluidos los que instala por debajo. Así el equipo instala la misma combinación. |
+| [pnpm-workspace.yaml](../pnpm-workspace.yaml) | Autoriza a Prisma y esbuild a ejecutar sus pasos de preparación cuando pnpm instala los paquetes. |
+| [tsconfig.json](../tsconfig.json) | `compilerOptions` le indica a TypeScript cómo revisar el proyecto, cómo tratar las etiquetas de React y qué partes comprobar. `include` y `exclude` controlan los archivos que entran en esa revisión. |
+| [prisma7.config.ts](../prisma7.config.ts) | Le indica a Prisma dónde leer el esquema, dónde buscar las migraciones y con qué URL conectarse al ejecutar sus comandos. |
+| [migration_lock.toml](../prisma/migrations/migration_lock.toml) | Indica que el historial de migraciones se creó para PostgreSQL. Lo administra Prisma. |
+| [.gitignore](../.gitignore) | Indica qué archivos locales omite Git, por ejemplo las claves de `.env`, las dependencias y el código que genera Prisma. |
+
+Las imágenes de `public/media` y los PDF son recursos del proyecto. Los JSON de Figma y Jira guardan datos de planificación. Los archivos dentro de `.agents`, `.claude` y `.windsurf` son guías de herramientas, mientras que `skills-lock.json` registra esas guías instaladas.
 
 ## El recorrido del acceso
 
