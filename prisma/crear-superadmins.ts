@@ -9,6 +9,7 @@ type NuevoSuperAdmin = {
   password: string;
 };
 
+// Carga cuentas internas desde un archivo local. Si ya existen, conserva sus credenciales.
 try {
   const archivo = await readFile(".env.superadmins.json", "utf8");
   const cuentas: NuevoSuperAdmin[] = JSON.parse(archivo);

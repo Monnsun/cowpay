@@ -14,6 +14,7 @@ export function RestablecerPage({ token }: { token?: string }) {
   const [mensaje, setMensaje] = useState("");
   const [guardando, setGuardando] = useState(false);
 
+  // Better Auth valida el token y guarda la clave. Al terminar, se reemplaza la URL del enlace con el acceso.
   async function guardarContrasena(evento: SubmitEvent<HTMLFormElement>) {
     evento.preventDefault();
 

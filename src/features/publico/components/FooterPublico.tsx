@@ -1,3 +1,4 @@
+// Pie del sitio público con enlaces a secciones de portada y páginas de empresa y legales.
 import { Mail } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";

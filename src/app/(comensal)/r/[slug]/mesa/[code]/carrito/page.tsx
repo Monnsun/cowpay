@@ -1,3 +1,4 @@
+// Ruta del carrito. Pasa el restaurante y la mesa de la URL a la pantalla provisional del pedido.
 import { CarritoMesaPage } from "../../../../../../../features/comensal/pages/CarritoMesaPage";
 
 type PageProps = {

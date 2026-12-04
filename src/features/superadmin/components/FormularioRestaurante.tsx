@@ -7,6 +7,7 @@ type FormularioRestauranteProps = {
   restaurante?: { nombre: string; nit: string };
 };
 
+// La misma vista sirve para alta y edición. La ruta entrega la acción del servidor y los datos iniciales.
 export function FormularioRestaurante({ guardar, faltanCampos, restaurante }: FormularioRestauranteProps) {
   return (
     <form action={guardar} className={`${styles.tarjeta} ${styles.panel}`}>

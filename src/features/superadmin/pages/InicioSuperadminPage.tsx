@@ -14,6 +14,7 @@ const claseEstado = {
   "Revisión": styles.statusReview,
 };
 
+// El saludo usa la cuenta de la sesión. Los indicadores, alertas y actividad ilustran el futuro tablero.
 export function InicioSuperadminPage({ nombre }: { nombre: string }) {
   const fecha = formatoFecha.format(new Date());
 

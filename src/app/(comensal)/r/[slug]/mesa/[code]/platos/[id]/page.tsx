@@ -1,3 +1,4 @@
+// Ruta de detalle del plato. El ID del plato es el tercer parámetro de la URL, después del restaurante y la mesa.
 import { PlatoDetallePage } from "../../../../../../../../features/comensal/pages/PlatoDetallePage";
 
 type PageProps = {

@@ -1,5 +1,6 @@
 "use client";
 
+// Inicio de sesión real del comensal con Better Auth. Acepta correo o nombre de usuario y abre la cuenta cuando la API confirma el acceso.
 import { LockKeyhole, UserRound } from "lucide-react";
 import Link from "next/link";
 import { authComensalClient } from "../auth-client";
@@ -17,6 +18,7 @@ async function iniciarSesion(datos: FormData) {
 
   if (!identificador) return "Escribe tu correo electrónico o nombre de usuario.";
 
+  // La arroba decide qué operación de Better Auth recibe las credenciales.
   const { error } = identificador.includes("@")
     ? await authComensalClient.signIn.email({ email: identificador, password, rememberMe }, opciones)
     : await authComensalClient.signIn.username({ username: identificador, password, rememberMe }, opciones);

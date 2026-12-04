@@ -1,3 +1,4 @@
+// Vista provisional del recibo, protegida por la ruta. Solo muestra el identificador recibido.
 import styles from "../styles/ReciboDetallePage.module.css";
 
 type ComensalComensalRecibosIdPageProps = {

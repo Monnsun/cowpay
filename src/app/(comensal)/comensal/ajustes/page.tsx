@@ -1,3 +1,4 @@
+// Carga el nombre y el correo desde la sesión. Cuando Google está configurado, consulta las credenciales vinculadas a esa misma cuenta.
 import { headers } from "next/headers";
 import { AjustesPage } from "../../../../features/comensal/pages/AjustesPage";
 import { authComensal, requerirSesionComensal } from "../../../../server/auth/comensal";

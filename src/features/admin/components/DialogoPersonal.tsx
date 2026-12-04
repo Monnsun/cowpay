@@ -17,6 +17,7 @@ export function DialogoPersonal({
   const dialogo = useRef<HTMLDialogElement>(null);
   const idTitulo = useId();
 
+  // Tras una redirección, el servidor puede pedir que se abra el diálogo para mostrar un error del formulario.
   useEffect(() => {
     const actual = dialogo.current;
     if (abierto && actual && !actual.open) actual.showModal();

@@ -9,6 +9,7 @@ export async function prepararFotoPersonal(archivo: File) {
   const limite = LIMITE_FOTO_PERSONAL_KB * 1024;
   if (archivo.size <= limite) return archivo;
 
+  // El navegador comprime solo los archivos que exceden el límite, probando tamaños menores en WebP.
   const imagen = await createImageBitmap(archivo);
   try {
     const lienzo = document.createElement("canvas");

@@ -1,6 +1,7 @@
 import styles from "../styles/MesasPage.module.css";
 import Link from "next/link";
 
+// Las mesas 4 y 8 son enlaces de ejemplo para probar la navegación al detalle.
 export function MesasPage() {
   return (
     <main className={styles.page}>

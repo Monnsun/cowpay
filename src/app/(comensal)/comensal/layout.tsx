@@ -1,3 +1,4 @@
+// Marco de /comensal. Obtiene el nombre de la sesión y mantiene la búsqueda compartida mientras se navega dentro de la cuenta.
 import type { ReactNode } from "react";
 import { BusquedaComensal } from "../../../features/comensal/components/BusquedaComensal";
 import { NavCuentaComensal } from "../../../features/comensal/components/NavCuentaComensal";

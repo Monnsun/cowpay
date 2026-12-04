@@ -1,5 +1,6 @@
 import styles from "../styles/PerfilPage.module.css";
 
+// La vista provisional indica dónde se mostrará el perfil del negocio.
 export function PerfilPage() {
   return (
     <main className={styles.page}>

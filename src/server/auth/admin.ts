@@ -21,6 +21,7 @@ function buscarAdminActivo(id: string, inicioSesion: Date) {
   });
 }
 
+// Better Auth usa las tablas y la cookie de Admin. Superadmin da de alta estas cuentas.
 export const authAdmin = betterAuth({
   basePath: "/api/auth/admin",
   advanced: { cookiePrefix: "cowpay-admin" },
@@ -59,6 +60,7 @@ export const authAdmin = betterAuth({
   plugins: [nextCookies()],
 });
 
+// Además de validar la cookie, comprueba si se desactivó la cuenta o se revocó su sesión.
 export const requerirSesionAdmin = cache(async () => {
   const session = await authAdmin.api.getSession({ headers: await headers() });
 

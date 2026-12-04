@@ -1,3 +1,4 @@
+// Estado vacío de los favoritos de la cuenta privada. El guardado y la consulta de restaurantes siguen pendientes.
 import { Heart } from "lucide-react";
 import styles from "../styles/InicioComensalPage.module.css";
 

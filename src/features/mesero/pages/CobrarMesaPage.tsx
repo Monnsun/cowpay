@@ -4,6 +4,7 @@ type MeseroMeseroMesasIdCobrarPageProps = {
   id: string;
 };
 
+// Vista de muestra del cobro en efectivo. Solo muestra el identificador de la mesa.
 export function CobrarMesaPage({ id }: MeseroMeseroMesasIdCobrarPageProps) {
   return (
     <main className={styles.page}>

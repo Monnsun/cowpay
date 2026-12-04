@@ -9,6 +9,7 @@ export function CampoClavePersonal({
 }: {
   etiqueta: string; nombre: string; requerido?: boolean; placeholder?: string;
 }) {
+  // Cada instancia tiene su propio ID y alterna la visibilidad sin cambiar la contraseña escrita.
   const id = useId();
   const [visible, setVisible] = useState(false);
   return (

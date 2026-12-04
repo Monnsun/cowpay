@@ -1,5 +1,6 @@
 "use client";
 
+// Portada pública con contenido escrito en el archivo. Los planes, cifras, restaurantes destacados y testimonios se muestran sin consultar servicios.
 import { ArrowRight, ChevronDown, Search } from "lucide-react";
 import type { MouseEvent } from "react";
 import styles from "../styles/InicioPublicoPage.module.css";
@@ -9,6 +10,7 @@ import stylesPasos from "../components/styles/PasosParaUsarCowpay.module.css";
 export function InicioPublicoPage() {
   function verMas(evento: MouseEvent<HTMLButtonElement>) {
     const boton = evento.currentTarget;
+    // El contenido plegable debe quedar justo antes de «Ver más». El botón actualiza el texto y el estado accesible.
     const texto = boton.previousElementSibling;
     if (!(texto instanceof HTMLElement)) return;
 
@@ -433,6 +435,7 @@ export function InicioPublicoPage() {
           <p>Lo que más nos preguntan</p>
         </section>
 
+        {/* El nombre compartido agrupa las preguntas para que solo una quede abierta. */}
         <details className={styles.pregunta} name="preguntas-portada">
           <summary>
             ¿Necesito descargar una aplicación?

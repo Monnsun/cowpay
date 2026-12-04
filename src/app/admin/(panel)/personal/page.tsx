@@ -16,6 +16,7 @@ import {
 import { leerDatosPersonal, leerFotoPersonal } from "../../../../server/auth/datos-personal";
 import { accesosPersonal } from "../../../../server/auth/personal";
 
+// La redirección conserva la pestaña y puede reabrir el formulario que necesita correcciones.
 function urlPersonal(alta: string, vista: unknown, formulario?: "crear" | { editar: string }) {
   const query = new URLSearchParams({ alta });
   if (esCargoPersonal(vista)) query.set("cargo", vista);
@@ -24,6 +25,7 @@ function urlPersonal(alta: string, vista: unknown, formulario?: "crear" | { edit
   return `/admin/personal?${query}`;
 }
 
+// El alta recibe el formulario del navegador y toma el restaurante de la sesión. Better Auth crea la cuenta del cargo.
 async function crearPersonal(datos: FormData) {
   "use server";
 
@@ -83,6 +85,7 @@ export default async function Page({
   searchParams: Promise<{ alta?: string; cargo?: string; crear?: string; editar?: string }>;
 }) {
   const { user } = await requerirSesionAdmin();
+  // Las cuentas y solicitudes se cargan en el servidor para el restaurante de la sesión antes de pasar a la vista.
   const [cuentas, solicitudes, { alta, cargo, crear, editar }] = await Promise.all([
     listarPersonal(user.restauranteId),
     solicitudesDePersonal(user.restauranteId),
@@ -109,6 +112,7 @@ async function gestionarPersonal(datos: FormData) {
     redirect(urlPersonal("campos", vista));
   }
 
+  // Los servicios de gestión usan el cargo, la cuenta y el restaurante de la sesión para limitar las operaciones en Prisma.
   const cuenta = { cargo, id, restauranteId };
   let resultado = "error";
   let vistaFinal = vista;
@@ -141,6 +145,7 @@ async function gestionarPersonal(datos: FormData) {
           "Recupera tu cuenta de personal de CowPay",
           `Tu administrador aprobó el cambio de contraseña. Abre este enlace de un solo uso, válido por 30 minutos:\n${enlace}\n\nSi no pediste el cambio, puedes ignorar este correo.`,
         );
+        // Si el correo falla, se retira el enlace guardado para dejar la solicitud disponible para otro intento.
         if (estadoCorreo !== "enviado") await retirarEnlacePersonal(cuenta, envio.token);
         resultado = estadoCorreo === "enviado" ? "enviada" : estadoCorreo;
         break;
@@ -164,6 +169,7 @@ async function gestionarPersonal(datos: FormData) {
           resultado = "foto-invalida";
           break;
         }
+        // Una foto nueva reemplaza la anterior. null la elimina y undefined la conserva.
         const image = foto ?? (datos.has("quitarFoto") ? null : undefined);
         const cambio = await editarCuentaPersonal(cuenta, destino, { ...perfil, image }, clave || undefined);
         if (!cambio) {

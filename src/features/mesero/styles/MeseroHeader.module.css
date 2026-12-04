@@ -4,6 +4,7 @@
   --color-blanco: #ffffff;
 }
 
+/* El encabezado ocupa la barra lateral en escritorio y pasa a una fila en móvil. */
 .header {
   display: flex;
   flex-direction: column;

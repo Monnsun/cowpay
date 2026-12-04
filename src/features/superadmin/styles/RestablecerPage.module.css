@@ -92,6 +92,7 @@
   font: inherit;
 }
 
+/* El borde y el icono del campo reaccionan cuando el foco está dentro del contenedor. */
 .entrada:focus-within {
   border-color: var(--acento);
   outline: 2px solid var(--acento);

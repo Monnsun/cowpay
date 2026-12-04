@@ -8,6 +8,7 @@ type NuevoRestaurantePageProps = {
   faltanCampos: boolean;
 };
 
+// El formulario compartido usa la acción de alta que le entrega la ruta de restaurantes.
 export function NuevoRestaurantePage({
   crearRestaurante,
   faltanCampos,

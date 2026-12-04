@@ -40,6 +40,7 @@ type CuentasDelCargo = {
   deleteMany(args: { where: Filtro }): Promise<{ count: number }>;
 };
 
+// Cada cargo vive en una tabla. Los tipos de arriba describen las operaciones comunes.
 function cuentasDelCargo(db: Prisma.TransactionClient, cargo: CargoPersonal): CuentasDelCargo {
   switch (cargo) {
     case "MESERO": return db.mesero;
@@ -78,6 +79,7 @@ export async function administrarCuentaPersonal({ cargo, id, restauranteId }: Id
     const cuentas = cuentasDelCargo(tx, cargo);
     const where = { id, restauranteId };
     const updatedAt = new Date();
+    // Actualiza la cuenta del restaurante antes de tocar sesiones y solicitudes en la misma transacción.
     const cambio = await cuentas.updateMany({ where, data: { activo: operacion === "activar", updatedAt } });
     if (!cambio.count) return false;
     if (operacion === "activar") return true;
@@ -121,6 +123,7 @@ export async function editarCuentaPersonal(
     const cambiaCorreo = anterior.email !== datos.email;
     const revocar = cambiaCargo || cambiaCorreo || Boolean(password);
 
+    // Cambiar de cargo mueve la cuenta y su credencial entre tablas en la misma transacción.
     if (cambiaCargo) {
       const hash = password ?? (await credencialesDelCargo(tx, cargo).findFirst({
         where: { ...credencial, userId: id }, select: { password: true },
@@ -176,6 +179,7 @@ export async function solicitarClavePersonal(cargo: CargoPersonal, email: string
   });
 }
 
+// Solo el correo lleva el token original. La base busca y compara su hash.
 const hashToken = (token: string) => createHash("sha256").update(token).digest("hex");
 const formatoToken = /^[A-Za-z0-9_-]{43}$/;
 
@@ -190,6 +194,7 @@ export async function prepararEnlacePersonal({ cargo, id, restauranteId }: Ident
     const cuentas = cuentasDelCargo(tx, cargo);
     const bloqueo = await cuentas.updateMany({ where, data: { updatedAt: ahora } });
     if (!bloqueo.count) return null;
+    // Se genera un enlace solo cuando no hay otro pendiente de vencer.
     const asignacion = await tx.solicitudClavePersonal.updateMany({
       where: { cargo, cuentaId: id, restauranteId, OR: [{ venceEn: null }, { venceEn: { lte: ahora } }] },
       data: { tokenHash, venceEn },
@@ -201,6 +206,7 @@ export async function prepararEnlacePersonal({ cargo, id, restauranteId }: Ident
 }
 
 export function retirarEnlacePersonal({ cargo, id, restauranteId }: Identidad, token: string) {
+  // Si falla el envío, libera únicamente el enlace de ese intento para que el Admin pueda reintentar.
   return prisma.solicitudClavePersonal.updateMany({
     where: { cargo, cuentaId: id, restauranteId, tokenHash: hashToken(token) },
     data: { tokenHash: null, venceEn: null },

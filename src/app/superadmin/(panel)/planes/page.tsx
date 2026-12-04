@@ -1,5 +1,6 @@
 import { SeccionSuperadminPage } from "../../../../features/superadmin/pages/SeccionSuperadminPage";
 
+// Esta sección reserva el acceso para gestionar los planes ofrecidos a los restaurantes.
 export default function Page() {
   return (
     <SeccionSuperadminPage

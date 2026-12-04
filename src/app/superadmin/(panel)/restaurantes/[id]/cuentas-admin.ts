@@ -8,6 +8,7 @@ import { leerDatosPersonal } from "../../../../../server/auth/datos-personal";
 import { requerirSesionSuperadmin } from "../../../../../server/auth/superadmin";
 import { prisma } from "../../../../../server/db/prisma";
 
+// Cada acción vuelve a la sección de administradores con el resultado y, al editar, puede reabrir la cuenta.
 function volver(restauranteId: string, resultado: string, editarId?: string): never {
   const ruta = `/superadmin/restaurantes/${restauranteId}`;
   const params = new URLSearchParams({ admin: resultado });
@@ -16,6 +17,7 @@ function volver(restauranteId: string, resultado: string, editarId?: string): ne
   redirect(`${ruta}?${params}#administradores`);
 }
 
+// Se borran las sesiones guardadas y se registra cuándo se revocaron.
 function revocarSesiones(ahora: Date) {
   return { sesionesRevocadasEn: ahora, sessions: { deleteMany: {} } };
 }
@@ -82,6 +84,7 @@ export async function editarAdmin(restauranteId: string, id: string, datos: Form
   volver(restauranteId, "editado");
 }
 
+// La escritura exige que la cuenta pertenezca al restaurante de la ficha. Al desactivarla se revocan sus sesiones.
 export async function cambiarEstadoAdmin(restauranteId: string, id: string, activo: boolean) {
   await requerirSesionSuperadmin();
 

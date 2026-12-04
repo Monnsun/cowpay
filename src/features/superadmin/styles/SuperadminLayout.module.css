@@ -1,3 +1,4 @@
+/* La cuadrícula reserva el ancho de la barra lateral y deja que el contenido se reduzca cuando falta espacio. */
 .shell {
   display: grid;
   grid-template-columns: 248px minmax(0, 1fr);

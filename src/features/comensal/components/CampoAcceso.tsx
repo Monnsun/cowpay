@@ -1,5 +1,6 @@
 "use client";
 
+// Campo obligatorio de los formularios de acceso. Puede revelar la contraseña y enlaza el error del campo para los lectores de pantalla.
 import { Eye, EyeOff } from "lucide-react";
 import { useState, type ComponentPropsWithoutRef, type ReactNode } from "react";
 import styles from "../styles/EntrarPage.module.css";
@@ -15,6 +16,7 @@ type CampoAccesoProps = ComponentPropsWithoutRef<"input"> & {
 export function CampoAcceso({ etiqueta, icono, puedeMostrarClave, type, ...input }: CampoAccesoProps) {
   const [claveVisible, setClaveVisible] = useState(false);
   const error = useErrorCampo(input.id);
+  // Conserva la ayuda original del campo y añade el identificador del error cuando aparece.
   const descripcion = [input["aria-describedby"], error && `${input.id}-error`].filter(Boolean).join(" ");
 
   return (

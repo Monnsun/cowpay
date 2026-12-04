@@ -1,3 +1,4 @@
+// Presentación pública del proyecto formativo, sus autores y sus principios. El contenido y las imágenes son estáticos.
 
    import styles from "../styles/NosotrosPage.module.css";
 

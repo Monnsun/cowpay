@@ -1,3 +1,4 @@
+// Muestra los datos reales del perfil recibidos de la ruta. Cuando Google está disponible, indica si ya se vinculó u ofrece vincularlo.
 import { UserRound } from "lucide-react";
 import { BotonCerrarSesion } from "../components/BotonCerrarSesion";
 import { BotonGoogle } from "../components/BotonGoogle";

@@ -1,5 +1,6 @@
 "use client";
 
+// Comparte la validación, el estado de envío y los avisos de los formularios de acceso. Cada pantalla aporta su operación en alEnviar.
 import { CircleAlert, LoaderCircle } from "lucide-react";
 import { createContext, useContext, useState, type ReactNode, type SubmitEvent } from "react";
 import styles from "../styles/EntrarPage.module.css";
@@ -65,6 +66,7 @@ export function FormularioAcceso({
     if (enviando) return;
 
     const formulario = evento.currentTarget;
+    // Con noValidate podemos usar los mensajes propios y enfocar el primer campo inválido.
     const campoInvalido = formulario.querySelector<HTMLInputElement>("input:invalid");
     if (campoInvalido) {
       marcarCampo(campoInvalido, mensajeCampoInvalido(campoInvalido));
@@ -88,6 +90,7 @@ export function FormularioAcceso({
     setEnviando(true);
 
     try {
+      // Cada operación devuelve null si tuvo éxito o un texto para mostrar si falló.
       const errorEnvio = await alEnviar(datos);
       setError(errorEnvio !== null);
       setMensaje(errorEnvio ?? "");

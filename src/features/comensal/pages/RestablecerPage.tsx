@@ -1,5 +1,6 @@
 "use client";
 
+// Cambia la contraseña real con el token de recuperación. Distingue entre formulario disponible, enlace ausente y cambio confirmado.
 import { LockKeyhole } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -21,6 +22,7 @@ export function RestablecerPage({ token }: { token?: string }) {
       { signal: AbortSignal.timeout(25_000) },
     );
 
+    // El servidor comprueba la validez del token al guardar la nueva contraseña.
     if (error?.code === "INVALID_TOKEN") {
       return "Este enlace venció o ya se usó. Solicita otro enlace para continuar.";
     }

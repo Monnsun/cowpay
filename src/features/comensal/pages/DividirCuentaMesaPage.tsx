@@ -1,3 +1,4 @@
+// Pantalla provisional del reparto de la cuenta. Recibe la mesa de la URL y todavía no calcula importes.
 import styles from "../styles/DividirCuentaMesaPage.module.css";
 
 type ComensalRSlugMesaCodeDividirPageProps = {

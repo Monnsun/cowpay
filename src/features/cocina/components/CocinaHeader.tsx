@@ -42,6 +42,7 @@ export function CocinaHeader({
 
       <div className={styles.estado}>
         <span className={styles.conectado}>Conectado</span>
+        {/* El horario y turno son de ejemplo. La cuenta y el restaurante vienen de la sesión. */}
         <div className={styles.hora}>
           <p>{turnoEjemplo.hora}</p>
           <p>{turnoEjemplo.nombre}</p>

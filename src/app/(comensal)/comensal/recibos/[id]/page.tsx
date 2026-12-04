@@ -1,3 +1,4 @@
+// Ruta privada de detalle de recibo. La pantalla provisional muestra el identificador de la URL.
 import { ReciboDetallePage } from "../../../../../features/comensal/pages/ReciboDetallePage";
 import { requerirSesionComensal } from "../../../../../server/auth/comensal";
 

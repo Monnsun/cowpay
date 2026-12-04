@@ -28,6 +28,7 @@ async function obtenerAdministradores(restauranteId: string) {
     if (!(error instanceof Prisma.PrismaClientKnownRequestError) || error.code !== "P2022") {
       throw error;
     }
+    // Si faltan columnas de la migración, la ficha todavía puede mostrar las cuentas en modo de consulta.
     const cuentas = await prisma.admin.findMany({ ...consulta, select: datos });
     return { cuentas: cuentas.map((cuenta) => ({ ...cuenta, activo: null })), gestionDisponible: false };
   }
@@ -50,6 +51,7 @@ export default async function Page({ params, searchParams }: PageProps) {
   const [administradores, { error, resultado, admin, editarAdmin: editarAdminId }] =
     await Promise.all([obtenerAdministradores(id), searchParams]);
 
+  // Las acciones de los formularios quedan asociadas al ID del restaurante que el servidor encontró en Prisma.
   return (
     <RestauranteDetallePage
       restaurante={restaurante}

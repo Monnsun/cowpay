@@ -80,6 +80,7 @@ export function InicioCocinaPage() {
   }
 
   // Contadores: pedidos sin entregar y los que pasaron el tiempo límite.
+  // Los pedidos listos quedan en el tablero, pero ya no cuentan como activos ni atrasados.
   const activos = pedidos.filter((p) => p.estado !== "listo");
   const pasados = activos.filter((p) => p.minutos >= MINUTOS_LIMITE);
 

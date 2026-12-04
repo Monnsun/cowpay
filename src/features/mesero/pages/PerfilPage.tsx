@@ -1,5 +1,6 @@
 import styles from "../styles/PerfilPage.module.css";
 
+// Pantalla en construcción para los datos del mesero. La solicitud de clave está en /mesero/recuperar.
 export function PerfilPage() {
   return (
     <main className={styles.page}>

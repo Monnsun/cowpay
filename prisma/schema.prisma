@@ -23,12 +23,14 @@ enum CargoPersonal {
   CAJA
 }
 
+// La cuenta se identifica por cargo e ID porque cada cargo tiene su propia tabla.
 model SolicitudClavePersonal {
   cargo         CargoPersonal
   cuentaId      String
   restauranteId String
   restaurante   Restaurante @relation(fields: [restauranteId], references: [id], onDelete: Cascade)
   solicitadaEn  DateTime @default(now())
+  // La base conserva el hash del enlace. El token original solo se entrega por correo.
   tokenHash     String? @unique
   venceEn       DateTime?
 
@@ -194,6 +196,7 @@ model VerificacionSuperAdmin {
   @@index([identifier])
 }
 
+// Desde aquí se repite la estructura de credenciales, sesiones y verificaciones por rol.
 model CredencialAdmin {
   id                    String   @id
   accountId             String   @unique

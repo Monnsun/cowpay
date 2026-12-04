@@ -4,6 +4,7 @@ type MeseroMeseroMesasIdCuentaPageProps = {
   id: string;
 };
 
+// Vista de muestra para consultar y dividir la cuenta de la mesa.
 export function CuentaMesaPage({ id }: MeseroMeseroMesasIdCuentaPageProps) {
   return (
     <main className={styles.page}>

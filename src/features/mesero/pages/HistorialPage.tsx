@@ -1,5 +1,6 @@
 import styles from "../styles/HistorialPage.module.css";
 
+// Pantalla en construcción. Aquí se consultará el historial de servicio.
 export function HistorialPage() {
   return (
     <main className={styles.page}>

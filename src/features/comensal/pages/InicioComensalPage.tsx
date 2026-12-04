@@ -1,3 +1,4 @@
+// Inicio de la cuenta. Personaliza el saludo con la sesión y muestra restaurantes, última visita y favoritos de ejemplo.
 import { ArrowRight, Camera, ChevronDown, Heart } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";

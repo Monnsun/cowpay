@@ -42,6 +42,7 @@ export function SuperadminNav({ nombre, correo, cerrarSesion }: SuperadminNavPro
     <nav className={styles.nav} aria-label="Navegación de Superadmin de CowPay">
       <div className={styles.links}>
         {enlaces.map(({ href, label, icon: Icon }) => {
+          // La opción sigue activa en sus subrutas. El tablero general requiere una coincidencia exacta.
           const activo =
             href === "/superadmin"
               ? pathname === href

@@ -1,5 +1,6 @@
 "use client";
 
+// Alta real de la cuenta del comensal con Better Auth. También permite empezar el registro con Google si está configurado.
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { useRef, useState, type Ref } from "react";
@@ -43,6 +44,7 @@ async function crearCuenta(datos: FormData) {
       ? "No se pudo crear la cuenta. Revisa los datos e inténtalo de nuevo."
       : null;
   } catch (error) {
+    // Si se agota el tiempo de espera, la cuenta pudo quedar creada aunque la respuesta no llegara.
     if (!limite.aborted) throw error;
     return "No pudimos confirmar si se creó la cuenta. Intenta iniciar sesión antes de volver a registrarte.";
   }
@@ -77,6 +79,7 @@ export function RegistroPage({ googleHabilitado, errorGoogle }: { googleHabilita
   const [cuentaCreada, setCuentaCreada] = useState(false);
   const terminos = useRef<HTMLInputElement>(null);
 
+  // El botón de Google queda fuera del formulario y comprueba los términos antes de redirigir.
   function validarTerminosGoogle() {
     if (terminos.current?.checked) return;
     terminos.current?.focus();

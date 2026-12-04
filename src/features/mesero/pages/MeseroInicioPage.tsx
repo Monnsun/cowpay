@@ -1,6 +1,7 @@
 import Link from "next/link";
 import styles from "../styles/MeseroInicioPage.module.css";
 
+// La gráfica semanal y los contadores del salón usan datos fijos de ejemplo.
 const clientesUltimosDias = [
   { dia: "Lun", cantidad: 15 },
   { dia: "Mar", cantidad: 12 },
@@ -46,6 +47,7 @@ export function MeseroInicioPage() {
           <span className={styles.totalSemanal}>Total semanal: $1.3M</span>
         </div>
 
+        {/* Las alturas usan una escala de 50 clientes y cada etiqueta conserva el valor exacto. */}
         <div className={styles.graficoSemanal}>
           {clientesUltimosDias.map(({ dia, cantidad }) => (
             <div className={styles.diaGrafico} key={dia}>

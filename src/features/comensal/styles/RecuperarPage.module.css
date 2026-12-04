@@ -1,3 +1,4 @@
+/* Tarjeta compartida por recuperación y restablecimiento. En móvil muestra la presentación encima y oculta el logo repetido. */
 .page {
   display: grid;
   min-height: 100svh;

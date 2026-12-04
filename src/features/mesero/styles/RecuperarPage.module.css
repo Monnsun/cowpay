@@ -1,3 +1,4 @@
+/* Centra la tarjeta que comparten la solicitud de recuperación y el restablecimiento de la clave. */
 .page {
   display: flex;
   align-items: center;
@@ -78,6 +79,7 @@ input.formularios::placeholder {
   color: #4b625b;
 }
 
+/* Los campos de nueva contraseña no llevan icono y usan el mismo espacio a ambos lados. */
 .contenedorFormulario input[type="password"] { padding-inline: 12px; }
 .contenedorFormulario + label { margin-top: 14px; }
 .errorRestablecer { margin: 0 0 12px; color: #a02424; }

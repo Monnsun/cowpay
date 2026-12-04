@@ -1,3 +1,4 @@
+/* El acceso usa dos columnas en pantallas amplias y oculta la foto en pantallas pequeñas o estrechas. */
 .pagina {
   --acento: #c2410c;
   --acento-suave: #fff7ed;

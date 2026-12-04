@@ -5,6 +5,7 @@ export async function enviarCorreoDeClave(email: string, subject: string, text: 
   const usuario = process.env.GMAIL_SMTP_USER?.trim();
   const clave = process.env.GMAIL_SMTP_APP_PASSWORD?.replace(/\s/g, "");
 
+  // Si alguien configura Gmail a medias, devuelve un error explícito de configuración.
   if (usuario || clave) {
     if (!usuario || !clave) return "correo-config";
     return enviarPorGmail(usuario, clave, email, subject, text);
@@ -24,6 +25,7 @@ async function enviarPorGmail(usuario: string, clave: string, email: string, sub
       greetingTimeout: 10_000,
       socketTimeout: 15_000,
     });
+    // La aceptación por el servidor SMTP no confirma que el mensaje llegó a la bandeja de entrada.
     const envio = await transporte.sendMail({
       from: { name: "CowPay", address: usuario },
       to: email,
@@ -110,6 +112,7 @@ export async function enviarCorreoRestablecimiento({
   const email = user.email;
   if (!email) return;
 
+  // Envía el correo después de responder para que la respuesta pública no dependa del envío.
   after(async () => {
     const resultado = await enviarCorreoDeClave(email, "Restablecer contraseña de CowPay",
       `Abre este enlace para elegir una contraseña nueva:\n${url}\n\nSi no pediste este cambio, puedes ignorar el correo.`);

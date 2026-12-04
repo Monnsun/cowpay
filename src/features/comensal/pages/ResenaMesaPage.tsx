@@ -1,3 +1,4 @@
+// Pantalla provisional de reseña de demostración después del consumo. Solo muestra el restaurante y la mesa.
 import styles from "../styles/ResenaMesaPage.module.css";
 
 type ComensalRSlugMesaCodeResenaPageProps = {

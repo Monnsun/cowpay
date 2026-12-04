@@ -55,6 +55,7 @@ const vistas = {
 } as const;
 const ordenCargos = ["COCINA", "MESERO", "CAJA"] as const;
 
+// Los formularios envían la operación y la cuenta a la misma acción del servidor, que comprueba el restaurante de la sesión.
 function AccionCuenta({
   cuenta, operacion, accion, vista, children, className,
 }: {
@@ -174,7 +175,9 @@ export function PersonalPage({
   const mensaje = resultado && Object.hasOwn(mensajes, resultado) ? mensajes[resultado as keyof typeof mensajes] : null;
   const error = resultado && (resultado.startsWith("correo-") ||
     ["error", "campos", "foto-invalida", "clave-sin-correo", "clave-invalida", "no-disponible"].includes(resultado));
+  // El cargo forma parte de la identidad porque las cuentas de cada cargo tienen su propio modelo.
   const porId = new Map(cuentas.map((cuenta) => [`${cuenta.cargo}:${cuenta.id}`, cuenta]));
+  // La bandeja agrupa solicitudes de todos los cargos y solo muestra las de cuentas activas.
   const solicitudesVisibles = solicitudes.flatMap((solicitud) => {
     const cuenta = porId.get(`${solicitud.cargo}:${solicitud.cuentaId}`);
     return cuenta?.activo ? [{ solicitud, cuenta }] : [];

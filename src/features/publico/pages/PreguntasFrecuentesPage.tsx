@@ -1,3 +1,4 @@
+// Pantalla provisional del listado completo. La portada ya muestra un conjunto de preguntas desplegables.
 import styles from "../styles/PreguntasFrecuentesPage.module.css";
 
 export function PreguntasFrecuentesPage() {

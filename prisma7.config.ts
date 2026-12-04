@@ -11,6 +11,7 @@ export default defineConfig({
   // Esta direccion la usan los comandos de Prisma. Prefiere la conexion directa y usa DATABASE_URL como alternativa.
   datasource: {
     url: process.env.DIRECT_URL ?? process.env.DATABASE_URL,
+    // Base temporal que Prisma puede usar al preparar migraciones en desarrollo.
     shadowDatabaseUrl: process.env["SHADOW_DATABASE_URL"],
   },
 });

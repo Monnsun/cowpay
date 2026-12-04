@@ -1,3 +1,4 @@
+// Encabezado sencillo del recorrido de mesa. Usa los enlaces de prueba de ComensalNav.
 import { ComensalNav } from "./ComensalNav";
 import styles from "../styles/ComensalHeader.module.css";
 

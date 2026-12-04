@@ -1,3 +1,4 @@
+// Ruta de la ficha pública. Pasa a la pantalla el slug, el identificador legible del restaurante en la URL.
 import { RestaurantePage } from "../../../../features/publico/pages/RestaurantePage";
 
 type PageProps = {

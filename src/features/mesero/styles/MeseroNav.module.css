@@ -126,6 +126,7 @@
     line-height: 1;
   }
 
+  /* En móvil, los enlaces se abren sobre toda la pantalla y tienen su propio desplazamiento. */
   .enlaces {
     position: fixed;
     z-index: 1000;
@@ -150,6 +151,7 @@
     pointer-events: none;
   }
 
+  /* El menú móvil vuelve a ser visible y recibe clics cuando React añade esta clase. */
   .enlacesAbiertos {
     opacity: 1;
     visibility: visible;

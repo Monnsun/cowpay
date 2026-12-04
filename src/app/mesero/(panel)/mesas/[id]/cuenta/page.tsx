@@ -4,6 +4,7 @@ type PageProps = {
   params: Promise<{ id: string }>;
 };
 
+// La pantalla recibe el identificador de la mesa que figura en la URL.
 export default async function Page({ params }: PageProps) {
   const { id } = await params;
   return <CuentaMesaPage id={id} />;

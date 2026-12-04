@@ -1,3 +1,4 @@
+/* Estilos de la portada pública. La primera sección ajusta su altura al encabezado y las demás cambian de distribución según el ancho. */
 
 
 .inicio > section[id] {

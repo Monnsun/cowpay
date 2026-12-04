@@ -4,6 +4,7 @@ type MesaDetallePage = {
   mesaId: string;
 };
 
+// Muestra el identificador de la ruta mientras se integra la consulta de la mesa.
 export function MesaDetallePage({ mesaId }: MesaDetallePage) {
   return (
     <main>

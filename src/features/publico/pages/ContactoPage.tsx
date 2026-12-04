@@ -1,3 +1,4 @@
+// Pantalla provisional de contacto. Actualmente solo muestra contenido de ejemplo.
 import styles from "../styles/ContactoPage.module.css";
 
 export function ContactoPage() {

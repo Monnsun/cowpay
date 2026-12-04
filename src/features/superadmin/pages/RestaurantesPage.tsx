@@ -11,6 +11,7 @@ type RestaurantesPageProps = {
 
 const ruta = "/superadmin/restaurantes";
 
+// El formulario GET vuelve a la ruta con los filtros. Allí se consulta Prisma y se pasan los resultados a esta vista.
 export function RestaurantesPage({ restaurantes, busqueda, estado }: RestaurantesPageProps) {
   const hayFiltros = Boolean(busqueda || estado);
 

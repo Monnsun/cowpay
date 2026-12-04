@@ -1,3 +1,4 @@
+// Ruta del resultado de pago de demostración para el restaurante y la mesa de la URL.
 import { ConfirmacionPagoMesaPage } from "../../../../../../../features/comensal/pages/ConfirmacionPagoMesaPage";
 
 type PageProps = {

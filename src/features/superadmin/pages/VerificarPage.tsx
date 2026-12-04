@@ -1,5 +1,6 @@
 import styles from "../styles/VerificarPage.module.css";
 
+// Vista provisional del paso de verificación de superadmin.
 export function VerificarPage() {
   return (
     <main className={styles.page}>

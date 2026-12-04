@@ -5,11 +5,13 @@ import { BotonSolicitudClave, ErrorSolicitudClave } from "./ControlesSolicitudCl
 import { cargosPersonal, type CargoPersonal } from "./cargos";
 import styles from "../mesero/styles/RecuperarPage.module.css";
 
+// El formulario pasa el cargo a la acción del servidor para dirigir la solicitud al administrador correspondiente.
 export function FormularioRecuperacion({ cargo, enviada, error }: { cargo: CargoPersonal; enviada: boolean; error?: string }) {
   return (
     <main className={styles.page}>
       <form className={styles.contenedor} action={enviarSolicitudPersonal.bind(null, cargo)}>
         <h1 className={styles.formularios}>Solicitar cambio de contraseña</h1>
+        {/* La confirmación es la misma con y sin una cuenta activa para mantener privado ese dato. */}
         {enviada ? (
           <p className={styles.formularios} role="status">Si tu correo corresponde a una cuenta activa, el administrador de tu restaurante recibirá la solicitud.</p>
         ) : (

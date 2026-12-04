@@ -8,6 +8,7 @@ import { cache } from "react";
 import { enviarCorreoRestablecimiento } from "./correo-restablecimiento";
 import { duracionSesionCowPay, vencimientoAlCrearSesion } from "./duracion-sesion";
 
+// Este acceso usa credenciales y sesiones propias para administrar la plataforma completa.
 export const authSuperAdmin = betterAuth({
   basePath: "/api/auth/superadmin",
   advanced: { cookiePrefix: "cowpay-superadmin" },

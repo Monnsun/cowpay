@@ -10,6 +10,7 @@ export default async function Page({ searchParams }: {
   const { q, estado: filtro } = await searchParams;
   const busqueda = typeof q === "string" ? q.trim().slice(0, 120) : "";
   const estado = filtro === "ACTIVO" || filtro === "INACTIVO" ? filtro : undefined;
+  // Se escapan los comodines de LIKE para que la búsqueda por nombre o NIT trate esos caracteres como texto literal.
   const texto = busqueda.replace(/[\\%_]/g, "\\$&");
   const restaurantes = await prisma.restaurante.findMany({
     where: {

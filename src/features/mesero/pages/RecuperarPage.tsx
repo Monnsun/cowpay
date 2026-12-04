@@ -2,6 +2,7 @@ import styles from "../styles/RecuperarPage.module.css";
 import Link from "next/link";
 import { Mail } from "lucide-react";
 
+// Maqueta del formulario. La ruta activa usa FormularioRecuperacion y su acción del servidor.
 export function RecuperarPage() {
   return (
     <main className={styles.page}>

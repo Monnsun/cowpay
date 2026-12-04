@@ -3,6 +3,7 @@
 import { useFormStatus } from "react-dom";
 import styles from "./ControlesSolicitudClave.module.css";
 
+// Traduce los códigos de error del servidor a mensajes del formulario.
 export function ErrorSolicitudClave({ error }: { error?: string }) {
   if (error === "correo") {
     return <p className={styles.error} id="error-recuperacion" role="alert">Escribe un correo electrónico válido.</p>;
@@ -13,6 +14,7 @@ export function ErrorSolicitudClave({ error }: { error?: string }) {
   return null;
 }
 
+// Lee el estado del formulario padre y evita otro envío mientras espera respuesta.
 export function BotonSolicitudClave({ className }: { className: string }) {
   const { pending } = useFormStatus();
 

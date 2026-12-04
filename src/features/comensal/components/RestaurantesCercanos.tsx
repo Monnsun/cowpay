@@ -1,5 +1,6 @@
 "use client";
 
+// Filtra en el navegador el catálogo de ejemplo por restaurante, cocina o plato. Las distancias ya vienen en los datos.
 import { ArrowRight, MapPin, Star } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -9,6 +10,7 @@ import { useBusquedaComensal } from "./BusquedaComensal";
 import styles from "../styles/InicioComensalPage.module.css";
 
 function normalizar(texto: string) {
+  // La búsqueda ignora las mayúsculas, los espacios de los extremos y acentos como el de «clásica».
   return texto.trim().toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "");
 }
 
@@ -19,6 +21,7 @@ export function RestaurantesCercanos() {
   const resultados = restaurantesDemo.filter(({ nombre, cocina, plato }) =>
     normalizar(`${nombre} ${cocina} ${plato}`).includes(texto),
   );
+  // La lista móvil parte de tres tarjetas; al buscar se muestran todas las coincidencias.
   const clasesLista = !texto && !mostrarTodos
     ? `${styles.restaurantes} ${styles.listaReducida}`
     : styles.restaurantes;

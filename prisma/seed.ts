@@ -2,6 +2,7 @@ import "dotenv/config";
 import { authSuperAdmin } from "../src/server/auth/superadmin";
 import { prisma } from "../src/server/db/prisma";
 
+// Crea la primera cuenta interna con Better Auth, que se encarga de guardar la clave como hash.
 try {
   const email = process.env.SUPERADMIN_EMAIL;
   const password = process.env.SUPERADMIN_PASSWORD;

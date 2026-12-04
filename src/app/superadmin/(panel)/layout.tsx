@@ -7,6 +7,7 @@ export const metadata = { robots: { index: false, follow: false } };
 
 type LayoutProps = { children: ReactNode };
 
+// El grupo (panel) exige una sesión de superadmin y comparte la navegación entre las vistas privadas.
 export default async function Layout({ children }: LayoutProps) {
   const { user } = await requerirSesionSuperadmin();
   return (

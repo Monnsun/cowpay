@@ -1,3 +1,4 @@
+// Ficha provisional de un plato. Muestra su identificador junto al restaurante y la mesa, todos recibidos de la URL.
 import styles from "../styles/PlatoDetallePage.module.css";
 
 type ComensalRSlugMesaCodePlatosIdPageProps = {

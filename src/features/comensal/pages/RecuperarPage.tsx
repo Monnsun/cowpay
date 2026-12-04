@@ -1,5 +1,6 @@
 "use client";
 
+// Solicita a Better Auth un enlace para cambiar la contraseña. Después muestra la misma confirmación para cualquier correo aceptado.
 import { Mail } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -13,6 +14,7 @@ import recuperar from "../styles/RecuperarPage.module.css";
 
 async function solicitarEnlace(datos: FormData) {
   const email = String(datos.get("email") ?? "").trim().toLowerCase();
+  // El enlace de retorno se construye con el origen de la página que abrió el usuario.
   const { error } = await authComensalClient.requestPasswordReset(
     { email, redirectTo: new URL("/restablecer", window.location.origin).href },
     { signal: AbortSignal.timeout(25_000) },

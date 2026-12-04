@@ -1,3 +1,4 @@
+// Pantalla reservada para la política de cookies. El contenido publicado aquí es provisional.
 import styles from "../styles/LegalCookiesPage.module.css";
 
 export function LegalCookiesPage() {
