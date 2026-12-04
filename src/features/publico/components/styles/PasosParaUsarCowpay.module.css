@@ -1,77 +1,122 @@
 /* Organiza los pasos de la portada en tres columnas y los apila cuando el ancho disponible se reduce. */
 /* InicioPublicoPage usa esta clase para repartir las tres tarjetas en partes iguales. El máximo limita el ancho total del grupo. */
 .pasos {
+  /* Organiza los hijos en una cuadrícula. */
   display: grid;
+  /* Crea 3 columnas iguales, que se reparten el espacio disponible. */
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* Deja 10px entre los elementos, sin añadir espacio a los bordes. */
   gap: 10px;
+  /* Pone un máximo de clamp(960px, 72vw, 1200px) (mínimo, valor adaptable y máximo) al ancho. */
   max-width: clamp(960px, 72vw, 1200px);
+  /* Quita el margen vertical y centra horizontalmente cuando sobra ancho. */
   margin: 0 auto;
+  /* Alinea el texto a la izquierda. */
   text-align: left;
+  /* Prueba estas fuentes en orden: Arial, Helvetica, sans-serif. */
   font-family: Arial, Helvetica, sans-serif ;
 
 }
 
 /* El alto mínimo da un tamaño parejo a las tarjetas en escritorio. En móvil cada una se ajusta al texto que contiene. */
 .paso {
+  /* Pone un mínimo de 174px al alto. */
   min-height: 174px;
+  /* Relleno interior en los cuatro lados: 20px. */
   padding: 20px;
+  /* Pinta el fondo con #fff. */
   background: #fff;
+  /* Dibuja un borde alrededor de 1px con línea continua. El color es #e5e7eb. */
   border: 1px solid #e5e7eb;
+  /* Redondea las esquinas con 16px. */
   border-radius: 16px;
 }
 
 /* Flex alinea el número junto al título. El número conserva su círculo de 28 px aunque el título necesite más de una línea. */
 .pasoTitulo {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Deja 12px entre los elementos, sin añadir espacio a los bordes. */
   gap: 12px;
+  /* Margen exterior abajo: 34px. */
   margin-bottom: 34px;
+  /* Da al texto un tamaño de 16px. */
   font-size: 16px;
 }
 
+/* Selecciona h3 dentro del elemento que viene antes en el selector. */
 .pasoTitulo h3 {
+  /* Quita el margen exterior de los cuatro lados. */
   margin: 0;
+  /* Da al texto un tamaño de el mismo valor que su contenedor. */
   font-size: inherit;
 }
 
 
 
+/* Aplica este bloque al elemento que lleva la clase numero. */
 .numero {
+  /* Organiza los hijos en una cuadrícula. */
   display: grid;
+  /* Centra los hijos en horizontal y vertical. */
   place-items: center;
+  /* Conserva el tamaño del elemento cuando falta espacio en Flexbox. */
   flex-shrink: 0;
+  /* Fija el ancho en 28px. */
   width: 28px;
+  /* Fija el alto en 28px. */
   height: 28px;
+  /* Redondea el contorno al 50% para formar un círculo si la caja es cuadrada. */
   border-radius: 50%;
+  /* Pinta el fondo con #eef8ee. */
   background: #eef8ee;
+  /* Usa #111827 para el texto y los íconos que hereden ese color. */
   color: #111827;
+  /* Da al texto un tamaño de 12px. */
   font-size: 12px;
+  /* Pone el texto en negrita. */
   font-weight: 700;
 }
 
+/* Selecciona p dentro del elemento que viene antes en el selector. */
 .paso p {
+  /* Quita el margen exterior de los cuatro lados. */
   margin: 0;
+  /* Usa #6b7280 para el texto y los íconos que hereden ese color. */
   color: #6b7280;
+  /* Da al texto un tamaño de 17px. */
   font-size: 17px;
+  /* Fija la altura de cada renglón en 1.5 veces el tamaño de la letra. */
   line-height: 1.5;
 }
 
 /* Con 700 px o menos, la cuadrícula pasa a una columna. Se quita la altura mínima y se reduce el relleno de la tarjeta. */
 @media (max-width: 700px) {
+  /* Aplica este bloque al elemento que lleva la clase pasos. */
   .pasos {
+    /* Crea una sola columna que ocupa el espacio libre y puede encogerse hasta cero. */
     grid-template-columns: minmax(0, 1fr);
   }
 
+  /* Aplica este bloque al elemento que lleva la clase paso. */
   .paso {
+    /* Permite que la altura se reduzca hasta cero si falta espacio. */
     min-height: 0;
+    /* Relleno interior en los cuatro lados: 16px. */
     padding: 16px;
   }
 
+  /* Aplica este bloque al elemento que lleva la clase pasoTitulo. */
   .pasoTitulo {
+    /* Margen exterior abajo: 12px. */
     margin-bottom: 12px;
   }
 
+  /* Selecciona p dentro del elemento que viene antes en el selector. */
   .paso p {
+    /* Da al texto un tamaño de 16px. */
     font-size: 16px;
   }
 }

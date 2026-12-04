@@ -2,151 +2,238 @@
    que la única columna se reduzca sin tomar el ancho mínimo del contenido. */
 .formulario,
 .campo {
+  /* Organiza los hijos en una cuadrícula. */
   display: grid;
+  /* Crea una sola columna que ocupa el espacio libre y puede encogerse hasta cero. */
   grid-template-columns: minmax(0, 1fr);
 }
 
 /* Separa los campos y el botón. El gap interno de .campo separa etiqueta y entrada. */
 .formulario {
+  /* Deja 16px entre los elementos, sin añadir espacio a los bordes. */
   gap: 16px;
 }
 
+/* Aplica este bloque al elemento que lleva la clase campo. */
 .campo {
+  /* Permite que el ancho se reduzca hasta cero si falta espacio. */
   min-width: 0;
+  /* Deja 7px entre los elementos, sin añadir espacio a los bordes. */
   gap: 7px;
 }
 
 /* El espacio en el selector apunta a cualquier label dentro de .campo. */
 .campo label {
+  /* Da al texto un tamaño de 0.875rem. */
   font-size: 0.875rem;
+  /* Ajusta el grosor del texto a 600 dentro de los pesos disponibles de la fuente. */
   font-weight: 600;
 }
 
 /* composes añade el estilo base del campo compartido. Flex coloca ícono,
    input y botón del ojo en una misma fila y los centra en vertical. */
 .entrada {
+  /* Suma a esta clase los estilos de campo que vienen del módulo CSS indicado. */
   composes: campo from "../../features/personal/CampoConIcono.module.css";
+  /* Variable reutilizable con var(...) para fondo del campo y sus íconos: #fff. */
   --fondo-campo: #fff;
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Permite que el ancho se reduzca hasta cero si falta espacio. */
   min-width: 0;
+  /* Pone un mínimo de 50px al alto. */
   min-height: 50px;
+  /* Relleno interior al inicio horizontal: 13px. */
   padding-inline-start: 13px;
+  /* Dibuja un borde alrededor de 1px con línea continua. El color es #a3adbd. */
   border: 1px solid #a3adbd;
+  /* Redondea las esquinas con 10px. */
   border-radius: 10px;
+  /* Pinta el fondo con el color de var(--fondo-campo). */
   background: var(--fondo-campo);
 }
 
 /* El contenedor recibe el estado de foco para cubrir también los íconos del campo. */
 .entrada:focus-within {
+  /* Variable reutilizable con var(...) para fondo del campo y sus íconos: var(--acento-suave). */
   --fondo-campo: var(--acento-suave);
+  /* Dibuja el contorno (2px solid var(--acento)) sin alterar el tamaño de la caja. */
   outline: 2px solid var(--acento);
+  /* Mueve el contorno 1px hacia adentro. */
   outline-offset: -1px;
 }
 
 /* > selecciona solo el ícono que cuelga directamente de .entrada.
    flex: none conserva su tamaño cuando la fila se hace estrecha. */
 .entrada > svg {
+  /* Mantiene su tamaño en Flexbox, sin crecer ni encogerse. */
   flex: none;
+  /* Usa #526078 para el texto y los íconos que hereden ese color. */
   color: #526078;
+  /* Deja que los clics pasen a través del elemento. */
   pointer-events: none;
 }
 
 /* El input ocupa el espacio sobrante. Su fondo transparente deja ver
    el color del contenedor a lo largo de toda la fila. */
 .entrada input {
+  /* Permite que este elemento comparta el espacio que sobra en Flexbox. */
   flex: 1;
+  /* Permite que el ancho se reduzca hasta cero si falta espacio. */
   min-width: 0;
+  /* Pone un mínimo de 48px al alto. */
   min-height: 48px;
+  /* Relleno interior arriba, derecha, abajo e izquierda, en ese orden: 0, 12px, 0, 10px. */
   padding: 0 12px 0 10px;
+  /* Quita el borde alrededor. */
   border: 0;
+  /* Conserva el redondeo de su elemento padre. */
   border-radius: inherit;
+  /* Quita el contorno propio de este elemento. */
   outline: 0;
+  /* Deja ver el fondo que hay detrás de este elemento. */
   background: transparent;
+  /* Usa el color que usa el elemento padre para el texto y los íconos que hereden ese color. */
   color: inherit;
+  /* Conserva el tamaño y la fuente del elemento padre, también en este control. */
   font: inherit;
 }
 
 /* Los pseudo-elementos apuntan al texto de ejemplo y al ojo nativo de Edge. */
 .entrada input::placeholder {
+  /* Usa #526078 para el texto y los íconos que hereden ese color. */
   color: #526078;
 }
 
+/* Selecciona el botón de ver contraseña de Edge. */
 .entrada input::-ms-reveal {
+  /* Oculta el elemento y elimina el espacio que ocupaba. */
   display: none;
 }
 
 /* El botón del ojo ocupa 44 px de ancho. Grid y place-items centran el ícono. */
 .visibilidad {
+  /* Organiza los hijos en una cuadrícula. */
   display: grid;
+  /* En Flexbox, parte de 44px, no crece y no se encoge. */
   flex: 0 0 44px;
+  /* Centra los hijos en horizontal y vertical. */
   place-items: center;
+  /* Fija el alto en 44px. */
   height: 44px;
+  /* Margen exterior al final horizontal: 2px. */
   margin-inline-end: 2px;
+  /* Quita el relleno interior de los cuatro lados. */
   padding: 0;
+  /* Quita el borde alrededor. */
   border: 0;
+  /* Redondea las esquinas con 8px. */
   border-radius: 8px;
+  /* Deja ver el fondo que hay detrás de este elemento. */
   background: transparent;
+  /* Usa #526078 para el texto y los íconos que hereden ese color. */
   color: #526078;
+  /* Muestra el cursor de mano al pasar por este control. */
   cursor: pointer;
 }
 
+/* Selecciona este elemento cuando el puntero pasa por encima. */
 .visibilidad:hover {
+  /* Pinta el fondo con el color de var(--acento-suave). */
   background: var(--acento-suave);
+  /* Usa el color de var(--acento) para el texto y los íconos que hereden ese color. */
   color: var(--acento);
 }
 
+/* Aplica este bloque al elemento que lleva la clase boton. */
 .boton {
+  /* Pone un mínimo de 50px al alto. */
   min-height: 50px;
+  /* Relleno interior vertical de 10px y horizontal de 16px. */
   padding: 10px 16px;
+  /* Quita el borde alrededor. */
   border: 0;
+  /* Redondea las esquinas con 10px. */
   border-radius: 10px;
+  /* Pinta el fondo con el color de var(--acento). */
   background: var(--acento);
+  /* Usa #fff para el texto y los íconos que hereden ese color. */
   color: #fff;
+  /* Conserva el tamaño y la fuente del elemento padre, también en este control. */
   font: inherit;
+  /* Pone el texto en negrita. */
   font-weight: 700;
+  /* Muestra el cursor de mano al pasar por este control. */
   cursor: pointer;
 }
 
 /* :not(:disabled) reserva el cambio de color para botones que se pueden pulsar. */
 .boton:hover:not(:disabled) {
+  /* Pinta el fondo con el color de var(--acento-oscuro). */
   background: var(--acento-oscuro);
 }
 
+/* Selecciona este elemento cuando el control está desactivado. */
 .boton:disabled {
+  /* Deja ver el elemento al 70% de opacidad. */
   opacity: 0.7;
+  /* Muestra el cursor de espera mientras este control está ocupado. */
   cursor: wait;
 }
 
 /* Flex mantiene el ícono junto a la primera línea aunque el mensaje ocupe varias. */
 .error {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al inicio. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: flex-start;
+  /* Deja 8px entre los elementos, sin añadir espacio a los bordes. */
   gap: 8px;
+  /* Quita el margen exterior de los cuatro lados. */
   margin: 0;
+  /* Relleno interior vertical de 10px y horizontal de 12px. */
   padding: 10px 12px;
+  /* Redondea las esquinas con 8px. */
   border-radius: 8px;
+  /* Pinta el fondo con #fef2f2. */
   background: #fef2f2;
+  /* Usa #991b1b para el texto y los íconos que hereden ese color. */
   color: #991b1b;
+  /* Da al texto un tamaño de 0.875rem. */
   font-size: 0.875rem;
+  /* Fija la altura de cada renglón en 1.4 veces el tamaño de la letra. */
   line-height: 1.4;
 }
 
+/* Selecciona svg dentro del elemento que viene antes en el selector. */
 .error svg {
+  /* Mantiene su tamaño en Flexbox, sin crecer ni encogerse. */
   flex: none;
 }
 
 /* Centra el enlace de recuperación y le da altura suficiente para pulsarlo. */
 .enlace {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Acomoda el grupo al centro en la dirección principal. */
   justify-content: center;
+  /* Pone un mínimo de 44px al alto. */
   min-height: 44px;
+  /* Margen exterior arriba: 8px. */
   margin-top: 8px;
+  /* Redondea las esquinas con 6px. */
   border-radius: 6px;
+  /* Usa el color de var(--acento) para el texto y los íconos que hereden ese color. */
   color: var(--acento);
+  /* Da al texto un tamaño de 0.875rem. */
   font-size: 0.875rem;
+  /* Ajusta el grosor del texto a 600 dentro de los pesos disponibles de la fuente. */
   font-weight: 600;
+  /* Separa el subrayado 3px del texto. */
   text-underline-offset: 3px;
 }
 
@@ -155,6 +242,8 @@
 .boton:focus-visible,
 .visibilidad:focus-visible,
 .enlace:focus-visible {
+  /* Dibuja el contorno (2px solid var(--acento)) sin alterar el tamaño de la caja. */
   outline: 2px solid var(--acento);
+  /* Separa el contorno 3px del borde. */
   outline-offset: 3px;
 }

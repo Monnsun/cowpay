@@ -8,24 +8,38 @@
 
 /* Las propiedades que comienzan con `--` guardan colores que se reutilizan con `var()` dentro del menú. */
 .nav {
+  /* Variable reutilizable con var(...) para fondo de esta sección: #f1f5f9. */
   --fondo: #f1f5f9;
+  /* Variable reutilizable con var(...) para morado: #7c3aed. */
   --morado: #7c3aed;
+  /* Variable reutilizable con var(...) para morado claro: #ede9fe. */
   --morado-claro: #ede9fe;
+  /* Variable reutilizable con var(...) para color del texto principal: #374151. */
   --texto: #374151;
+  /* Variable reutilizable con var(...) para color de textos de apoyo: #6b7280. */
   --texto-suave: #6b7280;
+  /* Variable reutilizable con var(...) para color del borde: #e2e8f0. */
   --borde: #e2e8f0;
+  /* Variable reutilizable con var(...) para rojo: #dc2626. */
   --rojo: #dc2626;
+  /* Variable reutilizable con var(...) para rojo claro: #fee2e2. */
   --rojo-claro: #fee2e2;
 
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Permite que este elemento comparta el espacio que sobra en Flexbox. */
   flex: 1;
+  /* Apila los hijos de arriba abajo. */
   flex-direction: column;
+  /* Permite que el ancho se reduzca hasta cero si falta espacio. */
   min-width: 0;
 }
 
+/* La coma aplica este mismo bloque a los 3 selectores de la lista. */
 .botonMenu,
 .logoMenu,
 .botonCerrar {
+  /* Oculta el elemento y elimina el espacio que ocupaba. */
   display: none;
 }
 
@@ -33,33 +47,52 @@
 /* ---------- 2. Lista de opciones ---------- */
 
 .enlaces {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Permite que este elemento comparta el espacio que sobra en Flexbox. */
   flex: 1;
+  /* Apila los hijos de arriba abajo. */
   flex-direction: column;
+  /* Deja 4px entre los elementos, sin añadir espacio a los bordes. */
   gap: 4px;
+  /* Permite que el ancho se reduzca hasta cero si falta espacio. */
   min-width: 0;
 }
 
+/* La coma aplica este mismo bloque a los 2 selectores de la lista. */
 .enlaces a,
 .cerrarSesion {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Deja 12px entre los elementos, sin añadir espacio a los bordes. */
   gap: 12px;
+  /* Relleno interior en los cuatro lados: 12px. */
   padding: 12px;
+  /* Redondea las esquinas con 10px. */
   border-radius: 10px;
+  /* Usa el color de var(--texto) para el texto y los íconos que hereden ese color. */
   color: var(--texto);
+  /* Da al texto un tamaño de 15px. */
   font-size: 15px;
+  /* Quita adornos del texto, como el subrayado del enlace. */
   text-decoration: none;
 }
 
 /* Este selector resalta al pasar el puntero por un enlace que todavía no lleva la clase de página activa. */
 .enlaces a:not(.activo):hover {
+  /* Pinta el fondo con el color de var(--borde). */
   background: var(--borde);
 }
 
+/* Aplica este bloque al elemento que lleva la clase activo. */
 .activo {
+  /* Pinta el fondo con el color de var(--morado-claro). */
   background: var(--morado-claro);
+  /* Usa el color de var(--morado) para el texto y los íconos que hereden ese color; !important da prioridad a esta declaración. */
   color: var(--morado) !important;
+  /* Ajusta el grosor del texto a 600 dentro de los pesos disponibles de la fuente. */
   font-weight: 600;
 }
 
@@ -68,75 +101,127 @@
 
 /* El pie agrupa la tarjeta de pagos y el botón de salida debajo de los enlaces. */
 .pie {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Apila los hijos de arriba abajo. */
   flex-direction: column;
+  /* Deja 12px entre los elementos, sin añadir espacio a los bordes. */
   gap: 12px;
+  /* Margen exterior arriba: el tamaño o espacio que calcula el navegador. */
   margin-top: auto;
+  /* Relleno interior arriba: 24px. */
   padding-top: 24px;
 }
 
+/* Aplica este bloque al elemento que lleva la clase pagos. */
 .pagos {
+  /* Relleno interior en los cuatro lados: 12px. */
   padding: 12px;
+  /* Dibuja un borde alrededor de 1px con línea continua. El color es el color de var(--borde). */
   border: 1px solid var(--borde);
+  /* Redondea las esquinas con 10px. */
   border-radius: 10px;
+  /* Pinta el fondo con #ffffff. */
   background: #ffffff;
 }
 
+/* Aplica este bloque al elemento que lleva la clase pagosTitulo. */
 .pagosTitulo {
+  /* Margen exterior arriba de 0, a los lados de 0 y abajo de 6px. */
   margin: 0 0 6px;
+  /* Usa el color de var(--texto-suave) para el texto y los íconos que hereden ese color. */
   color: var(--texto-suave);
+  /* Da al texto un tamaño de 10px. */
   font-size: 10px;
+  /* Ajusta el grosor del texto a 600 dentro de los pesos disponibles de la fuente. */
   font-weight: 600;
+  /* Separa las letras 0.04em. */
   letter-spacing: 0.04em;
 }
 
+/* Aplica este bloque al elemento que lleva la clase pagosNombre. */
 .pagosNombre {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Deja 6px entre los elementos, sin añadir espacio a los bordes. */
   gap: 6px;
+  /* Margen exterior arriba de 0, a los lados de 0 y abajo de 8px. */
   margin: 0 0 8px;
+  /* Usa el color de var(--morado) para el texto y los íconos que hereden ese color. */
   color: var(--morado);
+  /* Da al texto un tamaño de 13px. */
   font-size: 13px;
+  /* Ajusta el grosor del texto a 600 dentro de los pesos disponibles de la fuente. */
   font-weight: 600;
 }
 
+/* Aplica este bloque al elemento que lleva la clase pagosEstado. */
 .pagosEstado {
+  /* Deja el elemento en la misma línea y permite darle ancho y alto. */
   display: inline-block;
+  /* Relleno interior vertical de 2px y horizontal de 8px. */
   padding: 2px 8px;
+  /* Redondea las esquinas con 4px. */
   border-radius: 4px;
+  /* Pinta el fondo con #dcfce7. */
   background: #dcfce7;
+  /* Usa #16a34a para el texto y los íconos que hereden ese color. */
   color: #16a34a;
+  /* Da al texto un tamaño de 10px. */
   font-size: 10px;
+  /* Pone el texto en negrita. */
   font-weight: 700;
 }
 
+/* Aplica este bloque al elemento que lleva la clase cerrarSesion. */
 .cerrarSesion {
+  /* Ocupa todo el ancho disponible en su contenedor. */
   width: 100%;
+  /* Margen exterior arriba: 8px. */
   margin-top: 8px;
+  /* Relleno interior en los cuatro lados: 8px. */
   padding: 8px;
+  /* Quita el borde alrededor. */
   border: 0;
+  /* Deja ver el fondo que hay detrás de este elemento. */
   background: transparent;
+  /* Usa el color de var(--rojo) para el texto y los íconos que hereden ese color. */
   color: var(--rojo);
+  /* Usa la misma familia de letras que el elemento padre. */
   font-family: inherit;
+  /* Ajusta el grosor del texto a 600 dentro de los pesos disponibles de la fuente. */
   font-weight: 600;
+  /* Alinea el texto a la izquierda. */
   text-align: left;
+  /* Muestra el cursor de mano al pasar por este control. */
   cursor: pointer;
 }
 
+/* Selecciona este elemento cuando el puntero pasa por encima. */
 .cerrarSesion:hover {
+  /* Pinta el fondo con el color de var(--rojo-claro). */
   background: var(--rojo-claro);
 }
 
+/* Aplica este bloque solo cuando la altura es de 560px o menos. */
 @media (max-height: 560px) {
+  /* Aplica este bloque al elemento que lleva la clase pie. */
   .pie {
+    /* Relleno interior arriba: 12px. */
     padding-top: 12px;
   }
 
+  /* Aplica este bloque al elemento que lleva la clase pagos. */
   .pagos {
+    /* Relleno interior en los cuatro lados: 8px. */
     padding: 8px;
   }
 
+  /* Selecciona a dentro del elemento que viene antes en el selector. */
   .enlaces a {
+    /* Relleno interior en ambos lados verticales: 8px. */
     padding-block: 8px;
   }
 }
@@ -145,95 +230,162 @@
 /* ---------- 4. Celular: menú hamburguesa a pantalla completa ---------- */
 
 @media (max-width: 767px) {
+  /* Aplica este bloque al elemento que lleva la clase nav. */
   .nav {
+    /* En Flexbox, parte de el tamaño o espacio que calcula el navegador, no crece y no se encoge. */
     flex: 0 0 auto;
   }
 
+  /* Aplica este bloque al elemento que lleva la clase botonMenu. */
   .botonMenu {
+    /* Usa Flexbox para acomodar los elementos en fila o columna. */
     display: flex;
+    /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
     align-items: center;
+    /* Acomoda el grupo al centro en la dirección principal. */
     justify-content: center;
+    /* Fija el ancho en 44px. */
     width: 44px;
+    /* Fija el alto en 44px. */
     height: 44px;
+    /* Quita el relleno interior de los cuatro lados. */
     padding: 0;
+    /* Dibuja un borde alrededor de 1px con línea continua. El color es el color de var(--borde). */
     border: 1px solid var(--borde);
+    /* Redondea las esquinas con 10px. */
     border-radius: 10px;
+    /* Pinta el fondo con #ffffff. */
     background: #ffffff;
+    /* Usa el color de var(--texto) para el texto y los íconos que hereden ese color. */
     color: var(--texto);
+    /* Muestra el cursor de mano al pasar por este control. */
     cursor: pointer;
   }
 
+  /* La coma aplica este mismo bloque a los 2 selectores de la lista. */
   .botonMenu:focus-visible,
   .botonCerrar:focus-visible {
+    /* Dibuja el contorno (3px solid var(--morado)) sin alterar el tamaño de la caja. */
     outline: 3px solid var(--morado);
+    /* Separa el contorno 2px del borde. */
     outline-offset: 2px;
   }
 
+  /* Aplica este bloque al elemento que lleva la clase iconoMenu. */
   .iconoMenu {
+    /* Da al texto un tamaño de 20px. */
     font-size: 20px;
+    /* Fija la altura de cada renglón en 1 veces el tamaño de la letra. */
     line-height: 1;
   }
 
   /* `position: fixed` e `inset: 0` cubren la pantalla. El menú cerrado queda fuera de la vista y sin responder al puntero. */
   .enlaces {
+    /* Fija su posición respecto a la ventana al desplazarse. */
     position: fixed;
+    /* Establece distancia cero en los cuatro bordes del contenedor de referencia. */
     inset: 0;
+    /* Da a esta caja el nivel 1000 al superponerla con las demás. */
     z-index: 1000;
+    /* Fija el ancho en todo el ancho de la ventana. */
     width: 100vw;
+    /* Fija el alto en toda la altura visible, ajustada a las barras del navegador. */
     height: 100dvh;
+    /* Cuenta el borde y el relleno dentro del ancho y alto declarados. */
     box-sizing: border-box;
+    /* Relleno interior arriba de la mayor medida de max(22px, env(safe-area-inset-top)), a los lados de 20px y abajo de la mayor medida de max(24px, env(safe-area-inset-bottom)). */
     padding: max(22px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+    /* Permite desplazarse hacia arriba y abajo cuando el contenido es más alto. */
     overflow-y: auto;
+    /* Pinta el fondo con el color de var(--fondo). */
     background: var(--fondo);
+    /* Hace invisible el elemento sin retirarlo del diseño. */
     opacity: 0;
+    /* Oculta el elemento y conserva el espacio que ocupa. */
     visibility: hidden;
+    /* Mueve la caja a la izquierda una distancia igual a todo su ancho. */
     transform: translateX(-100%);
+    /* Deja que los clics pasen a través del elemento. */
     pointer-events: none;
+    /* Anima el movimiento y la transparencia. El tiempo de visibility controla cuándo desaparece. */
     transition: transform 280ms ease, opacity 200ms ease, visibility 0s linear 280ms;
   }
 
   /* React añade esta clase al abrir el menú. La transición desliza el panel hasta su posición visible. */
   .enlacesAbiertos {
+    /* Hace visible el elemento con su opacidad completa. */
     opacity: 1;
+    /* Hace visible el elemento. */
     visibility: visible;
+    /* Devuelve el elemento a su posición horizontal original. */
     transform: translateX(0);
+    /* Permite que el elemento vuelva a recibir clics del puntero. */
     pointer-events: auto;
+    /* Anima el movimiento y la transparencia. El tiempo de visibility controla cuándo desaparece. */
     transition: transform 280ms ease, opacity 200ms ease, visibility 0s;
   }
 
+  /* Aplica este bloque al elemento que lleva la clase logoMenu. */
   .logoMenu {
+    /* Conserva su lugar y sirve de referencia para hijos con position: absolute. */
     position: relative;
+    /* Usa Flexbox para acomodar los elementos en fila o columna. */
     display: flex;
+    /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
     align-items: center;
+    /* Acomoda el grupo al centro en la dirección principal. */
     justify-content: center;
+    /* Pone un mínimo de 90px al alto. */
     min-height: 90px;
+    /* Margen exterior abajo: 16px. */
     margin-bottom: 16px;
+    /* Dibuja un borde inferior de 1px con línea continua. El color es el color de var(--borde). */
     border-bottom: 1px solid var(--borde);
   }
 
+  /* Aplica este bloque al elemento que lleva la clase logoMovil. */
   .logoMovil {
+    /* Fija el ancho en la menor medida de min(180px, 55vw). */
     width: min(180px, 55vw);
+    /* Deja que la altura se ajuste de forma automática. */
     height: auto;
   }
 
+  /* Aplica este bloque al elemento que lleva la clase botonCerrar. */
   .botonCerrar {
+    /* Saca la caja del flujo y la coloca respecto al contenedor de referencia. */
     position: absolute;
+    /* Coloca el elemento arriba con una distancia de 0. */
     top: 0;
+    /* Coloca el elemento a la derecha con una distancia de 0. */
     right: 0;
+    /* Organiza los hijos en una cuadrícula. */
     display: grid;
+    /* Centra los hijos en horizontal y vertical. */
     place-items: center;
+    /* Fija el ancho en 44px. */
     width: 44px;
+    /* Fija el alto en 44px. */
     height: 44px;
+    /* Dibuja un borde alrededor de 1px con línea continua. El color es el color de var(--borde). */
     border: 1px solid var(--borde);
+    /* Redondea las esquinas con 10px. */
     border-radius: 10px;
+    /* Pinta el fondo con #ffffff. */
     background: #ffffff;
+    /* Usa el color de var(--texto) para el texto y los íconos que hereden ese color. */
     color: var(--texto);
+    /* Da al texto un tamaño de 28px. */
     font-size: 28px;
+    /* Muestra el cursor de mano al pasar por este control. */
     cursor: pointer;
   }
 
+  /* Aplica estos ajustes a quienes activaron la preferencia de reducir el movimiento. */
   @media (prefers-reduced-motion: reduce) {
+    /* Aplica este bloque al elemento que lleva la clase enlaces. */
     .enlaces {
+      /* Reduce el tiempo de las transiciones a casi cero. */
       transition-duration: 0.01ms;
     }
   }

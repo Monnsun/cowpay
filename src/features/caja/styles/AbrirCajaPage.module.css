@@ -1,150 +1,232 @@
 /* Fondo de la pantalla con la tarjeta centrada */
 .page {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Acomoda el grupo al centro en la dirección principal. */
   justify-content: center;
+  /* Relleno interior vertical de 48px y horizontal de 24px. */
   padding: 48px 24px;
 }
 
 /* Tarjeta blanca centrada */
 /* El ancho máximo mantiene juntos los campos y la advertencia en pantallas amplias. */
 .tarjeta {
+  /* Ocupa todo el ancho disponible en su contenedor. */
   width: 100%;
+  /* Pone un máximo de 520px al ancho. */
   max-width: 520px;
+  /* Relleno interior en los cuatro lados: 32px. */
   padding: 32px;
+  /* Dibuja un borde alrededor de 1px con línea continua. El color es #e5e7eb. */
   border: 1px solid #e5e7eb;
+  /* Redondea las esquinas con 16px. */
   border-radius: 16px;
+  /* Pinta el fondo con blanco. */
   background-color: white;
 }
 
 /* Título y descripción */
 .encabezado {
+  /* Alinea el texto al centro. */
   text-align: center;
 }
 
+/* Selecciona h1 dentro del elemento que viene antes en el selector. */
 .encabezado h1 {
+  /* Quita el margen exterior de los cuatro lados. */
   margin: 0;
+  /* Da al texto un tamaño de 24px. */
   font-size: 24px;
 }
 
+/* Selecciona p dentro del elemento que viene antes en el selector. */
 .encabezado p {
+  /* Margen exterior arriba de 6px, a los lados de 0 y abajo de 0. */
   margin: 6px 0 0;
+  /* Usa #6b7280 para el texto y los íconos que hereden ese color. */
   color: #6b7280;
 }
 
 /* Formulario con sus campos en columna */
 .formulario {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Apila los hijos de arriba abajo. */
   flex-direction: column;
+  /* Deja 18px entre los elementos, sin añadir espacio a los bordes. */
   gap: 18px;
+  /* Margen exterior arriba: 28px. */
   margin-top: 28px;
 }
 
 /* Etiqueta + campo de texto */
 .campo {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Apila los hijos de arriba abajo. */
   flex-direction: column;
+  /* Deja 6px entre los elementos, sin añadir espacio a los bordes. */
   gap: 6px;
 }
 
+/* Selecciona label dentro del elemento que viene antes en el selector. */
 .campo label {
+  /* Da al texto un tamaño de 14px. */
   font-size: 14px;
+  /* Pone el texto en negrita. */
   font-weight: 700;
 }
 
+/* La coma aplica este mismo bloque a los 2 selectores de la lista. */
 .entradaPesos,
 .campo select {
+  /* Dibuja un borde alrededor de 1px con línea continua. El color es #ddd. */
   border: 1px solid #ddd;
+  /* Redondea las esquinas con 12px. */
   border-radius: 12px;
+  /* Pinta el fondo con blanco. */
   background-color: white;
 }
 
 /* Campo de dinero con el signo $ adelante */
 .entradaPesos {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Deja 6px entre los elementos, sin añadir espacio a los bordes. */
   gap: 6px;
+  /* Relleno interior en los cuatro lados: 12px. */
   padding: 12px;
+  /* Da al texto un tamaño de 16px. */
   font-size: 16px;
 }
 
+/* Selecciona span dentro del elemento que viene antes en el selector. */
 .entradaPesos span {
+  /* Usa #6b7280 para el texto y los íconos que hereden ese color. */
   color: #6b7280;
 }
 
+/* Selecciona input dentro del elemento que viene antes en el selector. */
 .entradaPesos input {
+  /* Ocupa todo el ancho disponible en su contenedor. */
   width: 100%;
+  /* Quita el borde alrededor. */
   border: none;
+  /* Quita el contorno propio de este elemento. */
   outline: none;
+  /* Conserva el tamaño y la fuente del elemento padre, también en este control. */
   font: inherit;
 }
 
 /* El signo y el número se ven como un solo campo. El borde exterior indica el foco. */
 .entradaPesos:focus-within,
 .campo select:focus {
+  /* Pinta el borde con el color de var(--color-verde-para-los-botones). */
   border-color: var(--color-verde-para-los-botones);
+  /* Quita el contorno propio de este elemento. */
   outline: none;
 }
 
+/* Selecciona select dentro del elemento que viene antes en el selector. */
 .campo select {
+  /* Relleno interior en los cuatro lados: 12px. */
   padding: 12px;
+  /* Conserva el tamaño y la fuente del elemento padre, también en este control. */
   font: inherit;
 }
 
 /* Advertencia amarilla */
 .aviso {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al inicio. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: flex-start;
+  /* Deja 10px entre los elementos, sin añadir espacio a los bordes. */
   gap: 10px;
+  /* Quita el margen exterior de los cuatro lados. */
   margin: 0;
+  /* Relleno interior en los cuatro lados: 14px. */
   padding: 14px;
+  /* Redondea las esquinas con 12px. */
   border-radius: 12px;
+  /* Pinta el fondo con #fef3c7. */
   background-color: #fef3c7;
+  /* Usa #92400e para el texto y los íconos que hereden ese color. */
   color: #92400e;
+  /* Da al texto un tamaño de 13px. */
   font-size: 13px;
+  /* Fija la altura de cada renglón en 1.5 veces el tamaño de la letra. */
   line-height: 1.5;
 }
 
+/* Selecciona svg dentro del elemento que viene antes en el selector. */
 .aviso svg {
+  /* Conserva el tamaño del elemento cuando falta espacio en Flexbox. */
   flex-shrink: 0;
+  /* Margen exterior arriba: 2px. */
   margin-top: 2px;
 }
 
 /* Botón "Abrir caja" */
 .boton {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Acomoda el grupo al centro en la dirección principal. */
   justify-content: center;
+  /* Deja 8px entre los elementos, sin añadir espacio a los bordes. */
   gap: 8px;
+  /* Relleno interior en los cuatro lados: 14px. */
   padding: 14px;
+  /* Quita el borde alrededor. */
   border: none;
+  /* Redondea las esquinas con 12px. */
   border-radius: 12px;
+  /* Pinta el fondo con el color de var(--color-verde-para-los-botones). */
   background-color: var(--color-verde-para-los-botones);
+  /* Usa blanco para el texto y los íconos que hereden ese color. */
   color: white;
+  /* Conserva el tamaño y la fuente del elemento padre, también en este control. */
   font: inherit;
+  /* Pone el texto en negrita. */
   font-weight: 700;
+  /* Muestra el cursor de mano al pasar por este control. */
   cursor: pointer;
 }
 
+/* Selecciona este elemento cuando el puntero pasa por encima. */
 .boton:hover {
+  /* Reduce el brillo al 92%. */
   filter: brightness(0.92);
 }
 
 /* Nombre del cajero al final de la tarjeta */
 .cajero {
+  /* Margen exterior arriba de 20px, a los lados de 0 y abajo de 0. */
   margin: 20px 0 0;
+  /* Usa #6b7280 para el texto y los íconos que hereden ese color. */
   color: #6b7280;
+  /* Da al texto un tamaño de 13px. */
   font-size: 13px;
+  /* Alinea el texto al centro. */
   text-align: center;
 }
 
 /* Pantallas pequeñas (celular) */
 /* Reduce los márgenes y el espacio interior para dar más ancho al formulario en móvil. */
 @media (max-width: 768px) {
+  /* Aplica este bloque al elemento que lleva la clase page. */
   .page {
+    /* Relleno interior vertical de 24px y horizontal de 16px. */
     padding: 24px 16px;
   }
 
+  /* Aplica este bloque al elemento que lleva la clase tarjeta. */
   .tarjeta {
+    /* Relleno interior vertical de 24px y horizontal de 20px. */
     padding: 24px 20px;
   }
 }

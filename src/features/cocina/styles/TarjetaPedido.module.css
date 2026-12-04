@@ -1,30 +1,48 @@
 /* Tarjeta de un pedido */
 .tarjeta {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Apila los hijos de arriba abajo. */
   flex-direction: column;
+  /* Deja 12px entre los elementos, sin añadir espacio a los bordes. */
   gap: 12px;
+  /* Relleno interior en los cuatro lados: 16px. */
   padding: 16px;
+  /* Dibuja un borde alrededor de 1px con línea continua. El color es #e5e7eb. */
   border: 1px solid #e5e7eb;
+  /* Redondea las esquinas con 12px. */
   border-radius: 12px;
+  /* Pinta el fondo con blanco. */
   background-color: white;
 }
 
 /* Mesa, número del pedido y reloj */
 .encabezado {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al inicio. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: flex-start;
+  /* Reparte el espacio entre los hijos y deja el primero y el último en los extremos. */
   justify-content: space-between;
+  /* Deja 8px entre los elementos, sin añadir espacio a los bordes. */
   gap: 8px;
 }
 
+/* Selecciona h3 dentro del elemento que viene antes en el selector. */
 .encabezado h3 {
+  /* Quita el margen exterior de los cuatro lados. */
   margin: 0;
+  /* Da al texto un tamaño de 18px. */
   font-size: 18px;
 }
 
+/* Selecciona p dentro del elemento que viene antes en el selector. */
 .encabezado p {
+  /* Margen exterior arriba de 2px, a los lados de 0 y abajo de 0. */
   margin: 2px 0 0;
+  /* Da al texto un tamaño de 12px. */
   font-size: 12px;
+  /* Usa #6b7280 para el texto y los íconos que hereden ese color. */
   color: #6b7280;
 }
 
@@ -33,90 +51,145 @@
 .tiempoNormal,
 .tiempoAlerta,
 .tiempoPasado {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Deja 4px entre los elementos, sin añadir espacio a los bordes. */
   gap: 4px;
+  /* Relleno interior vertical de 4px y horizontal de 10px. */
   padding: 4px 10px;
+  /* Redondea las esquinas con 8px. */
   border-radius: 8px;
+  /* Da al texto un tamaño de 13px. */
   font-size: 13px;
+  /* Pone el texto en negrita. */
   font-weight: 700;
 }
 
+/* Aplica este bloque al elemento que lleva la clase tiempoNormal. */
 .tiempoNormal {
+  /* Pinta el fondo con #dcfce7. */
   background-color: #dcfce7;
+  /* Usa #166534 para el texto y los íconos que hereden ese color. */
   color: #166534;
 }
 
+/* Aplica este bloque al elemento que lleva la clase tiempoAlerta. */
 .tiempoAlerta {
+  /* Pinta el fondo con #fef3c7. */
   background-color: #fef3c7;
+  /* Usa #92400e para el texto y los íconos que hereden ese color. */
   color: #92400e;
 }
 
+/* Aplica este bloque al elemento que lleva la clase tiempoPasado. */
 .tiempoPasado {
+  /* Pinta el fondo con #dc2626. */
   background-color: #dc2626;
+  /* Usa blanco para el texto y los íconos que hereden ese color. */
   color: white;
 }
 
 /* Lista de platos del pedido */
 .platos {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Apila los hijos de arriba abajo. */
   flex-direction: column;
+  /* Deja 10px entre los elementos, sin añadir espacio a los bordes. */
   gap: 10px;
+  /* Quita el margen exterior de los cuatro lados. */
   margin: 0;
+  /* Relleno interior arriba de 12px, a los lados de 0 y abajo de 0. */
   padding: 12px 0 0;
+  /* Dibuja un borde superior de 1px con línea continua. El color es #f3f4f6. */
   border-top: 1px solid #f3f4f6;
+  /* Quita las viñetas o la numeración de la lista. */
   list-style: none;
 }
 
 /* La cantidad ocupa un espacio propio a la izquierda y las notas fluyen debajo del nombre. */
 .platos li {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al inicio. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: flex-start;
+  /* Deja 10px entre los elementos, sin añadir espacio a los bordes. */
   gap: 10px;
 }
 
 /* Cantidad del plato (2×) */
 .cantidad {
+  /* Relleno interior vertical de 2px y horizontal de 8px. */
   padding: 2px 8px;
+  /* Redondea las esquinas con 6px. */
   border-radius: 6px;
+  /* Pinta el fondo con #f3f4f6. */
   background-color: #f3f4f6;
+  /* Da al texto un tamaño de 13px. */
   font-size: 13px;
+  /* Pone el texto en negrita. */
   font-weight: 700;
 }
 
+/* Aplica este bloque al elemento que lleva la clase nombrePlato. */
 .nombrePlato {
+  /* Quita el margen exterior de los cuatro lados. */
   margin: 0;
+  /* Pone el texto en negrita. */
   font-weight: 700;
 }
 
+/* Aplica este bloque al elemento que lleva la clase nota. */
 .nota {
+  /* Margen exterior arriba de 2px, a los lados de 0 y abajo de 0. */
   margin: 2px 0 0;
+  /* Da al texto un tamaño de 12px. */
   font-size: 12px;
+  /* Usa #6b7280 para el texto y los íconos que hereden ese color. */
   color: #6b7280;
 }
 
 /* Observación de la mesa resaltada en amarillo */
 .observacion {
+  /* Quita el margen exterior de los cuatro lados. */
   margin: 0;
+  /* Relleno interior vertical de 10px y horizontal de 12px. */
   padding: 10px 12px;
+  /* Redondea las esquinas con 8px. */
   border-radius: 8px;
+  /* Pinta el fondo con #fef3c7. */
   background-color: #fef3c7;
+  /* Usa #92400e para el texto y los íconos que hereden ese color. */
   color: #92400e;
+  /* Da al texto un tamaño de 13px. */
   font-size: 13px;
+  /* Pone el texto en negrita. */
   font-weight: 700;
 }
 
 /* Aviso "Listo para el mesero" */
 .entregado {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Deja 6px entre los elementos, sin añadir espacio a los bordes. */
   gap: 6px;
+  /* Quita el margen exterior de los cuatro lados. */
   margin: 0;
+  /* Relleno interior vertical de 8px y horizontal de 12px. */
   padding: 8px 12px;
+  /* Redondea las esquinas con 8px. */
   border-radius: 8px;
+  /* Pinta el fondo con #dcfce7. */
   background-color: #dcfce7;
+  /* Usa #166534 para el texto y los íconos que hereden ese color. */
   color: #166534;
+  /* Da al texto un tamaño de 13px. */
   font-size: 13px;
+  /* Pone el texto en negrita. */
   font-weight: 700;
 }
 
@@ -124,32 +197,49 @@
 /* Avanzar y confirmar conservan el mismo tamaño. El borde distingue el último paso. */
 .boton,
 .botonSecundario {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Acomoda el grupo al centro en la dirección principal. */
   justify-content: center;
+  /* Deja 6px entre los elementos, sin añadir espacio a los bordes. */
   gap: 6px;
+  /* Relleno interior en los cuatro lados: 12px. */
   padding: 12px;
+  /* Redondea las esquinas con 10px. */
   border-radius: 10px;
+  /* Conserva el tamaño y la fuente del elemento padre, también en este control. */
   font: inherit;
+  /* Pone el texto en negrita. */
   font-weight: 700;
+  /* Muestra el cursor de mano al pasar por este control. */
   cursor: pointer;
 }
 
 /* Botón para avanzar el pedido */
 .boton {
+  /* Quita el borde alrededor. */
   border: none;
+  /* Pinta el fondo con el color de var(--color-verde-para-los-botones). */
   background-color: var(--color-verde-para-los-botones);
+  /* Usa blanco para el texto y los íconos que hereden ese color. */
   color: white;
 }
 
 /* Botón "Confirmar entrega" de la columna Listo */
 .botonSecundario {
+  /* Dibuja un borde alrededor de 1px con línea continua. El color es #e5e7eb. */
   border: 1px solid #e5e7eb;
+  /* Pinta el fondo con blanco. */
   background-color: white;
+  /* Usa #111827 para el texto y los íconos que hereden ese color. */
   color: #111827;
 }
 
+/* La coma aplica este mismo bloque a los 2 selectores de la lista. */
 .boton:hover,
 .botonSecundario:hover {
+  /* Reduce el brillo al 95%. */
   filter: brightness(0.95);
 }

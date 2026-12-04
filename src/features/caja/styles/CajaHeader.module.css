@@ -1,145 +1,232 @@
 /* Barra superior del panel */
 .header {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Deja 32px entre los elementos, sin añadir espacio a los bordes. */
   gap: 32px;
+  /* Relleno interior vertical de 12px y horizontal de 24px. */
   padding: 12px 24px;
+  /* Pinta el fondo con blanco. */
   background-color: white;
+  /* Dibuja un borde inferior de 1px con línea continua. El color es #e5e7eb. */
   border-bottom: 1px solid #e5e7eb;
 }
 
 /* Inicial y nombre del restaurante */
 .restaurante {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Deja 10px entre los elementos, sin añadir espacio a los bordes. */
   gap: 10px;
 }
 
 /* Cuadrito con la primera letra del restaurante */
 .inicial {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Acomoda el grupo al centro en la dirección principal. */
   justify-content: center;
+  /* Fija el ancho en 36px. */
   width: 36px;
+  /* Fija el alto en 36px. */
   height: 36px;
+  /* Dibuja un borde alrededor de 1px con línea continua. El color es #e5e7eb. */
   border: 1px solid #e5e7eb;
+  /* Redondea las esquinas con 8px. */
   border-radius: 8px;
+  /* Pone el texto en negrita. */
   font-weight: 700;
 }
 
+/* Aplica este bloque al elemento que lleva la clase nombre. */
 .nombre {
+  /* Quita el margen exterior de los cuatro lados. */
   margin: 0;
+  /* Da al texto un tamaño de 15px. */
   font-size: 15px;
+  /* Pone el texto en negrita. */
   font-weight: 700;
 }
 
 /* Texto pequeño con el área */
 .area {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Deja 4px entre los elementos, sin añadir espacio a los bordes. */
   gap: 4px;
+  /* Margen exterior arriba de 2px, a los lados de 0 y abajo de 0. */
   margin: 2px 0 0;
+  /* Da al texto un tamaño de 12px. */
   font-size: 12px;
+  /* Usa #c2410c para el texto y los íconos que hereden ese color. */
   color: #c2410c;
 }
 
 /* Lado derecho: conectado, hora, perfil y salir */
 /* El margen automático conserva el acceso al perfil y la salida al extremo derecho en escritorio. */
 .estado {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Deja 16px entre los elementos, sin añadir espacio a los bordes. */
   gap: 16px;
+  /* Margen exterior a la izquierda: el tamaño o espacio que calcula el navegador. */
   margin-left: auto;
 }
 
 /* Etiqueta verde "Conectado" */
 .conectado {
+  /* Relleno interior vertical de 4px y horizontal de 12px. */
   padding: 4px 12px;
+  /* Redondea los extremos hasta que queden en forma de píldora. */
   border-radius: 999px;
+  /* Pinta el fondo con #dcfce7. */
   background-color: #dcfce7;
+  /* Usa #166534 para el texto y los íconos que hereden ese color. */
   color: #166534;
+  /* Da al texto un tamaño de 12px. */
   font-size: 12px;
+  /* Pone el texto en negrita. */
   font-weight: 700;
 }
 
 /* Hora y nombre del turno */
 .hora p {
+  /* Quita el margen exterior de los cuatro lados. */
   margin: 0;
+  /* Alinea el texto al centro. */
   text-align: center;
 }
 
+/* Selecciona este elemento si es el primer hijo. */
 .hora p:first-child {
+  /* Pone el texto en negrita. */
   font-weight: 700;
 }
 
+/* Selecciona este elemento si es el último hijo. */
 .hora p:last-child {
+  /* Da al texto un tamaño de 11px. */
   font-size: 11px;
+  /* Usa #6b7280 para el texto y los íconos que hereden ese color. */
   color: #6b7280;
 }
 
 /* Enlace al perfil con las iniciales */
 .usuario {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Deja 6px entre los elementos, sin añadir espacio a los bordes. */
   gap: 6px;
+  /* Relleno interior arriba, derecha, abajo e izquierda, en ese orden: 4px, 10px, 4px, 4px. */
   padding: 4px 10px 4px 4px;
+  /* Redondea los extremos hasta que queden en forma de píldora. */
   border-radius: 999px;
+  /* Pinta el fondo con #f3f4f6. */
   background-color: #f3f4f6;
+  /* Usa el color que usa el elemento padre para el texto y los íconos que hereden ese color. */
   color: inherit;
+  /* Da al texto un tamaño de 13px. */
   font-size: 13px;
+  /* Quita adornos del texto, como el subrayado del enlace. */
   text-decoration: none;
+  /* Mantiene el texto en un solo renglón. */
   white-space: nowrap;
 }
 
 /* Círculo con las iniciales del usuario */
 .iniciales {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Acomoda el grupo al centro en la dirección principal. */
   justify-content: center;
+  /* Fija el ancho en 28px. */
   width: 28px;
+  /* Fija el alto en 28px. */
   height: 28px;
+  /* Redondea el contorno al 50% para formar un círculo si la caja es cuadrada. */
   border-radius: 50%;
+  /* Pinta el fondo con blanco. */
   background-color: white;
+  /* Da al texto un tamaño de 11px. */
   font-size: 11px;
+  /* Pone el texto en negrita. */
   font-weight: 700;
 }
 
 /* Botón para cerrar la sesión de caja */
 .salir {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Deja 6px entre los elementos, sin añadir espacio a los bordes. */
   gap: 6px;
+  /* Relleno interior vertical de 6px y horizontal de 12px. */
   padding: 6px 12px;
+  /* Dibuja un borde alrededor de 1px con línea continua. El color es #e5e7eb. */
   border: 1px solid #e5e7eb;
+  /* Redondea los extremos hasta que queden en forma de píldora. */
   border-radius: 999px;
+  /* Pinta el fondo con blanco. */
   background-color: white;
+  /* Usa #374151 para el texto y los íconos que hereden ese color. */
   color: #374151;
+  /* Conserva el tamaño y la fuente del elemento padre, también en este control. */
   font: inherit;
+  /* Da al texto un tamaño de 13px. */
   font-size: 13px;
+  /* Mantiene el texto en un solo renglón. */
   white-space: nowrap;
+  /* Muestra el cursor de mano al pasar por este control. */
   cursor: pointer;
 }
 
+/* Selecciona este elemento cuando el puntero pasa por encima. */
 .salir:hover {
+  /* Pinta el borde con #b91c1c. */
   border-color: #b91c1c;
+  /* Usa #b91c1c para el texto y los íconos que hereden ese color. */
   color: #b91c1c;
 }
 
 /* Pantallas pequeñas (celular) */
 /* En móvil la barra permite varias filas para que los controles no se aprieten. */
 @media (max-width: 768px) {
+  /* Aplica este bloque al elemento que lleva la clase header. */
   .header {
+    /* Permite pasar elementos a otra fila cuando ya no caben. */
     flex-wrap: wrap;
+    /* Deja 12px entre los elementos, sin añadir espacio a los bordes. */
     gap: 12px;
+    /* Relleno interior vertical de 12px y horizontal de 16px. */
     padding: 12px 16px;
   }
 
+  /* Aplica este bloque al elemento que lleva la clase hora. */
   .hora {
+    /* Oculta el elemento y elimina el espacio que ocupaba. */
     display: none;
   }
 
+  /* Aplica este bloque al elemento que lleva la clase estado. */
   .estado {
+    /* Permite pasar elementos a otra fila cuando ya no caben. */
     flex-wrap: wrap;
+    /* Margen exterior a la izquierda: 0. */
     margin-left: 0;
   }
 }

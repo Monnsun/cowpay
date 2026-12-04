@@ -1,167 +1,280 @@
 /* `place-items: center` centra la tarjeta de cambio de contraseña. `100svh` usa la altura de la pantalla con las barras del navegador visibles. */
 .pagina {
+  /* Variable reutilizable con var(...) para fondo de esta sección: #faf7f5. */
   --fondo: #faf7f5;
+  /* Variable reutilizable con var(...) para fondo del campo y sus íconos: #fffaf7. */
   --fondo-campo: #fffaf7;
+  /* Variable reutilizable con var(...) para color del borde: #f1decd. */
   --borde: #f1decd;
+  /* Variable reutilizable con var(...) para color del borde del campo: #b5a093. */
   --borde-campo: #b5a093;
+  /* Variable reutilizable con var(...) para color principal de los controles: #c2410c. */
   --acento: #c2410c;
+  /* Variable reutilizable con var(...) para versión oscura del color principal: #9a3412. */
   --acento-oscuro: #9a3412;
+  /* Organiza los hijos en una cuadrícula. */
   display: grid;
+  /* Centra los hijos en horizontal y vertical. */
   place-items: center;
+  /* Pone un mínimo de toda la altura de la vista con las barras del navegador visibles al alto. */
   min-height: 100svh;
+  /* Relleno interior vertical de 20px y horizontal de 16px. */
   padding: 20px 16px;
+  /* Pinta el fondo con el color de var(--fondo). */
   background: var(--fondo);
+  /* Usa #172033 para el texto y los íconos que hereden ese color. */
   color: #172033;
 }
 
+/* Aplica este bloque al elemento que lleva la clase tarjeta. */
 .tarjeta {
+  /* Ocupa todo el ancho disponible en su contenedor. */
   width: 100%;
+  /* Pone un máximo de 460px al ancho. */
   max-width: 460px;
+  /* Relleno interior en los cuatro lados: clamp(24px, 5vw, 44px) (mínimo, valor adaptable y máximo). */
   padding: clamp(24px, 5vw, 44px);
+  /* Dibuja un borde alrededor de 1px con línea continua. El color es el color de var(--borde). */
   border: 1px solid var(--borde);
+  /* Redondea las esquinas con 16px. */
   border-radius: 16px;
+  /* Pinta el fondo con #fff. */
   background: #fff;
 }
 
+/* Aplica este bloque al elemento que lleva la clase logo. */
 .logo {
+  /* Coloca el elemento como bloque en su propia línea. */
   display: block;
+  /* Fija el ancho en 112px. */
   width: 112px;
+  /* Deja que la altura se ajuste de forma automática. */
   height: auto;
+  /* Margen exterior abajo: 20px. */
   margin-bottom: 20px;
 }
 
+/* Aplica este bloque al elemento que lleva la clase titulo. */
 .titulo {
+  /* Margen exterior arriba de 0, a los lados de 0 y abajo de 8px. */
   margin: 0 0 8px;
+  /* Da al texto un tamaño de clamp(1.625rem, 4vw, 2rem) (mínimo, valor adaptable y máximo). */
   font-size: clamp(1.625rem, 4vw, 2rem);
+  /* Ajusta el grosor del texto a 800 dentro de los pesos disponibles de la fuente. */
   font-weight: 800;
+  /* Fija la altura de cada renglón en 1.15 veces el tamaño de la letra. */
   line-height: 1.15;
+  /* Acerca las letras 0.025em. */
   letter-spacing: -0.025em;
+  /* Equilibra el largo de los renglones cuando el texto ocupa varias líneas. */
   text-wrap: balance;
 }
 
+/* Aplica este bloque al elemento que lleva la clase acento. */
 .acento {
+  /* Usa el color de var(--acento) para el texto y los íconos que hereden ese color. */
   color: var(--acento);
 }
 
+/* Aplica este bloque al elemento que lleva la clase subtitulo. */
 .subtitulo {
+  /* Quita el margen exterior de los cuatro lados. */
   margin: 0;
+  /* Usa #475569 para el texto y los íconos que hereden ese color. */
   color: #475569;
+  /* Fija la altura de cada renglón en 1.5 veces el tamaño de la letra. */
   line-height: 1.5;
 }
 
+/* Aplica este bloque al elemento que lleva la clase formulario. */
 .formulario {
+  /* Organiza los hijos en una cuadrícula. */
   display: grid;
+  /* Deja 16px entre los elementos, sin añadir espacio a los bordes. */
   gap: 16px;
+  /* Margen exterior arriba: 24px. */
   margin-top: 24px;
 }
 
+/* Aplica este bloque al elemento que lleva la clase campo. */
 .campo {
+  /* Organiza los hijos en una cuadrícula. */
   display: grid;
+  /* Deja 8px entre los elementos, sin añadir espacio a los bordes. */
   gap: 8px;
+  /* Permite que el ancho se reduzca hasta cero si falta espacio. */
   min-width: 0;
 }
 
+/* Selecciona label dentro del elemento que viene antes en el selector. */
 .campo label {
+  /* Da al texto un tamaño de 0.9375rem. */
   font-size: 0.9375rem;
+  /* Pone el texto en negrita. */
   font-weight: 700;
 }
 
 /* Flexbox pone el icono al lado del campo. La altura mínima de 50 px deja espacio para pulsarlo con facilidad. */
 .entrada {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Deja 10px entre los elementos, sin añadir espacio a los bordes. */
   gap: 10px;
+  /* Pone un mínimo de 50px al alto. */
   min-height: 50px;
+  /* Relleno interior en ambos lados horizontales: 14px. */
   padding-inline: 14px;
+  /* Dibuja un borde alrededor de 1px con línea continua. El color es el color de var(--borde-campo). */
   border: 1px solid var(--borde-campo);
+  /* Redondea las esquinas con 10px. */
   border-radius: 10px;
+  /* Pinta el fondo con el color de var(--fondo-campo). */
   background: var(--fondo-campo);
 }
 
+/* Selecciona svg dentro del elemento que viene antes en el selector. */
 .entrada svg {
+  /* Mantiene su tamaño en Flexbox, sin crecer ni encogerse. */
   flex: none;
+  /* Usa #64748b para el texto y los íconos que hereden ese color. */
   color: #64748b;
 }
 
+/* Selecciona input dentro del elemento que viene antes en el selector. */
 .entrada input {
+  /* Ocupa todo el ancho disponible en su contenedor. */
   width: 100%;
+  /* Permite que el ancho se reduzca hasta cero si falta espacio. */
   min-width: 0;
+  /* Pone un mínimo de 48px al alto. */
   min-height: 48px;
+  /* Quita el relleno interior de los cuatro lados. */
   padding: 0;
+  /* Quita el borde alrededor. */
   border: 0;
+  /* Deja ver el fondo que hay detrás de este elemento. */
   background: transparent;
+  /* Usa el color que usa el elemento padre para el texto y los íconos que hereden ese color. */
   color: inherit;
+  /* Conserva el tamaño y la fuente del elemento padre, también en este control. */
   font: inherit;
 }
 
 /* El borde y el icono del campo reaccionan cuando el foco está dentro del contenedor. */
 .entrada:focus-within {
+  /* Pinta el borde con el color de var(--acento). */
   border-color: var(--acento);
+  /* Dibuja el contorno (2px solid var(--acento)) sin alterar el tamaño de la caja. */
   outline: 2px solid var(--acento);
+  /* Separa el contorno 1px del borde. */
   outline-offset: 1px;
 }
 
+/* Selecciona este elemento cuando el elemento tiene el foco. */
 .entrada input:focus {
+  /* Quita el contorno propio de este elemento. */
   outline: none;
 }
 
+/* Selecciona este elemento si este elemento o un control de adentro tiene el foco. */
 .entrada:focus-within svg {
+  /* Usa el color de var(--acento) para el texto y los íconos que hereden ese color. */
   color: var(--acento);
 }
 
+/* Aplica este bloque al elemento que lleva la clase boton. */
 .boton {
+  /* Pone un mínimo de 52px al alto. */
   min-height: 52px;
+  /* Margen exterior arriba: 4px. */
   margin-top: 4px;
+  /* Relleno interior vertical de 10px y horizontal de 14px. */
   padding: 10px 14px;
+  /* Quita el borde alrededor. */
   border: 0;
+  /* Redondea las esquinas con 10px. */
   border-radius: 10px;
+  /* Pinta el fondo con el color de var(--acento). */
   background: var(--acento);
+  /* Usa #fff para el texto y los íconos que hereden ese color. */
   color: #fff;
+  /* Conserva el tamaño y la fuente del elemento padre, también en este control. */
   font: inherit;
+  /* Pone el texto en negrita. */
   font-weight: 700;
+  /* Muestra el cursor de mano al pasar por este control. */
   cursor: pointer;
 }
 
 /* El color responde al puntero solo si el botón está disponible. El estado desactivado tiene su propia regla. */
 .boton:hover:not(:disabled) {
+  /* Pinta el fondo con el color de var(--acento-oscuro). */
   background: var(--acento-oscuro);
 }
 
+/* Selecciona este elemento cuando el control está desactivado. */
 .boton:disabled {
+  /* Deja ver el elemento al 70% de opacidad. */
   opacity: 0.7;
+  /* Muestra el cursor de espera mientras este control está ocupado. */
   cursor: wait;
 }
 
+/* Aplica este bloque al elemento que lleva la clase enlace. */
 .enlace {
+  /* Coloca el elemento como bloque en su propia línea. */
   display: block;
+  /* Fija el ancho en el tamaño del contenido, dentro del espacio disponible. */
   width: fit-content;
+  /* Margen exterior arriba de 22px, a los lados de el tamaño o espacio que calcula el navegador y abajo de 0. */
   margin: 22px auto 0;
+  /* Usa el color de var(--acento) para el texto y los íconos que hereden ese color. */
   color: var(--acento);
+  /* Da al texto un tamaño de 0.875rem. */
   font-size: 0.875rem;
+  /* Pone el texto en negrita. */
   font-weight: 700;
+  /* Alinea el texto al centro. */
   text-align: center;
+  /* Subraya el texto. */
   text-decoration: underline;
+  /* Separa el subrayado 3px del texto. */
   text-underline-offset: 3px;
 }
 
+/* Selecciona este elemento cuando el puntero pasa por encima. */
 .enlace:hover {
+  /* Usa el color de var(--acento-oscuro) para el texto y los íconos que hereden ese color. */
   color: var(--acento-oscuro);
 }
 
+/* La coma aplica este mismo bloque a los 2 selectores de la lista. */
 .boton:focus-visible,
 .enlace:focus-visible {
+  /* Dibuja el contorno (2px solid var(--acento)) sin alterar el tamaño de la caja. */
   outline: 2px solid var(--acento);
+  /* Separa el contorno 3px del borde. */
   outline-offset: 3px;
 }
 
 /* El mensaje de error tiene fondo, borde y texto propios para destacarse debajo del formulario. */
 .error {
+  /* Quita el margen exterior de los cuatro lados. */
   margin: 0;
+  /* Relleno interior en los cuatro lados: 12px. */
   padding: 12px;
+  /* Dibuja un borde alrededor de 1px con línea continua. El color es #fecaca. */
   border: 1px solid #fecaca;
+  /* Redondea las esquinas con 10px. */
   border-radius: 10px;
+  /* Pinta el fondo con #fef2f2. */
   background: #fef2f2;
+  /* Usa #991b1b para el texto y los íconos que hereden ese color. */
   color: #991b1b;
+  /* Da al texto un tamaño de 0.875rem. */
   font-size: 0.875rem;
+  /* Fija la altura de cada renglón en 1.45 veces el tamaño de la letra. */
   line-height: 1.45;
 }

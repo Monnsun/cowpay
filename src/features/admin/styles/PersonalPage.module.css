@@ -1,248 +1,792 @@
+/* Aplica este bloque al elemento que lleva la clase page. */
 .page {
+  /* Variable reutilizable con var(...) para color del borde: #dfe6ef. */
   --borde: #dfe6ef;
+  /* Variable reutilizable con var(...) para color del texto de esta vista: #151d2f. */
   --tinta: #151d2f;
+  /* Variable reutilizable con var(...) para color secundario: #526073. */
   --secundario: #526073;
+  /* Variable reutilizable con var(...) para morado: #7434e9. */
   --morado: #7434e9;
+  /* Variable reutilizable con var(...) para morado oscuro: #5d23c7. */
   --morado-oscuro: #5d23c7;
+  /* Organiza los hijos en una cuadrícula. */
   display: grid;
+  /* Deja 20px entre los elementos, sin añadir espacio a los bordes. */
   gap: 20px;
+  /* Pone un máximo de 104rem al ancho. */
   max-width: 104rem;
+  /* Reparte el espacio de ambos lados para centrar el bloque en horizontal. */
   margin-inline: auto;
+  /* Usa el color de var(--tinta) para el texto y los íconos que hereden ese color. */
   color: var(--tinta);
 }
 
-.page :is(h1, h2, h3, p) { margin: 0; }
-.page h1 { font-size: 1.65rem; line-height: 1.2; letter-spacing: -.022em; }
-.page h2 { font-size: 1rem; line-height: 1.35; }
-.page h3 { font-size: .95rem; }
-.page p { line-height: 1.5; }
-.cabecera p { margin-top: 5px; color: var(--secundario); font-size: .9rem; }
+/* Se aplica si coincide con alguna de las opciones dentro de :is(...). */
+.page :is(h1, h2, h3, p) {
+  /* Quita el margen exterior de los cuatro lados. */
+  margin: 0;
+}
+/* Selecciona h1 dentro del elemento que viene antes en el selector. */
+.page h1 {
+  /* Da al texto un tamaño de 1.65rem. */
+  font-size: 1.65rem;
+  /* Fija la altura de cada renglón en 1.2 veces el tamaño de la letra. */
+  line-height: 1.2;
+  /* Acerca las letras .022em. */
+  letter-spacing: -.022em;
+}
+/* Selecciona h2 dentro del elemento que viene antes en el selector. */
+.page h2 {
+  /* Da al texto un tamaño de 1rem. */
+  font-size: 1rem;
+  /* Fija la altura de cada renglón en 1.35 veces el tamaño de la letra. */
+  line-height: 1.35;
+}
+/* Selecciona h3 dentro del elemento que viene antes en el selector. */
+.page h3 {
+  /* Da al texto un tamaño de .95rem. */
+  font-size: .95rem;
+}
+/* Selecciona p dentro del elemento que viene antes en el selector. */
+.page p {
+  /* Fija la altura de cada renglón en 1.5 veces el tamaño de la letra. */
+  line-height: 1.5;
+}
+/* Selecciona p dentro del elemento que viene antes en el selector. */
+.cabecera p {
+  /* Margen exterior arriba: 5px. */
+  margin-top: 5px;
+  /* Usa el color de var(--secundario) para el texto y los íconos que hereden ese color. */
+  color: var(--secundario);
+  /* Da al texto un tamaño de .9rem. */
+  font-size: .9rem;
+}
+/* La coma aplica este mismo bloque a los 5 selectores de la lista. */
 .cabecera, .fila, .acciones, .pieDialogo, .dialogoCabeza {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Deja 10px entre los elementos, sin añadir espacio a los bordes. */
   gap: 10px;
 }
-.cabecera, .fila, .dialogoCabeza { justify-content: space-between; }
-.cabecera, .fila, .pieDialogo { flex-wrap: wrap; }
+/* La coma aplica este mismo bloque a los 3 selectores de la lista. */
+.cabecera, .fila, .dialogoCabeza {
+  /* Reparte el espacio entre los hijos y deja el primero y el último en los extremos. */
+  justify-content: space-between;
+}
+/* La coma aplica este mismo bloque a los 3 selectores de la lista. */
+.cabecera, .fila, .pieDialogo {
+  /* Permite pasar elementos a otra fila cuando ya no caben. */
+  flex-wrap: wrap;
+}
 
-.pestanas { display: flex; gap: 6px; border-bottom: 1px solid var(--borde); }
+/* Aplica este bloque al elemento que lleva la clase pestanas. */
+.pestanas {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
+  display: flex;
+  /* Deja 6px entre los elementos, sin añadir espacio a los bordes. */
+  gap: 6px;
+  /* Dibuja un borde inferior de 1px con línea continua. El color es el color de var(--borde). */
+  border-bottom: 1px solid var(--borde);
+}
+/* Selecciona a dentro del elemento que viene antes en el selector. */
 .pestanas a {
+  /* Coloca el elemento como bloque en su propia línea. */
   display: block;
+  /* Pone un mínimo de 44px al alto. */
   min-height: 44px;
+  /* Relleno interior vertical de 12px y horizontal de 17px. */
   padding: 12px 17px;
+  /* Dibuja un borde inferior de 2px con línea continua. El color es transparente. */
   border-bottom: 2px solid transparent;
+  /* Usa el color de var(--secundario) para el texto y los íconos que hereden ese color. */
   color: var(--secundario);
+  /* Da al texto un tamaño de .9rem. */
   font-size: .9rem;
+  /* Ajusta el grosor del texto a 600 dentro de los pesos disponibles de la fuente. */
   font-weight: 600;
+  /* Quita adornos del texto, como el subrayado del enlace. */
   text-decoration: none;
 }
-.pestanas a:hover { color: var(--morado-oscuro); }
+/* Selecciona este elemento cuando el puntero pasa por encima. */
+.pestanas a:hover {
+  /* Usa el color de var(--morado-oscuro) para el texto y los íconos que hereden ese color. */
+  color: var(--morado-oscuro);
+}
 /* El selector de atributo encuentra el enlace de la pestaña activa que React marca con `aria-current="page"`. */
 .pestanas a[aria-current="page"] {
+  /* Usa el color de var(--morado-oscuro) para el texto y los íconos que hereden ese color. */
   color: var(--morado-oscuro);
+  /* Pinta el borde inferior con el color de var(--morado). */
   border-bottom-color: var(--morado);
+  /* Pinta el fondo con #fff. */
   background: #fff;
 }
 
 /* La nómina y la actividad se apilan cuando falta espacio, con desplazamiento horizontal propio en la tabla. */
 .columnas {
+  /* Organiza los hijos en una cuadrícula. */
   display: grid;
+  /* Organiza columnas en este orden: 8fr del reparto, con mínimo cero, 5fr del reparto, con mínimo cero. */
   grid-template-columns: minmax(0, 8fr) minmax(0, 5fr);
+  /* Deja 20px entre los elementos, sin añadir espacio a los bordes. */
   gap: 20px;
+  /* Alinea los hijos al inicio. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: start;
 }
-.lateral { display: grid; gap: 16px; min-width: 0; }
-.panel {
+/* Aplica este bloque al elemento que lleva la clase lateral. */
+.lateral {
+  /* Organiza los hijos en una cuadrícula. */
   display: grid;
-  gap: 12px;
+  /* Deja 16px entre los elementos, sin añadir espacio a los bordes. */
+  gap: 16px;
+  /* Permite que el ancho se reduzca hasta cero si falta espacio. */
   min-width: 0;
+}
+/* Aplica este bloque al elemento que lleva la clase panel. */
+.panel {
+  /* Organiza los hijos en una cuadrícula. */
+  display: grid;
+  /* Deja 12px entre los elementos, sin añadir espacio a los bordes. */
+  gap: 12px;
+  /* Permite que el ancho se reduzca hasta cero si falta espacio. */
+  min-width: 0;
+  /* Relleno interior en los cuatro lados: 16px. */
   padding: 16px;
+  /* Dibuja un borde alrededor de 1px con línea continua. El color es el color de var(--borde). */
   border: 1px solid var(--borde);
+  /* Redondea las esquinas con 12px. */
   border-radius: 12px;
+  /* Pinta el fondo con #fff. */
   background: #fff;
 }
 
-.tablaContenedor { overflow-x: auto; scrollbar-width: thin; }
+/* Aplica este bloque al elemento que lleva la clase tablaContenedor. */
+.tablaContenedor {
+  /* Permite desplazarse de lado a lado cuando el contenido se desborda. */
+  overflow-x: auto;
+  /* Usa una barra de desplazamiento más delgada. */
+  scrollbar-width: thin;
+}
+/* Aplica este bloque al elemento que lleva la clase tabla. */
 .tabla {
+  /* Ocupa todo el ancho disponible en su contenedor. */
   width: 100%;
+  /* Une los bordes vecinos de las celdas en una sola línea. */
   border-collapse: collapse;
+  /* Da al texto un tamaño de .86rem. */
   font-size: .86rem;
 }
+/* Se aplica si coincide con alguna de las opciones dentro de :is(...). */
 .tabla :is(th, td) {
+  /* Relleno interior vertical de 10px y horizontal de 9px. */
   padding: 10px 9px;
+  /* Alinea el texto al inicio. */
   text-align: start;
+  /* Centra verticalmente el contenido respecto a su fila o línea. */
   vertical-align: middle;
 }
 /* El signo `+` selecciona una celda que sigue a otra. El borde separa las columnas interiores sin enmarcar la primera. */
-.tabla :is(th, td) + :is(th, td) { border-inline-start: 1px solid #f0f3f7; }
+.tabla :is(th, td) + :is(th, td) {
+  /* Dibuja un borde del inicio horizontal de 1px con línea continua. El color es #f0f3f7. */
+  border-inline-start: 1px solid #f0f3f7;
+}
+/* Selecciona th dentro del elemento que viene antes en el selector. */
 .tabla thead th {
+  /* Dibuja un borde inferior de 1px con línea continua. El color es el color de var(--borde). */
   border-bottom: 1px solid var(--borde);
+  /* Usa el color de var(--secundario) para el texto y los íconos que hereden ese color. */
   color: var(--secundario);
+  /* Da al texto un tamaño de .78rem. */
   font-size: .78rem;
+  /* Ajusta el grosor del texto a 650 dentro de los pesos disponibles de la fuente. */
   font-weight: 650;
 }
-.tabla tbody tr + tr { border-top: 1px solid #edf1f5; }
-.tabla .celdaAcciones { text-align: end; }
-.celdaAcciones .acciones, .pieDialogo { justify-content: flex-end; }
-.tabla .tablaVacia { padding-block: 16px; color: var(--secundario); line-height: 1.45; }
-.tablaVacia svg { margin-inline-end: 5px; vertical-align: middle; }
+/* El signo + aplica el estilo al elemento que viene justo después del anterior. */
+.tabla tbody tr + tr {
+  /* Dibuja un borde superior de 1px con línea continua. El color es #edf1f5. */
+  border-top: 1px solid #edf1f5;
+}
+/* Selecciona .celdaAcciones dentro del elemento que viene antes en el selector. */
+.tabla .celdaAcciones {
+  /* Alinea el texto al final. */
+  text-align: end;
+}
+/* La coma aplica este mismo bloque a los 2 selectores de la lista. */
+.celdaAcciones .acciones, .pieDialogo {
+  /* Acomoda el grupo al final en la dirección principal. */
+  justify-content: flex-end;
+}
+/* Selecciona .tablaVacia dentro del elemento que viene antes en el selector. */
+.tabla .tablaVacia {
+  /* Relleno interior en ambos lados verticales: 16px. */
+  padding-block: 16px;
+  /* Usa el color de var(--secundario) para el texto y los íconos que hereden ese color. */
+  color: var(--secundario);
+  /* Fija la altura de cada renglón en 1.45 veces el tamaño de la letra. */
+  line-height: 1.45;
+}
+/* Selecciona svg dentro del elemento que viene antes en el selector. */
+.tablaVacia svg {
+  /* Margen exterior al final horizontal: 5px. */
+  margin-inline-end: 5px;
+  /* Centra verticalmente el contenido respecto a su fila o línea. */
+  vertical-align: middle;
+}
 
-.persona { display: flex; align-items: center; gap: 9px; }
+/* Aplica este bloque al elemento que lleva la clase persona. */
+.persona {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
+  display: flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
+  align-items: center;
+  /* Deja 9px entre los elementos, sin añadir espacio a los bordes. */
+  gap: 9px;
+}
+/* Aplica este bloque al elemento que lleva la clase avatar. */
 .avatar {
+  /* Organiza los hijos en una cuadrícula. */
   display: grid;
+  /* Centra los hijos en horizontal y vertical. */
   place-items: center;
+  /* Fija el ancho en 34px. */
   width: 34px;
+  /* Fija el alto en 34px. */
   height: 34px;
+  /* En Flexbox, parte de 34px, no crece y no se encoge. */
   flex: 0 0 34px;
+  /* Redondea el contorno al 50% para formar un círculo si la caja es cuadrada. */
   border-radius: 50%;
+  /* Usa #5425a7 para el texto y los íconos que hereden ese color. */
   color: #5425a7;
+  /* Pinta el fondo con #eee8fd. */
   background: #eee8fd;
+  /* Da al texto un tamaño de .76rem. */
   font-size: .76rem;
+  /* Pone el texto en negrita. */
   font-weight: 700;
+  /* Hace que la imagen llene su caja, recortando lo que sobre. */
   object-fit: cover;
 }
-.secundario, .identidad span { color: var(--secundario); font-size: .8125rem; font-weight: 400; }
-.identidad { display: grid; gap: 3px; min-width: 0; overflow-wrap: anywhere; }
-.lista { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
-.lista:empty { display: none; }
-.lista > li { border-top: 1px solid var(--borde); padding-top: 12px; }
-.lista .acciones { flex-wrap: wrap; }
+/* La coma aplica este mismo bloque a los 2 selectores de la lista. */
+.secundario, .identidad span {
+  /* Usa el color de var(--secundario) para el texto y los íconos que hereden ese color. */
+  color: var(--secundario);
+  /* Da al texto un tamaño de .8125rem. */
+  font-size: .8125rem;
+  /* Deja el trazo del texto en peso normal. */
+  font-weight: 400;
+}
+/* Aplica este bloque al elemento que lleva la clase identidad. */
+.identidad {
+  /* Organiza los hijos en una cuadrícula. */
+  display: grid;
+  /* Deja 3px entre los elementos, sin añadir espacio a los bordes. */
+  gap: 3px;
+  /* Permite que el ancho se reduzca hasta cero si falta espacio. */
+  min-width: 0;
+  /* Permite cortar palabras largas si ya no caben en la línea. */
+  overflow-wrap: anywhere;
+}
+/* Aplica este bloque al elemento que lleva la clase lista. */
+.lista {
+  /* Organiza los hijos en una cuadrícula. */
+  display: grid;
+  /* Deja 12px entre los elementos, sin añadir espacio a los bordes. */
+  gap: 12px;
+  /* Quita el margen exterior de los cuatro lados. */
+  margin: 0;
+  /* Quita el relleno interior de los cuatro lados. */
+  padding: 0;
+  /* Quita las viñetas o la numeración de la lista. */
+  list-style: none;
+}
+/* Selecciona este elemento si el elemento está vacío. */
+.lista:empty {
+  /* Oculta el elemento y elimina el espacio que ocupaba. */
+  display: none;
+}
+/* El signo > selecciona un hijo directo del elemento anterior. */
+.lista > li {
+  /* Dibuja un borde superior de 1px con línea continua. El color es el color de var(--borde). */
+  border-top: 1px solid var(--borde);
+  /* Relleno interior arriba: 12px. */
+  padding-top: 12px;
+}
+/* Selecciona .acciones dentro del elemento que viene antes en el selector. */
+.lista .acciones {
+  /* Permite pasar elementos a otra fila cuando ya no caben. */
+  flex-wrap: wrap;
+}
 
+/* Selecciona button dentro del elemento que viene antes en el selector. */
 .page button {
+  /* Mantiene la caja en la línea y acomoda sus hijos con Flexbox. */
   display: inline-flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Acomoda el grupo al centro en la dirección principal. */
   justify-content: center;
+  /* Deja 6px entre los elementos, sin añadir espacio a los bordes. */
   gap: 6px;
+  /* Pone un mínimo de 38px al alto. */
   min-height: 38px;
+  /* Relleno interior vertical de 7px y horizontal de 11px. */
   padding: 7px 11px;
+  /* Usa #26364e para el texto y los íconos que hereden ese color. */
   color: #26364e;
+  /* Pinta el fondo con #fff. */
   background: #fff;
+  /* Dibuja un borde alrededor de 1px con línea continua. El color es el color de var(--borde). */
   border: 1px solid var(--borde);
+  /* Redondea las esquinas con 7px. */
   border-radius: 7px;
+  /* Conserva el tamaño y la fuente del elemento padre, también en este control. */
   font: inherit;
+  /* Da al texto un tamaño de .83rem. */
   font-size: .83rem;
+  /* Ajusta el grosor del texto a 650 dentro de los pesos disponibles de la fuente. */
   font-weight: 650;
+  /* Muestra el cursor de mano al pasar por este control. */
   cursor: pointer;
 }
-.page button:hover { background: #f1f3f8; }
+/* Selecciona este elemento cuando el puntero pasa por encima. */
+.page button:hover {
+  /* Pinta el fondo con #f1f3f8. */
+  background: #f1f3f8;
+}
 /* `:is` agrupa varios controles. El contorno aparece cuando el navegador indica que necesitan un foco visible. */
-.page :is(a, button, input, select):focus-visible { outline: 2px solid var(--morado); outline-offset: 2px; }
-.page button:disabled { opacity: .65; cursor: wait; }
-.page .principal { color: #fff; background: var(--morado); border-color: var(--morado); }
-.page .principal:hover { background: var(--morado-oscuro); }
-.page .peligro { color: #fff; background: #b32323; border-color: #b32323; }
-.page .peligro:hover { background: #8f2020; }
-.page .iconoAccion { width: 34px; min-height: 34px; padding: 0; background: #f4f6fa; color: #243248; }
-.page .iconoAccion:hover { background: #e8edf6; }
-.page .borrar { color: #a52323; background: #ffebeb; border-color: #ffdbdb; }
-.page .borrar:hover { background: #ffdddd; }
+.page :is(a, button, input, select):focus-visible {
+  /* Dibuja el contorno (2px solid var(--morado)) sin alterar el tamaño de la caja. */
+  outline: 2px solid var(--morado);
+  /* Separa el contorno 2px del borde. */
+  outline-offset: 2px;
+}
+/* Selecciona este elemento cuando el control está desactivado. */
+.page button:disabled {
+  /* Deja ver el elemento al 65% de opacidad. */
+  opacity: .65;
+  /* Muestra el cursor de espera mientras este control está ocupado. */
+  cursor: wait;
+}
+/* Selecciona .principal dentro del elemento que viene antes en el selector. */
+.page .principal {
+  /* Usa #fff para el texto y los íconos que hereden ese color. */
+  color: #fff;
+  /* Pinta el fondo con el color de var(--morado). */
+  background: var(--morado);
+  /* Pinta el borde con el color de var(--morado). */
+  border-color: var(--morado);
+}
+/* Selecciona este elemento cuando el puntero pasa por encima. */
+.page .principal:hover {
+  /* Pinta el fondo con el color de var(--morado-oscuro). */
+  background: var(--morado-oscuro);
+}
+/* Selecciona .peligro dentro del elemento que viene antes en el selector. */
+.page .peligro {
+  /* Usa #fff para el texto y los íconos que hereden ese color. */
+  color: #fff;
+  /* Pinta el fondo con #b32323. */
+  background: #b32323;
+  /* Pinta el borde con #b32323. */
+  border-color: #b32323;
+}
+/* Selecciona este elemento cuando el puntero pasa por encima. */
+.page .peligro:hover {
+  /* Pinta el fondo con #8f2020. */
+  background: #8f2020;
+}
+/* Selecciona .iconoAccion dentro del elemento que viene antes en el selector. */
+.page .iconoAccion {
+  /* Fija el ancho en 34px. */
+  width: 34px;
+  /* Pone un mínimo de 34px al alto. */
+  min-height: 34px;
+  /* Quita el relleno interior de los cuatro lados. */
+  padding: 0;
+  /* Pinta el fondo con #f4f6fa. */
+  background: #f4f6fa;
+  /* Usa #243248 para el texto y los íconos que hereden ese color. */
+  color: #243248;
+}
+/* Selecciona este elemento cuando el puntero pasa por encima. */
+.page .iconoAccion:hover {
+  /* Pinta el fondo con #e8edf6. */
+  background: #e8edf6;
+}
+/* Selecciona .borrar dentro del elemento que viene antes en el selector. */
+.page .borrar {
+  /* Usa #a52323 para el texto y los íconos que hereden ese color. */
+  color: #a52323;
+  /* Pinta el fondo con #ffebeb. */
+  background: #ffebeb;
+  /* Pinta el borde con #ffdbdb. */
+  border-color: #ffdbdb;
+}
+/* Selecciona este elemento cuando el puntero pasa por encima. */
+.page .borrar:hover {
+  /* Pinta el fondo con #ffdddd. */
+  background: #ffdddd;
+}
 
+/* La coma aplica este mismo bloque a los 2 selectores de la lista. */
 .activa, .inactiva {
+  /* Deja el elemento en la misma línea y permite darle ancho y alto. */
   display: inline-block;
+  /* Relleno interior vertical de 3px y horizontal de 8px. */
   padding: 3px 8px;
+  /* Redondea las esquinas con 5px. */
   border-radius: 5px;
+  /* Da al texto un tamaño de .75rem. */
   font-size: .75rem;
+  /* Ajusta el grosor del texto a 650 dentro de los pesos disponibles de la fuente. */
   font-weight: 650;
+  /* Mantiene el texto en un solo renglón. */
   white-space: nowrap;
 }
-.activa { color: #12603c; background: #e0f7e9; }
-.inactiva { color: #a42828; background: #ffe6e6; }
-.aviso, .alerta { border-radius: 7px; padding: 9px 12px; font-size: .875rem; }
-.aviso { color: #12603c; background: #e5f6ed; }
-.alerta { color: #8f2525; background: #fff0ee; }
+/* Aplica este bloque al elemento que lleva la clase activa. */
+.activa {
+  /* Usa #12603c para el texto y los íconos que hereden ese color. */
+  color: #12603c;
+  /* Pinta el fondo con #e0f7e9. */
+  background: #e0f7e9;
+}
+/* Aplica este bloque al elemento que lleva la clase inactiva. */
+.inactiva {
+  /* Usa #a42828 para el texto y los íconos que hereden ese color. */
+  color: #a42828;
+  /* Pinta el fondo con #ffe6e6. */
+  background: #ffe6e6;
+}
+/* La coma aplica este mismo bloque a los 2 selectores de la lista. */
+.aviso, .alerta {
+  /* Redondea las esquinas con 7px. */
+  border-radius: 7px;
+  /* Relleno interior vertical de 9px y horizontal de 12px. */
+  padding: 9px 12px;
+  /* Da al texto un tamaño de .875rem. */
+  font-size: .875rem;
+}
+/* Aplica este bloque al elemento que lleva la clase aviso. */
+.aviso {
+  /* Usa #12603c para el texto y los íconos que hereden ese color. */
+  color: #12603c;
+  /* Pinta el fondo con #e5f6ed. */
+  background: #e5f6ed;
+}
+/* Aplica este bloque al elemento que lleva la clase alerta. */
+.alerta {
+  /* Usa #8f2525 para el texto y los íconos que hereden ese color. */
+  color: #8f2525;
+  /* Pinta el fondo con #fff0ee. */
+  background: #fff0ee;
+}
 
 /* `min()` limita el ancho a 38 rem o al espacio disponible. El tope de altura deja sitio alrededor del formulario. */
 .dialogo {
+  /* Cuenta el borde y el relleno dentro del ancho y alto declarados. */
   box-sizing: border-box;
+  /* Fija el ancho en la menor medida de min(38rem, calc(100% - 32px)). */
   width: min(38rem, calc(100% - 32px));
+  /* Pone un máximo de la menor medida de min(90dvh, 42rem) al alto. */
   max-height: min(90dvh, 42rem);
+  /* Relleno interior en los cuatro lados: 21px. */
   padding: 21px;
+  /* Dibuja un borde alrededor de 1px con línea continua. El color es el color de var(--borde). */
   border: 1px solid var(--borde);
+  /* Redondea las esquinas con 12px. */
   border-radius: 12px;
+  /* Usa el color de var(--tinta) para el texto y los íconos que hereden ese color. */
   color: var(--tinta);
+  /* Pinta el fondo con #fff. */
   background: #fff;
+  /* Alinea el texto al inicio. */
   text-align: start;
+  /* Añade una sombra alrededor de la caja para separarla visualmente del fondo. */
   box-shadow: 0 18px 48px rgb(24 30 46 / 22%);
 }
 /* La cuadrícula se activa solo cuando el diálogo nativo está abierto. */
-.dialogo[open] { display: grid; gap: 14px; }
-.dialogo::backdrop { background: rgb(22 30 48 / 52%); }
-.encabezadoClave { display: grid; gap: 4px; }
-.camposClave { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.camposPersona > :last-child { grid-column: 1 / -1; }
-.formulario { display: grid; gap: 12px; }
-.pieDialogo { grid-column: 1 / -1; }
-.formulario label { display: grid; align-content: start; gap: 5px; font-size: .86rem; font-weight: 600; }
+.dialogo[open] {
+  /* Organiza los hijos en una cuadrícula. */
+  display: grid;
+  /* Deja 14px entre los elementos, sin añadir espacio a los bordes. */
+  gap: 14px;
+}
+/* Selecciona el fondo detrás del diálogo abierto. */
+.dialogo::backdrop {
+  /* Pinta el fondo con rgb(22 30 48 / 52%). */
+  background: rgb(22 30 48 / 52%);
+}
+/* Aplica este bloque al elemento que lleva la clase encabezadoClave. */
+.encabezadoClave {
+  /* Organiza los hijos en una cuadrícula. */
+  display: grid;
+  /* Deja 4px entre los elementos, sin añadir espacio a los bordes. */
+  gap: 4px;
+}
+/* Aplica este bloque al elemento que lleva la clase camposClave. */
+.camposClave {
+  /* Organiza los hijos en una cuadrícula. */
+  display: grid;
+  /* Crea 2 columnas iguales, que se reparten el espacio disponible. */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* Deja 12px entre los elementos, sin añadir espacio a los bordes. */
+  gap: 12px;
+}
+/* Selecciona este elemento si es el último hijo. */
+.camposPersona > :last-child {
+  /* Ocupa todas las columnas, desde la primera hasta la última. */
+  grid-column: 1 / -1;
+}
+/* Aplica este bloque al elemento que lleva la clase formulario. */
+.formulario {
+  /* Organiza los hijos en una cuadrícula. */
+  display: grid;
+  /* Deja 12px entre los elementos, sin añadir espacio a los bordes. */
+  gap: 12px;
+}
+/* Aplica este bloque al elemento que lleva la clase pieDialogo. */
+.pieDialogo {
+  /* Ocupa todas las columnas, desde la primera hasta la última. */
+  grid-column: 1 / -1;
+}
+/* Selecciona label dentro del elemento que viene antes en el selector. */
+.formulario label {
+  /* Organiza los hijos en una cuadrícula. */
+  display: grid;
+  /* Coloca el conjunto de filas o columnas al inicio si sobra espacio transversal. */
+  align-content: start;
+  /* Deja 5px entre los elementos, sin añadir espacio a los bordes. */
+  gap: 5px;
+  /* Da al texto un tamaño de .86rem. */
+  font-size: .86rem;
+  /* Ajusta el grosor del texto a 600 dentro de los pesos disponibles de la fuente. */
+  font-weight: 600;
+}
 /* Esta regla da el mismo tamaño a entradas visibles y listas desplegables. Los campos ocultos se excluyen con `:not`. */
 .formulario :is(input:not([type="hidden"]), select) {
+  /* Cuenta el borde y el relleno dentro del ancho y alto declarados. */
   box-sizing: border-box;
+  /* Ocupa todo el ancho disponible en su contenedor. */
   width: 100%;
+  /* Permite que el ancho se reduzca hasta cero si falta espacio. */
   min-width: 0;
+  /* Pone un mínimo de 42px al alto. */
   min-height: 42px;
+  /* Relleno interior vertical de 8px y horizontal de 10px. */
   padding: 8px 10px;
+  /* Dibuja un borde alrededor de 1px con línea continua. El color es #cbd6e5. */
   border: 1px solid #cbd6e5;
+  /* Redondea las esquinas con 7px. */
   border-radius: 7px;
+  /* Usa el color que usa el elemento padre para el texto y los íconos que hereden ese color. */
   color: inherit;
+  /* Pinta el fondo con #fff. */
   background: #fff;
+  /* Conserva el tamaño y la fuente del elemento padre, también en este control. */
   font: inherit;
+  /* Deja el trazo del texto en peso normal. */
   font-weight: 400;
 }
-.formulario input::placeholder { color: #59667a; }
-.campoClave, .campoFoto { display: grid; align-content: start; gap: 5px; min-width: 0; }
+/* Selecciona el texto de ejemplo del campo. */
+.formulario input::placeholder {
+  /* Usa #59667a para el texto y los íconos que hereden ese color. */
+  color: #59667a;
+}
+/* La coma aplica este mismo bloque a los 2 selectores de la lista. */
+.campoClave, .campoFoto {
+  /* Organiza los hijos en una cuadrícula. */
+  display: grid;
+  /* Coloca el conjunto de filas o columnas al inicio si sobra espacio transversal. */
+  align-content: start;
+  /* Deja 5px entre los elementos, sin añadir espacio a los bordes. */
+  gap: 5px;
+  /* Permite que el ancho se reduzca hasta cero si falta espacio. */
+  min-width: 0;
+}
 /* El contenedor sirve como referencia para colocar el botón del ojo encima de la entrada de contraseña. */
-.entradaClave { position: relative; }
-.formulario .entradaClave input { padding-inline-end: 42px; }
+.entradaClave {
+  /* Conserva su lugar y sirve de referencia para hijos con position: absolute. */
+  position: relative;
+}
+/* Selecciona input dentro del elemento que viene antes en el selector. */
+.formulario .entradaClave input {
+  /* Relleno interior al final horizontal: 42px. */
+  padding-inline-end: 42px;
+}
+/* Selecciona button dentro del elemento que viene antes en el selector. */
 .page .entradaClave button {
+  /* Saca la caja del flujo y la coloca respecto al contenedor de referencia. */
   position: absolute;
+  /* Deja 1px respecto a los bordes superior e inferior. */
   inset-block: 1px;
+  /* Deja 1px respecto al borde horizontal final. */
   inset-inline-end: 1px;
+  /* Fija el ancho en 39px. */
   width: 39px;
+  /* Permite que la altura se reduzca hasta cero si falta espacio. */
   min-height: 0;
+  /* Quita el relleno interior de los cuatro lados. */
   padding: 0;
+  /* Quita el borde alrededor. */
   border: 0;
+  /* Deja ver el fondo que hay detrás de este elemento. */
   background: transparent;
+  /* Usa el color de var(--secundario) para el texto y los íconos que hereden ese color. */
   color: var(--secundario);
 }
-.page .entradaClave button:hover { background: #f1f3f8; }
-.campoFoto small { color: var(--secundario); font-weight: 400; }
-.campoFoto .errorFoto { color: #8f2525; }
+/* Selecciona este elemento cuando el puntero pasa por encima. */
+.page .entradaClave button:hover {
+  /* Pinta el fondo con #f1f3f8. */
+  background: #f1f3f8;
+}
+/* Selecciona small dentro del elemento que viene antes en el selector. */
+.campoFoto small {
+  /* Usa el color de var(--secundario) para el texto y los íconos que hereden ese color. */
+  color: var(--secundario);
+  /* Deja el trazo del texto en peso normal. */
+  font-weight: 400;
+}
+/* Selecciona .errorFoto dentro del elemento que viene antes en el selector. */
+.campoFoto .errorFoto {
+  /* Usa #8f2525 para el texto y los íconos que hereden ese color. */
+  color: #8f2525;
+}
+/* Selecciona .quitarSeleccionFoto dentro del elemento que viene antes en el selector. */
 .page .quitarSeleccionFoto {
+  /* Coloca este elemento al inicio en el ancho de su propia celda. */
   justify-self: start;
+  /* Pone un mínimo de 36px al alto. */
   min-height: 36px;
+  /* Relleno interior en ambos lados horizontales: 8px. */
   padding-inline: 8px;
 }
-.formulario .campoFoto input[type="file"] { font-size: .8125rem; }
+/* Restringe el estilo a elementos que tengan el atributo indicado y, si aparece, su valor. */
+.formulario .campoFoto input[type="file"] {
+  /* Da al texto un tamaño de .8125rem. */
+  font-size: .8125rem;
+}
+/* Selecciona input::file-selector-button dentro del elemento que viene antes en el selector. */
 .campoFoto input::file-selector-button {
+  /* Margen exterior al final horizontal: 7px. */
   margin-inline-end: 7px;
+  /* Relleno interior vertical de 4px y horizontal de 6px. */
   padding: 4px 6px;
+  /* Quita el borde alrededor. */
   border: 0;
+  /* Redondea las esquinas con 4px. */
   border-radius: 4px;
+  /* Pinta el fondo con #f0eafe. */
   background: #f0eafe;
+  /* Usa el color de var(--morado-oscuro) para el texto y los íconos que hereden ese color. */
   color: var(--morado-oscuro);
+  /* Conserva el tamaño y la fuente del elemento padre, también en este control. */
   font: inherit;
+  /* Muestra el cursor de mano al pasar por este control. */
   cursor: pointer;
 }
-.formulario .quitarFoto { display: flex; align-items: center; gap: 7px; font-weight: 400; }
-.formulario .quitarFoto input { width: 16px; min-height: 16px; margin: 0; accent-color: var(--morado); }
-
-@media (max-width: 1180px) {
-  .columnas { grid-template-columns: minmax(0, 1fr); }
-  .lateral { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+/* Selecciona .quitarFoto dentro del elemento que viene antes en el selector. */
+.formulario .quitarFoto {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
+  display: flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
+  align-items: center;
+  /* Deja 7px entre los elementos, sin añadir espacio a los bordes. */
+  gap: 7px;
+  /* Deja el trazo del texto en peso normal. */
+  font-weight: 400;
+}
+/* Selecciona input dentro del elemento que viene antes en el selector. */
+.formulario .quitarFoto input {
+  /* Fija el ancho en 16px. */
+  width: 16px;
+  /* Pone un mínimo de 16px al alto. */
+  min-height: 16px;
+  /* Quita el margen exterior de los cuatro lados. */
+  margin: 0;
+  /* Da el color el color de var(--morado) al control nativo, como una casilla marcada. */
+  accent-color: var(--morado);
 }
 
+/* Aplica este bloque solo cuando el ancho es de 1180px o menos. */
+@media (max-width: 1180px) {
+  /* Aplica este bloque al elemento que lleva la clase columnas. */
+  .columnas {
+    /* Crea una sola columna que ocupa el espacio libre y puede encogerse hasta cero. */
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* Aplica este bloque al elemento que lleva la clase lateral. */
+  .lateral {
+    /* Crea 2 columnas iguales, que se reparten el espacio disponible. */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* Alinea los hijos al inicio. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
+    align-items: start;
+  }
+}
+
+/* Aplica este bloque solo cuando el ancho es de 670px o menos. */
 @media (max-width: 670px) {
-  .page { gap: 15px; }
-  .lateral { grid-template-columns: minmax(0, 1fr); }
-  .panel { padding: 12px; }
-  .pestanas a { padding-inline: 12px; }
-  .avatar { display: none; }
-  .tabla :is(td, th) { padding-inline: 4px; }
-  .tabla .acciones { gap: 4px; }
-  .page .iconoAccion { width: 35px; min-height: 38px; }
+  /* Aplica este bloque al elemento que lleva la clase page. */
+  .page {
+    /* Deja 15px entre los elementos, sin añadir espacio a los bordes. */
+    gap: 15px;
+  }
+  /* Aplica este bloque al elemento que lleva la clase lateral. */
+  .lateral {
+    /* Crea una sola columna que ocupa el espacio libre y puede encogerse hasta cero. */
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* Aplica este bloque al elemento que lleva la clase panel. */
+  .panel {
+    /* Relleno interior en los cuatro lados: 12px. */
+    padding: 12px;
+  }
+  /* Selecciona a dentro del elemento que viene antes en el selector. */
+  .pestanas a {
+    /* Relleno interior en ambos lados horizontales: 12px. */
+    padding-inline: 12px;
+  }
+  /* Aplica este bloque al elemento que lleva la clase avatar. */
+  .avatar {
+    /* Oculta el elemento y elimina el espacio que ocupaba. */
+    display: none;
+  }
+  /* Se aplica si coincide con alguna de las opciones dentro de :is(...). */
+  .tabla :is(td, th) {
+    /* Relleno interior en ambos lados horizontales: 4px. */
+    padding-inline: 4px;
+  }
+  /* Selecciona .acciones dentro del elemento que viene antes en el selector. */
+  .tabla .acciones {
+    /* Deja 4px entre los elementos, sin añadir espacio a los bordes. */
+    gap: 4px;
+  }
+  /* Selecciona .iconoAccion dentro del elemento que viene antes en el selector. */
+  .page .iconoAccion {
+    /* Fija el ancho en 35px. */
+    width: 35px;
+    /* Pone un mínimo de 38px al alto. */
+    min-height: 38px;
+  }
 }
 
 /* Los campos de contraseña se apilan y el diálogo usa la altura visible para que sus acciones queden al alcance. */
 @media (max-width: 480px) {
-  .camposClave { grid-template-columns: minmax(0, 1fr); }
-  .dialogo { max-height: calc(100dvh - 28px); padding: 17px; scrollbar-width: thin; }
+  /* Aplica este bloque al elemento que lleva la clase camposClave. */
+  .camposClave {
+    /* Crea una sola columna que ocupa el espacio libre y puede encogerse hasta cero. */
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* Aplica este bloque al elemento que lleva la clase dialogo. */
+  .dialogo {
+    /* Pone un máximo de calc(100dvh - 28px) (tamaño calculado) al alto. */
+    max-height: calc(100dvh - 28px);
+    /* Relleno interior en los cuatro lados: 17px. */
+    padding: 17px;
+    /* Usa una barra de desplazamiento más delgada. */
+    scrollbar-width: thin;
+  }
 }

@@ -59,13 +59,13 @@ model Restaurante {
 
 // Es la cuenta que vamos a crear al preparar la base para administrar CowPay.
 model SuperAdmin {
-  id String @id
+  id String @id // PK
   name String
-  email String @unique
-  emailVerified Boolean
-  image String?
-  createdAt DateTime
-  updatedAt DateTime 
+  email String @unique // NOT NULL
+  emailVerified Boolean // TRUE, FALSE
+  image String? // URL /public/images/perfil.jpg, // ? indica que es opcional llenarlo.
+  createdAt DateTime // FechaCreacion año/mes/dia/hora/minutos/
+  updatedAt DateTime  // cuando informacion del perfil se guarda una fecha en este atributo
   sessions SessionSuperAdmin[]
   accounts CredencialSuperAdmin[]
   // sessions son los accesos abiertos y accounts son los métodos para entrar.

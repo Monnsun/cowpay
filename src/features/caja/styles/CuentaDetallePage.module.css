@@ -1,9 +1,11 @@
 /* Estilos básicos de la pantalla en construcción */
 .page {
+  /* Relleno interior en los cuatro lados: 24px. */
   padding: 24px;
 }
 
 /* El título arranca en el borde interior para que el padding de la página marque el inicio del identificador de la cuenta. */
 .page h1 {
+  /* Margen exterior arriba: 0. */
   margin-top: 0;
 }

@@ -1,14 +1,20 @@
 /* Los errores de formato y envío tienen el mismo aspecto en todos los cargos. */
 .error {
+  /* Margen exterior arriba de 8px, a los lados de 0 y abajo de 0. */
   margin: 8px 0 0;
+  /* Usa #a02424 para el texto y los íconos que hereden ese color. */
   color: #a02424;
+  /* Da al texto un tamaño de 0.875rem. */
   font-size: 0.875rem;
   /* Separa las líneas del mensaje cuando el error ocupa más de una en pantallas estrechas. */
+  /* Fija la altura de cada renglón en 1.4 veces el tamaño de la letra. */
   line-height: 1.4;
 }
 
 /* Atenúa el botón durante el envío sin cambiar los colores propios del formulario. */
 .boton:disabled {
+  /* Usa el cursor normal del navegador. */
   cursor: default;
+  /* Deja ver el elemento al 75% de opacidad. */
   opacity: 0.75;
 }

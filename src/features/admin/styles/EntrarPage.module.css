@@ -1,82 +1,132 @@
 /* La foto acompaña el formulario en escritorio. En móvil queda solo el acceso, con menos márgenes. */
 .pagina {
+  /* Variable reutilizable con var(...) para color principal de los controles: #6d28d9. */
   --acento: #6d28d9;
+  /* Variable reutilizable con var(...) para fondo suave del color principal: #f3ebff. */
   --acento-suave: #f3ebff;
+  /* Variable reutilizable con var(...) para versión oscura del color principal: #5b21b6. */
   --acento-oscuro: #5b21b6;
+  /* Variable reutilizable con var(...) para color del texto principal: #111827. */
   --texto: #111827;
+  /* Variable reutilizable con var(...) para color del texto secundario: #526078. */
   --texto-secundario: #526078;
+  /* Organiza los hijos en una cuadrícula. */
   display: grid;
+  /* Organiza columnas en este orden: 1fr del reparto, con mínimo cero, 1fr del reparto, con mínimo cero. */
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  /* Pone un mínimo de toda la altura de la vista con las barras del navegador visibles al alto. */
   min-height: 100svh;
+  /* Usa el color de var(--texto) para el texto y los íconos que hereden ese color. */
   color: var(--texto);
 }
 
 /* El degradado es la primera capa de fondo y oscurece la foto que viene detrás. */
 .imagen {
+  /* Pone un degradado encima de la imagen para oscurecer el fondo. */
   background:
     linear-gradient(145deg, rgb(15 23 42 / 55%), rgb(15 23 42 / 35%)),
     #111827 url("/media/admin/login-fondo.jpg") center / cover no-repeat;
 }
 
+/* Aplica este bloque al elemento que lleva la clase lado. */
 .lado {
+  /* Organiza los hijos en una cuadrícula. */
   display: grid;
+  /* Centra los hijos en horizontal y vertical. */
   place-items: center;
+  /* Permite que el ancho se reduzca hasta cero si falta espacio. */
   min-width: 0;
+  /* Relleno interior en los cuatro lados: clamp(24px, 5vw, 64px) (mínimo, valor adaptable y máximo). */
   padding: clamp(24px, 5vw, 64px);
+  /* Pinta el fondo con #f6f8fb. */
   background: #f6f8fb;
 }
 
 /* El formulario ocupa el ancho disponible hasta 448 px. `clamp` ajusta el relleno entre dos límites. */
 .tarjeta {
+  /* Ocupa todo el ancho disponible en su contenedor. */
   width: 100%;
+  /* Pone un máximo de 448px al ancho. */
   max-width: 448px;
+  /* Relleno interior en los cuatro lados: clamp(28px, 3vw, 40px) (mínimo, valor adaptable y máximo). */
   padding: clamp(28px, 3vw, 40px);
+  /* Dibuja un borde alrededor de 1px con línea continua. El color es #dde4ed. */
   border: 1px solid #dde4ed;
+  /* Redondea las esquinas con 16px. */
   border-radius: 16px;
+  /* Pinta el fondo con #fff. */
   background: #fff;
+  /* Añade una sombra alrededor de la caja para separarla visualmente del fondo. */
   box-shadow: 0 12px 32px rgb(15 23 42 / 6%);
 }
 
+/* Aplica este bloque al elemento que lleva la clase logo. */
 .logo {
+  /* Coloca el elemento como bloque en su propia línea. */
   display: block;
+  /* Fija el ancho en 132px. */
   width: 132px;
+  /* Deja que la altura se ajuste de forma automática. */
   height: auto;
+  /* Margen exterior abajo: 24px. */
   margin-bottom: 24px;
 }
 
+/* Aplica este bloque al elemento que lleva la clase titulo. */
 .titulo {
+  /* Quita el margen exterior de los cuatro lados. */
   margin: 0;
+  /* Da al texto un tamaño de clamp(1.75rem, 2.6vw, 2.125rem) (mínimo, valor adaptable y máximo). */
   font-size: clamp(1.75rem, 2.6vw, 2.125rem);
+  /* Fija la altura de cada renglón en 1.15 veces el tamaño de la letra. */
   line-height: 1.15;
+  /* Acerca las letras 0.025em. */
   letter-spacing: -0.025em;
 }
 
+/* Aplica este bloque al elemento que lleva la clase subtitulo. */
 .subtitulo {
+  /* Margen exterior arriba de 8px, a los lados de 0 y abajo de 24px. */
   margin: 8px 0 24px;
+  /* Usa el color de var(--texto-secundario) para el texto y los íconos que hereden ese color. */
   color: var(--texto-secundario);
+  /* Da al texto un tamaño de 0.9375rem. */
   font-size: 0.9375rem;
+  /* Fija la altura de cada renglón en 1.5 veces el tamaño de la letra. */
   line-height: 1.5;
 }
 
 /* La regla para pantallas pequeñas oculta la foto y retira el borde y la sombra del formulario. */
 @media (max-width: 768px) {
+  /* Aplica este bloque al elemento que lleva la clase pagina. */
   .pagina {
+    /* Crea una sola columna que ocupa el espacio libre y puede encogerse hasta cero. */
     grid-template-columns: minmax(0, 1fr);
   }
 
+  /* Aplica este bloque al elemento que lleva la clase imagen. */
   .imagen {
+    /* Oculta el elemento y elimina el espacio que ocupaba. */
     display: none;
   }
 
+  /* Aplica este bloque al elemento que lleva la clase lado. */
   .lado {
+    /* Alinea los hijos al inicio. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
     align-items: start;
+    /* Relleno interior arriba de clamp(44px, 11svh, 96px) (mínimo, valor adaptable y máximo), a los lados de 24px y abajo de 24px. */
     padding: clamp(44px, 11svh, 96px) 24px 24px;
+    /* Pinta el fondo con #fff. */
     background: #fff;
   }
 
+  /* Aplica este bloque al elemento que lleva la clase tarjeta. */
   .tarjeta {
+    /* Quita el relleno interior de los cuatro lados. */
     padding: 0;
+    /* Quita el borde alrededor. */
     border: 0;
+    /* Quita la sombra de la caja. */
     box-shadow: none;
   }
 }

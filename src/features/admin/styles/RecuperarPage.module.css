@@ -9,8 +9,11 @@
 /* ---------- 1. Estructura de la página (dos columnas) ---------- */
 
 .pagina {
+  /* Organiza los hijos en una cuadrícula. */
   display: grid;
+  /* Organiza columnas en este orden: con una parte del espacio sobrante, con una parte del espacio sobrante. */
   grid-template-columns: 1fr 1fr;
+  /* Pone un mínimo de toda la altura de la ventana al alto. */
   min-height: 100vh;
 }
 
@@ -18,16 +21,23 @@
 /* ---------- 2. Columna izquierda: imagen de fondo ---------- */
 
 .imagen {
+  /* Conserva su lugar y sirve de referencia para hijos con position: absolute. */
   position: relative;
+  /* Pinta el fondo con #111827. */
   background: #111827;
 }
 
 /* La opacidad va en ::before para no afectar nada más */
 .imagen::before {
+  /* Crea la pieza visual de ::before o ::after sin añadir texto. */
   content: "";
+  /* Saca la caja del flujo y la coloca respecto al contenedor de referencia. */
   position: absolute;
+  /* Establece distancia cero en los cuatro bordes del contenedor de referencia. */
   inset: 0;
+  /* Usa la imagen indicada como fondo de este elemento. */
   background: url("/media/admin/login-fondo.jpg") center / cover no-repeat;
+  /* Deja ver el elemento al 30% de opacidad. */
   opacity: 0.3;
 }
 
@@ -35,23 +45,39 @@
 /* ---------- 3. Columna derecha: contenedor y tarjeta ---------- */
 
 .lado {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: center;
+  /* Acomoda el grupo al centro en la dirección principal. */
   justify-content: center;
+  /* Relleno interior en los cuatro lados: 24px. */
   padding: 24px;
+  /* Pinta el fondo con #f8fafc. */
   background: #f8fafc;
 }
 
+/* Aplica este bloque al elemento que lleva la clase tarjeta. */
 .tarjeta {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Apila los hijos de arriba abajo. */
   flex-direction: column;
+  /* Deja 16px entre los elementos, sin añadir espacio a los bordes. */
   gap: 16px;
+  /* Ocupa todo el ancho disponible en su contenedor. */
   width: 100%;
+  /* Pone un máximo de 440px al ancho. */
   max-width: 440px;
+  /* Relleno interior vertical de 40px y horizontal de 32px. */
   padding: 40px 32px;
+  /* Pinta el fondo con #ffffff. */
   background: #ffffff;
+  /* Dibuja un borde alrededor de 1px con línea continua. El color es #e2e8f0. */
   border: 1px solid #e2e8f0;
+  /* Redondea las esquinas con 16px. */
   border-radius: 16px;
+  /* Añade una sombra alrededor de la caja para separarla visualmente del fondo. */
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
 }
 
@@ -59,49 +85,75 @@
 /* ---------- 4. Cabecera de la tarjeta ---------- */
 
 .logo {
+  /* Coloca solo este elemento al centro en la dirección transversal y puede sobrescribir align-items. */
   align-self: center;
+  /* Fija el ancho en 120px. */
   width: 120px;
+  /* Deja que la altura se ajuste de forma automática. */
   height: auto;
 }
 
+/* Aplica este bloque al elemento que lleva la clase titulo. */
 .titulo {
+  /* Quita el margen exterior de los cuatro lados. */
   margin: 0;
+  /* Alinea el texto al centro. */
   text-align: center;
+  /* Da al texto un tamaño de 24px. */
   font-size: 24px;
+  /* Pone el texto en negrita. */
   font-weight: 700;
+  /* Usa #111827 para el texto y los íconos que hereden ese color. */
   color: #111827;
 }
 
+/* Aplica este bloque al elemento que lleva la clase subtitulo. */
 .subtitulo {
+  /* Margen exterior arriba de 0, a los lados de 0 y abajo de 8px. */
   margin: 0 0 8px;
+  /* Alinea el texto al centro. */
   text-align: center;
+  /* Da al texto un tamaño de 14px. */
   font-size: 14px;
+  /* Usa #6b7280 para el texto y los íconos que hereden ese color. */
   color: #6b7280;
 }
 
 
 /* La cuadrícula separa el campo del botón y se usa tanto para solicitar como para cambiar una contraseña. */
 .formulario {
+  /* Organiza los hijos en una cuadrícula. */
   display: grid;
+  /* Deja 16px entre los elementos, sin añadir espacio a los bordes. */
   gap: 16px;
 }
 
 /* La confirmación y el error comparten tamaño y relleno. Cada clase aplica sus propios colores. */
 .mensaje,
 .error {
+  /* Quita el margen exterior de los cuatro lados. */
   margin: 0;
+  /* Relleno interior vertical de 10px y horizontal de 12px. */
   padding: 10px 12px;
+  /* Redondea las esquinas con 8px. */
   border-radius: 8px;
+  /* Da al texto un tamaño de 14px. */
   font-size: 14px;
 }
 
+/* Aplica este bloque al elemento que lleva la clase mensaje. */
 .mensaje {
+  /* Pinta el fondo con #eef2ff. */
   background: #eef2ff;
+  /* Usa #3730a3 para el texto y los íconos que hereden ese color. */
   color: #3730a3;
 }
 
+/* Aplica este bloque al elemento que lleva la clase error. */
 .error {
+  /* Pinta el fondo con #fef2f2. */
   background: #fef2f2;
+  /* Usa #991b1b para el texto y los íconos que hereden ese color. */
   color: #991b1b;
 }
 
@@ -109,22 +161,35 @@
 /* ---------- 5. Campos del formulario ---------- */
 
 .campo {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Apila los hijos de arriba abajo. */
   flex-direction: column;
+  /* Deja 6px entre los elementos, sin añadir espacio a los bordes. */
   gap: 6px;
 }
 
+/* Selecciona label dentro del elemento que viene antes en el selector. */
 .campo label {
+  /* Da al texto un tamaño de 14px. */
   font-size: 14px;
+  /* Ajusta el grosor del texto a 600 dentro de los pesos disponibles de la fuente. */
   font-weight: 600;
+  /* Usa #111827 para el texto y los íconos que hereden ese color. */
   color: #111827;
 }
 
+/* Selecciona input dentro del elemento que viene antes en el selector. */
 .campo input {
+  /* Fija el alto en 44px. */
   height: 44px;
+  /* Relleno interior vertical de 0 y horizontal de 12px. */
   padding: 0 12px;
+  /* Dibuja un borde alrededor de 1px con línea continua. El color es #e2e8f0. */
   border: 1px solid #e2e8f0;
+  /* Redondea las esquinas con 8px. */
   border-radius: 8px;
+  /* Da al texto un tamaño de 15px. */
   font-size: 15px;
 }
 
@@ -132,33 +197,53 @@
 /* ---------- 6. Botón y enlace ---------- */
 
 .boton {
+  /* Coloca el elemento como bloque en su propia línea. */
   display: block;
+  /* Relleno interior en los cuatro lados: 12px. */
   padding: 12px;
+  /* Quita el borde alrededor. */
   border: 0;
+  /* Redondea las esquinas con 8px. */
   border-radius: 8px;
+  /* Pinta el fondo con #7c3aed. */
   background: #7c3aed;
+  /* Usa #ffffff para el texto y los íconos que hereden ese color. */
   color: #ffffff;
+  /* Alinea el texto al centro. */
   text-align: center;
+  /* Conserva el tamaño y la fuente del elemento padre, también en este control. */
   font: inherit;
+  /* Ajusta el grosor del texto a 600 dentro de los pesos disponibles de la fuente. */
   font-weight: 600;
+  /* Quita adornos del texto, como el subrayado del enlace. */
   text-decoration: none;
+  /* Muestra el cursor de mano al pasar por este control. */
   cursor: pointer;
 }
 
+/* Selecciona este elemento cuando el puntero pasa por encima. */
 .boton:hover {
+  /* Pinta el fondo con #6d28d9. */
   background: #6d28d9;
 }
 
 /* Durante el envío, el atributo `disabled` cambia el color y da una pista visual de espera. */
 .boton:disabled {
+  /* Deja ver el elemento al 65% de opacidad. */
   opacity: 0.65;
+  /* Muestra el cursor de espera mientras este control está ocupado. */
   cursor: wait;
 }
 
+/* Aplica este bloque al elemento que lleva la clase enlace. */
 .enlace {
+  /* Alinea el texto al centro. */
   text-align: center;
+  /* Da al texto un tamaño de 14px. */
   font-size: 14px;
+  /* Usa #7c3aed para el texto y los íconos que hereden ese color. */
   color: #7c3aed;
+  /* Subraya el texto. */
   text-decoration: underline;
 }
 
@@ -166,11 +251,15 @@
 /* ---------- 7. Celular: una sola columna, sin imagen ---------- */
 
 @media (max-width: 768px) {
+  /* Aplica este bloque al elemento que lleva la clase pagina. */
   .pagina {
+    /* Crea una sola columna que ocupa el espacio libre. */
     grid-template-columns: 1fr;
   }
 
+  /* Aplica este bloque al elemento que lleva la clase imagen. */
   .imagen {
+    /* Oculta el elemento y elimina el espacio que ocupaba. */
     display: none;
   }
 }

@@ -4,22 +4,35 @@
 
 /* `display: flex` ordena el logo y `AdminNav`. En escritorio van uno debajo del otro en la barra lateral. */
 .header {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Apila los hijos de arriba abajo. */
   flex-direction: column;
+  /* Alinea los hijos estirados hasta ocupar el espacio. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
   align-items: stretch;
+  /* Deja 24px entre los elementos, sin añadir espacio a los bordes. */
   gap: 24px;
+  /* Ocupa todo el ancho disponible en su contenedor. */
   width: 100%;
+  /* Permite que la altura se reduzca hasta cero si falta espacio. */
   min-height: 0;
+  /* Relleno interior vertical de 20px y horizontal de 16px. */
   padding: 20px 16px;
+  /* Pinta el fondo con #f1f5f9. */
   background: #f1f5f9;
+  /* Dibuja un borde derecho de 1px con línea continua. El color es #e2e8f0. */
   border-right: 1px solid #e2e8f0;
 }
 
 /* El logo usa el ancho disponible hasta 150 px. `height: auto` conserva sus proporciones. */
 .logo {
+  /* Coloca el elemento como bloque en su propia línea. */
   display: block;
+  /* Ocupa todo el ancho disponible en su contenedor. */
   width: 100%;
+  /* Pone un máximo de 150px al ancho. */
   max-width: 150px;
+  /* Deja que la altura se ajuste de forma automática. */
   height: auto;
 }
 
@@ -27,17 +40,27 @@
 @media (max-width: 767px) {
   /* Por debajo de 768 px, la cabecera cambia a una fila para colocar el logo al lado del botón de menú. */
   .header {
+    /* Coloca los hijos en una fila. */
     flex-direction: row;
+    /* Alinea los hijos al centro. En una fila actúa de arriba abajo y en una columna, de lado a lado. */
     align-items: center;
+    /* Reparte el espacio entre los hijos y deja el primero y el último en los extremos. */
     justify-content: space-between;
+    /* Deja 12px entre los elementos, sin añadir espacio a los bordes. */
     gap: 12px;
+    /* Relleno interior vertical de 12px y horizontal de 16px. */
     padding: 12px 16px;
+    /* Quita el borde derecho. */
     border-right: none;
+    /* Dibuja un borde inferior de 1px con línea continua. El color es #e2e8f0. */
     border-bottom: 1px solid #e2e8f0;
   }
 
+  /* Aplica este bloque al elemento que lleva la clase logo. */
   .logo {
+    /* En Flexbox, parte de 120px, no crece y puede encogerse. */
     flex: 0 1 120px;
+    /* Pone un máximo de 120px al ancho. */
     max-width: 120px;
   }
 }

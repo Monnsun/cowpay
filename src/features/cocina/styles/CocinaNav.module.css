@@ -1,40 +1,55 @@
 /* Menú de secciones */
 .nav {
+  /* Usa Flexbox para acomodar los elementos en fila o columna. */
   display: flex;
+  /* Deja 28px entre los elementos, sin añadir espacio a los bordes. */
   gap: 28px;
 }
 
 /* Estilo común de todos los enlaces del menú */
 .enlace,
 .activo {
+  /* Relleno interior vertical de 6px y horizontal de 0. */
   padding: 6px 0;
+  /* Da al texto un tamaño de 14px. */
   font-size: 14px;
+  /* Quita adornos del texto, como el subrayado del enlace. */
   text-decoration: none;
 }
 
 /* Enlace normal del menú */
 .enlace {
+  /* Usa #6b7280 para el texto y los íconos que hereden ese color. */
   color: #6b7280;
 }
 
+/* Selecciona este elemento cuando el puntero pasa por encima. */
 .enlace:hover {
+  /* Usa #111827 para el texto y los íconos que hereden ese color. */
   color: #111827;
 }
 
 /* Enlace de la página actual */
 /* Ambos tipos de enlace ocupan el mismo lugar. Cambian el peso y el color al seleccionar una sección. */
 .activo {
+  /* Usa #c2410c para el texto y los íconos que hereden ese color. */
   color: #c2410c;
+  /* Pone el texto en negrita. */
   font-weight: 700;
 }
 
 /* Pantallas pequeñas (celular) */
 /* El menú pasa al final de la barra y permite desplazarse hacia los enlaces que no caben. */
 @media (max-width: 768px) {
+  /* Aplica este bloque al elemento que lleva la clase nav. */
   .nav {
+    /* Cambia la posición visual de este elemento en Flexbox o Grid al orden 3. */
     order: 3;
+    /* Ocupa todo el ancho disponible en su contenedor. */
     width: 100%;
+    /* Deja 20px entre los elementos, sin añadir espacio a los bordes. */
     gap: 20px;
+    /* Permite desplazarse de lado a lado cuando el contenido se desborda. */
     overflow-x: auto;
   }
 }

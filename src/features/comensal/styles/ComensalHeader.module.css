@@ -1,6 +1,8 @@
 /* Separa con un borde el encabezado de prueba del contenido de cada pantalla de mesa. */
 /* ComensalHeader aplica esta clase al header: 16 px arriba y abajo, 24 px a los lados y una línea debajo. */
 .header {
+  /* Relleno interior vertical de 16px y horizontal de 24px. */
   padding: 16px 24px;
+  /* Dibuja un borde inferior de 1px con línea continua. El color es #dddddd. */
   border-bottom: 1px solid #dddddd;
 }
